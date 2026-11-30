@@ -4,11 +4,13 @@ using Raylib_cs;
 namespace DustysGanjaria;
 
 // The weigh station, set up like a deli counter: a jar per strain on the day's menu (SetMenu), a scale with a weigh
-// tray on it, and an open bag standing ready on the counter. Pick nugs of the ordered strain out of its jar with the
-// tongs and set them on the tray until the needle sits between the order weight and the weigh-heavy cap (never
-// under). Then carry the tray over the bag and tip it in, zip the bag and throw it into the OUT bin. Nugs are never
-// broken, but a hard drop chips a crumb off. Design and research: vision.md, "Weigh station redesign". The shop hands
-// it each ticket with Start and collects the finished bag with TakeShipped.
+// tray on it, and an open bag standing ready on the counter. Click nugs of the ordered strain and they are tossed
+// onto the tray in an arc. Too heavy? Click a nug on the tray to snip it with the scissors where the cut line
+// shows: the piece past the line goes back to its jar (near its left edge, the whole nug does). Aim for the needle
+// between the order weight and the weigh-heavy cap (never under); landing on the gold sliver at the start of the
+// band is an exact hit, and exact bags in a row build a streak that adds to the tip. Then carry the tray over the
+// bag and tip it in, zip the bag and throw it into the OUT bin. Design: vision.md, "Weigh station: toss and snip".
+// The shop hands it each ticket with Start and collects the finished bag with TakeShipped.
 sealed class WeighStation
 {
     const int MinShake = 8;
@@ -18,6 +20,8 @@ sealed class WeighStation
     const float ZipGrabRadius = 22f;
     // A thrown sealed bag flies with the mouse's speed, up to this.
     const float MaxToss = 1800f;
+    // How far above the top of the screen the side walls go: higher than anything can be thrown.
+    const float WallsAbove = 3000f;
 
     const float FloorY = 665;
     static readonly Rectangle TicketRect = new(50, 150, 330, 110);
@@ -51,16 +55,15 @@ sealed class WeighStation
     // clean-throw pop) can be seen.
     const float ResultDelay = 0.9f;
 
-    // ---------- Tongs ----------
-    // How fast a held nug catches up with the tongs: this rate over (0.4 + its grams), per second, so heavy nugs
-    // lag and swing behind.
-    const float FollowRate = 16f;
-    // A let-go nug keeps the tongs' speed, up to this.
-    const float MaxRelease = 1400f;
-    // A nug the tongs let go of that lands faster than CrumbSpeed (a fall of about 60 px, or a fling) chips a crumb
-    // of CrumbShare of its weight (at least CrumbMin grams). Landings slower than LandSpeed do not count as landing.
-    // Shake never chips.
-    const float CrumbSpeed = 480f, CrumbShare = 0.05f, CrumbMin = 0.02f, LandSpeed = 40f;
+    // ---------- Toss and snip ----------
+    // A tossed nug flies to the tray in TossTime seconds plus TossPerPx per pixel of distance, its arc rising
+    // ArcBase plus ArcPerPx per pixel above the straight line; snipped pieces fly back to their jar the same way.
+    const float TossTime = 0.32f, TossPerPx = 0.00025f, ArcBase = 70f, ArcPerPx = 0.22f;
+    // Snipping: the cut line can sit from WholeFrom (share of the radius left of centre; further left, the whole nug
+    // goes back) to SnipMost right of centre. No piece is smaller than MinSnip grams; shake always goes back whole.
+    const float WholeFrom = 0.7f, SnipMost = 0.9f, MinSnip = 0.02f;
+    // Seconds the scissors stay snapped shut after a snip.
+    const float SnipSnap = 0.15f;
 
     // ---------- Pouring ----------
     // With its lip over the bag's mouth, the carried tray tips toward TiltMax degrees at TiltSpeed degrees a second
@@ -72,7 +75,15 @@ sealed class WeighStation
     const float ReturnSeconds = 0.25f;
 
     enum Phase { Idle, Fill, Ship, Done }
-    enum Drag { None, Bud, Tray, Zip, Bag }
+    enum Drag { None, Tray, Zip, Bag }
+
+    // A nug in the air: tossed to the tray, or a snipped piece going back to its jar.
+    sealed class Flight
+    {
+        public required Bud Bud;
+        public Vector2 From, To;
+        public float T, Time, Arc;
+    }
 
     readonly Random rng;
     readonly Physics physics = new();
@@ -96,12 +107,11 @@ sealed class WeighStation
     string message = "";
     float messageTime;
     float binRest;
-    int crumbs;
-    float crumbGrams;
-
-    // The nug in the tongs, and how closed the tongs are (0-1, drawing only).
-    Bud? held;
-    float tongsClose;
+    // Nugs in the air, snips this order, seconds left of the scissors' snap, and exact bags in a row today.
+    readonly List<Flight> flights = new();
+    int snips;
+    float snipSnap;
+    int streak;
     Vector2 grabOffset, lastMouse, mouseVel;
 
     // The weigh tray. Its shape is in its own coordinates (top-left of the dish at 0,0); it is placed by holding its
@@ -179,11 +189,11 @@ sealed class WeighStation
     Rectangle TrayGrabRect => new(TrayHome.X - HandleSize.X, TrayHome.Y, TrayWidth + HandleSize.X, TrayDepth);
 
     // True if a loose bud sits on the tray while it rests on the scale (the pile can stand well above the rim).
-    bool OnTray(Bud b) => TrayHomeNow && !b.Sealed && !b.Riding && b != held
+    bool OnTray(Bud b) => TrayHomeNow && !b.Sealed && !b.Riding
         && b.Pos.X > TrayHome.X && b.Pos.X < TrayHome.X + TrayWidth
         && b.Pos.Y > TrayHome.Y - 160 && b.Pos.Y < TrayHome.Y + TrayDepth;
 
-    bool InBag(Bud b) => !b.Sealed && !b.Riding && b != held && bag.Contains(b.Pos);
+    bool InBag(Bud b) => !b.Sealed && !b.Riding && bag.Contains(b.Pos);
 
     // Grams on the tray (nothing while the tray is lifted off).
     float TrayGrams => TrayHomeNow ? buds.Where(OnTray).Sum(b => b.Grams) : 0;
@@ -208,7 +218,7 @@ sealed class WeighStation
             new($"Reads {Reading:0.00} g (bag {BagGrams:0.00} + tray {TrayGrams:0.00}), right strain {right:0.00} g",
                 TrayHomeNow && (right < target - 0.001f || right > target + room + 0.001f)),
             new($"Wrong strain on tray: {onTray.Count(b => b.Strain != wanted)} buds", onTray.Any(b => b.Strain != wanted)),
-            new($"Crumbs {crumbs} ({crumbGrams:0.00} g), tilt {tilt:0} deg", crumbs > 0),
+            new($"Snips {snips}, exact within +{Scoring.ExactWithin:0.00} g, streak {streak}, tilt {tilt:0} deg"),
             new($"Time {seconds:0.0} s, par {par:0.0} s", seconds > par),
             new($"Zip slips {slips}, slip danger {zipDanger * 100:0}%", zipDanger >= ZipShakeFrom),
         };
@@ -221,6 +231,7 @@ sealed class WeighStation
         for (int i = 0; i < menu.Length; i++)
             jars.Add((menu[i], new Rectangle(JarsLeft + i * (JarWidth + JarGap), JarTop, JarWidth, JarBottom - JarTop)));
         BuildStaticWalls();
+        streak = 0;
         Clear();
     }
 
@@ -233,9 +244,10 @@ sealed class WeighStation
         staticWalls.Clear();
         void Add(float x1, float y1, float x2, float y2) => staticWalls.Add(new Segment(new(x1, y1), new(x2, y2)));
 
+        // The side walls reach far above the screen, so a bag or nug thrown up past the top edge still comes back.
         Add(0, FloorY, Program.Width, FloorY);
-        Add(0, 0, 0, FloorY);
-        Add(Program.Width, 0, Program.Width, FloorY);
+        Add(0, -WallsAbove, 0, FloorY);
+        Add(Program.Width, -WallsAbove, Program.Width, FloorY);
 
         foreach (var (_, jar) in jars)
         {
@@ -295,7 +307,6 @@ sealed class WeighStation
     {
         if (drag == Drag.Zip && !pausing) Slip("Zip slipped: you let go");
         if (drag == Drag.Tray) StartReturn();
-        held = null;
         drag = Drag.None;
     }
 
@@ -311,13 +322,13 @@ sealed class WeighStation
         seconds = 0;
         started = false;
         slips = 0;
-        crumbs = 0;
-        crumbGrams = 0;
-        held = null;
+        snips = 0;
+        snipSnap = 0;
+        flights.Clear();
         drag = Drag.None;
         messageTime = 0;
         binRest = 0;
-        needleVel = greenTime = outTime = greenGlow = zipDanger = binWobble = tongsClose = 0;
+        needleVel = greenTime = outTime = greenGlow = zipDanger = binWobble = 0;
         dinged = landed = touched = false;
         teethClosed = 0;
         fx.Clear();
@@ -448,6 +459,22 @@ sealed class WeighStation
         fakeMouse = new Vector2(bag.Pos.X - 30, bag.Pos.Y - 110);
     }
 
+    // Half the order in the bag and some on the tray, the scissors over the biggest nug on the tray showing a cut, and
+    // one nug in the air on its way from the jar (slowed so it is still flying when the shot is taken), for the
+    // --shot-snip check.
+    public void StageSnip()
+    {
+        StageForScreenshot(false);
+        var big = buds.Where(OnTray).OrderByDescending(b => b.Grams).FirstOrDefault();
+        if (big != null) fakeMouse = big.Pos + new Vector2(big.Radius * 0.25f, 0);
+        var jar = jars.FirstOrDefault(j => j.Strain == wanted).Rect;
+        var flyer = buds.Where(b => b.Strain == wanted && !b.IsShake && Raylib.CheckCollisionPointRec(b.Pos, jar))
+                        .OrderBy(b => b.Pos.Y).FirstOrDefault();
+        if (flyer == null) return;
+        Toss(flyer);
+        flights[^1].Time = 1.9f;
+    }
+
     // The mouse, or the staged one in a screenshot run.
     Vector2 Mouse => fakeMouse ?? Raylib.GetMousePosition();
 
@@ -465,7 +492,7 @@ sealed class WeighStation
         fx.Update(dt);
         binWobble = MathF.Max(0, binWobble - dt * 2.5f);
         if (drag != Drag.Zip) zipDanger = MathF.Max(0, zipDanger - dt * 4f);
-        tongsClose = MathF.Max(0, MathF.Min(1, tongsClose + (held != null ? 12f : -8f) * dt));
+        snipSnap = MathF.Max(0, snipSnap - dt);
 
         if (phase == Phase.Done)
         {
@@ -480,42 +507,35 @@ sealed class WeighStation
 
         switch (drag)
         {
-            case Drag.Bud: UpdateHeldBud(mouse, release, dt); break;
             case Drag.Tray: UpdateTray(mouse, release, dt); break;
             case Drag.Zip: UpdateZip(mouse, release); break;
             case Drag.Bag: UpdateShipBag(mouse, release); break;
         }
         if (trayReturning) UpdateReturn(dt);
+        UpdateFlights(dt);
 
         walls.Clear();
         walls.AddRange(staticWalls);
         if (!bag.Sealed) walls.AddRange(bag.Walls);
         if (TrayHomeNow) walls.AddRange(TrayWalls());
-        physics.Step(buds, walls, held, dt);
+        physics.Step(buds, walls, null, dt);
         ReactToImpacts(dt);
         if (phase == Phase.Ship && drag != Drag.Bag) UpdateFlyingBag(dt);
 
         UpdateNeedle(dt);
     }
 
-    // Turns this frame's bud hits into ticks, squash and leaf bits, and chips a crumb off a nug the tongs let go of
-    // that landed hard. The hardest few hits make a sound, so a whole pile settling does not become a rattle.
+    // Turns this frame's bud hits into ticks, squash and leaf bits. The hardest few hits make a sound, so a whole
+    // pile settling does not become a rattle.
     void ReactToImpacts(float dt)
     {
         foreach (var b in buds)
         {
             b.Squash = MathF.Max(0, b.Squash - dt * 6f);
             if (b.TickCooldown > 0) b.TickCooldown -= dt;
-            if (!b.Dropped) continue;
-            if (b.Impact >= LandSpeed)
-            {
-                b.Dropped = false;
-                if (b.Impact >= CrumbSpeed) Crumb(b);
-            }
-            else if (b.Vel.LengthSquared() < 25f) b.Dropped = false;   // set down gently: it is resting
         }
 
-        var hits = buds.Where(b => b != held && !b.Sealed && b.Impact > TickSpeed && b.TickCooldown <= 0)
+        var hits = buds.Where(b => !b.Sealed && b.Impact > TickSpeed && b.TickCooldown <= 0)
                        .OrderByDescending(b => b.Impact).Take(MaxTicksPerFrame);
         foreach (var b in hits)
         {
@@ -529,19 +549,6 @@ sealed class WeighStation
                 fx.Puff(b.Pos + new Vector2(0, b.Radius * 0.6f), 4, 260f * strength + 80f, LeafBits);
         }
         foreach (var b in buds) b.Impact = 0;
-    }
-
-    // Chips a crumb off a nug that landed hard: it loses a little weight to the counter, and the crumb counts as given
-    // away and costs a little handling.
-    void Crumb(Bud b)
-    {
-        float chip = MathF.Max(CrumbMin, MathF.Round(b.Grams * CrumbShare, 2));
-        b.Chip(chip);
-        crumbs++;
-        crumbGrams += chip;
-        fx.Puff(b.Pos + new Vector2(0, b.Radius * 0.6f), 8, 300f, LeafBits);
-        fx.Say("Crumbs!", b.Pos + new Vector2(0, -b.Radius - 20), Art.Warn);
-        Audio.Play(Audio.Crinkle, 0.5f, 1.6f);
     }
 
     // Moves the needle like a spring toward the running total (bag plus tray), and rings a ding once the weight has settled in
@@ -575,8 +582,8 @@ sealed class WeighStation
         }
     }
 
-    // Works out what a fresh mouse press picks up: the sealed bag to ship, the zip tab, a nug with the tongs, or the
-    // weigh tray.
+    // Works out what a fresh mouse press does: grabs the sealed bag to ship or the zip tab, snips a nug on the tray,
+    // tosses any other loose nug onto the tray, or lifts the weigh tray.
     void BeginDrag(Vector2 mouse)
     {
         if (phase == Phase.Idle) return;
@@ -601,43 +608,95 @@ sealed class WeighStation
         }
 
         var hit = BudAt(mouse);
-        if (hit != null)
+        if (hit != null && !InBag(hit))
         {
-            held = hit;
-            hit.Dropped = false;
-            drag = Drag.Bud;
-            // Move it to the end of the list so it draws on top.
-            buds.Remove(hit);
-            buds.Add(hit);
             started = true;
-            Audio.Play(Audio.Pluck, hit.IsShake ? 0.35f : 0.6f, 1.3f - 0.4f * MathF.Min(1f, hit.Radius / 26f));
+            if (OnTray(hit)) Snip(hit, mouse.X);
+            else Toss(hit);
             return;
         }
 
         if (TrayHomeNow && Raylib.CheckCollisionPointRec(mouse, TrayGrabRect))
         {
             if (!buds.Any(OnTray)) { Say("Put some nugs on the tray first"); return; }
+            if (flights.Count > 0) return;
             BeginCarry(mouse);
             started = true;
         }
     }
 
-    // Moves the held nug toward the tongs; heavy nugs lag behind and swing. Letting go drops it with the tongs'
-    // speed, and its first landing decides whether it chips.
-    void UpdateHeldBud(Vector2 mouse, bool release, float dt)
+    // Sends a nug flying from where it is to a point, in an arc (no physics on the way).
+    void Fly(Bud b, Vector2 to)
     {
-        var goal = mouse + new Vector2(0, held!.Radius * 0.55f);
-        float rate = MathF.Min(1f, FollowRate / (0.4f + held.Grams) * dt);
-        var next = Vector2.Lerp(held.Pos, goal, rate);
-        held.Vel = dt > 0 ? (next - held.Pos) / dt : Vector2.Zero;
-        held.Pos = next;
-        held.Angle += held.Vel.X * dt / held.Radius * 0.2f;
-        if (!release) return;
+        float dist = Vector2.Distance(b.Pos, to);
+        b.Riding = true;
+        b.Vel = Vector2.Zero;
+        // Move it to the end of the list so it draws on top.
+        buds.Remove(b);
+        buds.Add(b);
+        flights.Add(new Flight { Bud = b, From = b.Pos, To = to, Time = TossTime + TossPerPx * dist, Arc = ArcBase + ArcPerPx * dist });
+    }
 
-        held.Vel = ClampLength(held.Vel, MaxRelease);
-        held.Dropped = !held.IsShake;
-        held = null;
-        drag = Drag.None;
+    // Tosses a nug onto the tray: it lands just above the rim at a random spot and settles in.
+    void Toss(Bud b)
+    {
+        float r = MathF.Min(b.Radius, TrayWidth / 2 - TraySlope - 2);
+        float x = Range(TrayHome.X + TraySlope + r, TrayHome.X + TrayWidth - TraySlope - r);
+        Fly(b, new Vector2(x, TrayHome.Y - b.Radius - 6));
+        Audio.Play(Audio.Pluck, b.IsShake ? 0.35f : 0.6f, 1.3f - 0.4f * MathF.Min(1f, b.Radius / 26f));
+    }
+
+    // Sends a nug back into its strain's jar, dropping in at the top.
+    void SendHome(Bud b)
+    {
+        var jar = jars.FirstOrDefault(j => j.Strain == b.Strain).Rect;
+        if (jar.Width <= 0) return;
+        Fly(b, new Vector2(jar.X + jar.Width / 2 + Range(-jar.Width * 0.3f, jar.Width * 0.3f), jar.Y + 6));
+    }
+
+    // Where a snip at x would cut this nug: (whole, grams cut off). Left of WholeFrom, or for shake or a nug too
+    // small to split, the whole nug goes; else the part right of the line, by its share of the nug's area.
+    (bool Whole, float Cut) SnipAt(Bud b, float x)
+    {
+        float t = Math.Clamp((x - b.Pos.X) / b.Radius, -1f, SnipMost);
+        if (b.IsShake || t <= -WholeFrom) return (true, b.Grams);
+        float share = (MathF.Acos(t) - t * MathF.Sqrt(1 - t * t)) / MathF.PI;
+        float cut = MathF.Max(MinSnip, MathF.Round(b.Grams * share, 2));
+        return b.Grams - cut < MinSnip ? (true, b.Grams) : (false, cut);
+    }
+
+    // The x where the snip line shows for a mouse x over a nug (kept inside the part of the nug that can be cut).
+    static float SnipLineX(Bud b, float mouseX) => Math.Clamp(mouseX, b.Pos.X - b.Radius * WholeFrom - 4, b.Pos.X + b.Radius * SnipMost);
+
+    // Snips a nug on the tray at x: the piece right of the line (or the whole nug) flies back to its jar.
+    void Snip(Bud b, float x)
+    {
+        var (whole, cut) = SnipAt(b, x);
+        snipSnap = SnipSnap;
+        Audio.Play(Audio.ZipTooth, 0.9f, 1.7f);
+        if (whole) { SendHome(b); return; }
+        snips++;
+        b.Chip(cut);
+        var piece = new Bud(cut, b.Strain, rng, false, false) { Pos = b.Pos + new Vector2(b.Radius * 0.8f, -4) };
+        buds.Add(piece);
+        SendHome(piece);
+        fx.Puff(new Vector2(x, b.Pos.Y), 5, 120f, LeafBits);
+    }
+
+    // Moves nugs in the air along their arcs; on arrival they drop the last bit under physics.
+    void UpdateFlights(float dt)
+    {
+        foreach (var f in flights.ToList())
+        {
+            f.T += dt / f.Time;
+            float t = MathF.Min(1f, f.T);
+            f.Bud.Pos = Vector2.Lerp(f.From, f.To, t) + new Vector2(0, -f.Arc * 4f * t * (1f - t));
+            f.Bud.Angle += dt * 3f;
+            if (t < 1f) continue;
+            f.Bud.Riding = false;
+            f.Bud.Vel = new Vector2(0, 60f);
+            flights.Remove(f);
+        }
     }
 
     // Lifts the tray off the scale with everything on it, held at the given point.
@@ -656,7 +715,6 @@ sealed class WeighStation
         {
             b.LocalOffset = b.Pos - TrayHome;
             b.Riding = true;
-            b.Dropped = false;
             b.Vel = Vector2.Zero;
             riders.Add(b);
         }
@@ -794,7 +852,7 @@ sealed class WeighStation
 
         foreach (var b in buds)
         {
-            if (b.Riding || b == held) continue;
+            if (b.Riding) continue;
             if (b.Pos.X <= oldPos.X || b.Pos.X >= oldPos.X + bag.Size.X / SealedScale
                 || b.Pos.Y <= oldPos.Y - 4 || b.Pos.Y >= oldPos.Y + bag.Size.Y / SealedScale) continue;
             b.Sealed = true;
@@ -810,16 +868,27 @@ sealed class WeighStation
         var inside = buds.Where(b => b.Sealed).ToList();
         float counted = inside.Where(b => b.Strain == wanted).Sum(b => b.Grams);
         var at = new Vector2(bag.Center.X, bag.Pos.Y - 30);
+        bool exact = !inside.Any(b => b.Strain != wanted) && counted >= target - 0.001f && counted <= target + Scoring.ExactWithin + 0.001f;
+        streak = exact ? streak + 1 : 0;
         if (inside.Any(b => b.Strain != wanted)) fx.Say("Wrong strain in the bag!", at, Art.Warn);
         else if (counted < target - 0.001f) fx.Say($"{target - counted:0.00} g short!", at, Art.Warn);
-        else if (counted <= target + room + 0.001f) fx.Say(counted - target < 0.005f ? "Right on!" : "In the green!", at, Art.Accent);
+        else if (exact)
+        {
+            fx.Say(streak > 1 ? $"EXACT! x{streak}" : "EXACT!", at, Art.ExactGold, 40);
+            fx.Puff(at + new Vector2(0, 30), 14, 260f, new[] { Art.ExactGold, new Color(255, 240, 180, 255) });
+            Audio.Play(Audio.Ding, 0.8f, 1f + 0.08f * MathF.Min(streak, 6));
+        }
+        else if (counted <= target + room + 0.001f) fx.Say("In the green", at, Art.Accent);
         else fx.Say($"{counted - target:0.00} g over the cap", at, Art.Warn);
     }
 
     // Carries the sealed bag; letting go throws it with the mouse's speed.
     void UpdateShipBag(Vector2 mouse, bool release)
     {
-        MoveBag(mouse - grabOffset);
+        // The bag stays inside the screen's sides, so letting go never leaves it outside a wall.
+        var pos = mouse - grabOffset;
+        pos.X = Math.Clamp(pos.X, 0, Program.Width - bag.Size.X);
+        MoveBag(pos);
         bag.Vel = ClampLength(mouseVel, MaxToss);
         if (!release) return;
         drag = Drag.None;
@@ -878,7 +947,7 @@ sealed class WeighStation
         float big = inside.Where(b => b.IsLarge).Sum(b => b.Grams);
         float bigShare = grams > 0 ? big / grams : 0;
         scored = Scoring.Score(target, room, grams, seconds, slips, spilled, wrong.Sum(b => b.Grams), wrong.Count,
-                               crumbs, crumbGrams, shakePieces, bigShare);
+                               0, 0, shakePieces, bigShare) with { Streak = streak, Snips = snips };
         doneTime = 0;
         phase = Phase.Done;
     }
@@ -899,7 +968,7 @@ sealed class WeighStation
         Art.DrawTicket(TicketRect, customer, ticketNumber, dropGlow && phase == Phase.Idle);
         foreach (var (_, jar) in jars) Art.DrawJarBack(jar);
         Art.DrawScale(ScaleBody, PlateRect, DialCenter, DialRadius, needle, target, room, GaugeMax, greenGlow,
-                      phase == Phase.Fill ? BagGrams : 0);
+                      phase == Phase.Fill ? BagGrams : 0, Scoring.ExactWithin);
         // The bin shakes side to side for a moment after a bag lands in it (drawing only; its walls stay put).
         var bin = BinRect;
         bin.X += MathF.Sin(clock * 45f) * binWobble * 5f;
@@ -912,8 +981,15 @@ sealed class WeighStation
 
         bool canGrab = drag == Drag.None && phase == Phase.Fill;
         var hover = canGrab ? BudAt(mouse) : null;
+        if (hover != null && InBag(hover)) hover = null;
+        bool snipping = hover != null && OnTray(hover);
         foreach (var bud in buds)
-            if (bud != held) Art.DrawBud(bud, bud == hover, false);
+            Art.DrawBud(bud, bud == hover && !snipping, false);
+        if (snipping)
+        {
+            float x = SnipLineX(hover!, mouse.X);
+            Art.DrawSnipPreview(hover!.Pos, hover.Radius, x, SnipAt(hover, x).Whole);
+        }
 
         foreach (var (strain, jar) in jars) Art.DrawJarFront(jar, strain);
         Art.DrawTrayFront(TrayDish(), TrayHandle(), trayGlow);
@@ -927,9 +1003,9 @@ sealed class WeighStation
         }
 
         Art.DrawBinFront(bin);
-        if (held != null) Art.DrawBud(held, false, true);
-        // The tongs: closed on the held nug, or open over a nug they could pick.
-        if (held != null || hover != null) Art.DrawTongs(mouse, tongsClose);
+        // The scissors: over a nug on the tray (at the cut line), and snapped shut for a moment after a snip.
+        if (snipping) Art.DrawScissors(new Vector2(SnipLineX(hover!, mouse.X), hover!.Pos.Y - hover.Radius - 26), snipSnap > 0 ? 0 : 1);
+        else if (snipSnap > 0) Art.DrawScissors(mouse, 0);
 
         fx.Draw();
         DrawHud();
@@ -939,11 +1015,12 @@ sealed class WeighStation
     void DrawHud()
     {
         Art.Label($"Time {seconds:0.0} s", 1060, 150, 30, Art.Text);
-        Art.Label($"Zip slips {slips}   Crumbs {crumbs}", 1060, 188, 20, Art.Faint);
+        Art.Label($"Zip slips {slips}", 1060, 188, 20, Art.Faint);
+        if (streak > 0) Art.Label($"Exact streak x{streak}", 1060, 214, 22, Art.ExactGold);
 
         string hint = phase switch
         {
-            Phase.Fill => $"Pick {wanted?.Name} nugs onto the tray with the tongs, then carry\nit over the bag to pour. Take as many scoops as you need: the\nneedle counts bag and tray. Never under the weight.",
+            Phase.Fill => $"Click {wanted?.Name} nugs to toss them onto the tray.\nToo heavy? Click a nug on the tray to snip it at the line.\nGold on the dial is EXACT. Then pour the tray into the bag.",
             Phase.Ship => "Grab the sealed bag and throw it into the OUT bin.",
             Phase.Idle => "No ticket on the station. Drag one down from the rail.",
             _ => "",

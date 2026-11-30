@@ -3,11 +3,11 @@ using Raylib_cs;
 
 namespace DustysGanjaria;
 
-// Placeholder drawing for the label station: the rack, the label pads, the guide marks, the strain labels, the
-// label's backing, curl and air bubbles, and the hand that slaps it on.
+// Placeholder drawing for the label station: the rack, the label rolls, the guide marks, the strain labels, and the
+// hands that hold and press them.
 static partial class Art
 {
-    // Draws the board the label pads hang on, with its title.
+    // Draws the board the label rolls hang on, with its title.
     public static void DrawLabelRack(Rectangle r)
     {
         Raylib.DrawRectangleRounded(r, 0.06f, 8, new Color(84, 64, 50, 255));
@@ -15,13 +15,28 @@ static partial class Art
         LabelCentered("LABELS", r.X + r.Width / 2, r.Y - 34, 28, Faint);
     }
 
-    // Draws a pad of one strain's labels: a few stacked labels, the top one face up. hover outlines it.
-    public static void DrawLabelPad(Rectangle r, Strain s, bool hover)
+    // Draws a roll of one strain's labels on its peg: paper wound round a core, edged in the strain's colour, with
+    // the next label's free end poking out to the left along the bottom, and the strain's name under it. hover rings it.
+    public static void DrawLabelRoll(Vector2 c, float r, float tailLen, float tailH, Strain s, bool hover)
     {
-        for (int i = 2; i >= 1; i--)
-            Raylib.DrawRectangleRec(new Rectangle(r.X + i * 4, r.Y + i * 4, r.Width, r.Height), new Color(200, 194, 178, 255));
-        DrawStrainLabel(new Vector2(r.X + r.Width / 2, r.Y + r.Height / 2), new Vector2(r.Width, r.Height), 0, s, false, false, 0, false);
-        if (hover) Raylib.DrawRectangleLinesEx(Grow(r, 5), 3, Accent);
+        var tail = new Rectangle(c.X - r - tailLen, c.Y + r - tailH, tailLen + r, tailH);
+        Raylib.DrawRectangleRec(new Rectangle(tail.X + 2, tail.Y + 3, tail.Width, tail.Height), new Color(0, 0, 0, 60));
+        Raylib.DrawRectangleRec(tail, Paper);
+        Raylib.DrawRectangleRec(new Rectangle(tail.X, tail.Y, tail.Width, tail.Height * 0.35f), s.Tag);
+        Raylib.DrawCircleV(c + new Vector2(3, 4), r, new Color(0, 0, 0, 70));
+        Raylib.DrawCircleV(c, r, Paper);
+        Raylib.DrawRing(c, r - 6, r, 0, 360, 36, s.Tag);
+        for (int i = 1; i <= 3; i++)
+        {
+            float rr = r * (0.38f + i * 0.13f);
+            Raylib.DrawRing(c, rr, rr + 1, 0, 360, 36, new Color(200, 192, 172, 255));
+        }
+        Raylib.DrawCircleV(c, r * 0.36f, new Color(150, 120, 90, 255));
+        Raylib.DrawCircleV(c, r * 0.14f, new Color(60, 48, 40, 255));
+        int size = 18;
+        while (size > 10 && Measure(s.Name, size) > r * 2 + tailLen) size--;
+        LabelCentered(s.Name, c.X - tailLen / 2, c.Y + r + 6, size, Text);
+        if (hover) Raylib.DrawRing(c, r + 5, r + 8, 0, 360, 36, Accent);
     }
 
     // Draws corner marks where the label should go on the container front (white), or, given a colour, where the
@@ -87,70 +102,18 @@ static partial class Art
         }
     }
 
-    static readonly Color BackingColor = new(232, 234, 236, 255);
-    static readonly Color LabelBack = new(226, 218, 200, 255);
     static readonly Color HandLine = new(120, 82, 60, 255);
 
-    // Draws a filled triangle whichever way its corners wind (Raylib only fills counter-clockwise ones).
-    static void Tri(Vector2 a, Vector2 b, Vector2 c, Color col)
+    // Draws a thumb and finger pinching the top edge of a held label at a point, the hand above it.
+    public static void DrawPinchHand(Vector2 at)
     {
-        Raylib.DrawTriangle(a, b, c, col);
-        Raylib.DrawTriangle(a, c, b, col);
-    }
-
-    // Draws a label's glossy backing sheet centred on a point, turned by degrees, with its peel tab sticking out of
-    // the lower left corner (ringed when hovered).
-    public static void DrawLabelBacking(Vector2 center, Vector2 size, float degrees, bool hover)
-    {
-        float a = degrees * MathF.PI / 180f;
-        Vector2 Turn(Vector2 v) => new(v.X * MathF.Cos(a) - v.Y * MathF.Sin(a), v.X * MathF.Sin(a) + v.Y * MathF.Cos(a));
-        Raylib.DrawRectanglePro(new Rectangle(center.X, center.Y, size.X, size.Y), size / 2, degrees, BackingColor);
-        var tab = center + Turn(new Vector2(-size.X / 2 - 4, size.Y / 2 - 2));
-        var tabSize = new Vector2(40, 24);
-        Raylib.DrawRectanglePro(new Rectangle(tab.X, tab.Y, tabSize.X, tabSize.Y), tabSize / 2, degrees - 20,
-                                new Color(205, 208, 214, 255));
-        Raylib.DrawRectanglePro(new Rectangle(tab.X, tab.Y, tabSize.X - 12, 3), new Vector2((tabSize.X - 12) / 2, 1.5f),
-                                degrees - 20, new Color(140, 140, 152, 255));
-        if (hover) Raylib.DrawRing(tab, 24, 27, 0, 360, 32, Accent);
-    }
-
-    // Draws a peeled label curling up: its top left and bottom right corners fold toward the viewer, more as curl
-    // goes from 0 to 1.
-    public static void DrawLabelCurl(Vector2 center, Vector2 size, float curl)
-    {
-        if (curl <= 0) return;
-        float leg = curl * size.Y * 0.4f;
-        DrawFold(center + new Vector2(-size.X / 2, -size.Y / 2), new Vector2(1, 0), new Vector2(0, 1), leg);
-        DrawFold(center + size / 2, new Vector2(-1, 0), new Vector2(0, -1), leg);
-    }
-
-    // Draws a stuck-on label's lifted bottom right corner, flatter as left goes from 1 to 0.
-    public static void DrawLabelCorner(Vector2 center, Vector2 size, float left) =>
-        DrawFold(center + size / 2, new Vector2(-1, 0), new Vector2(0, -1), size.Y * 0.38f * left);
-
-    // Draws one folded corner: the gap it leaves in shadow and the flap of plain label back folded over it. ux and
-    // uy point from the corner along the label's two edges.
-    static void DrawFold(Vector2 corner, Vector2 ux, Vector2 uy, float leg)
-    {
-        if (leg < 1) return;
-        var a = corner + ux * leg;
-        var b = corner + uy * leg;
-        var d = corner + (ux + uy) * leg;
-        Tri(corner, a, b, new Color(0, 0, 0, 110));
-        var drop = new Vector2(2, 3);
-        Tri(a + drop, b + drop, d + drop, new Color(0, 0, 0, 60));
-        Tri(a, b, d, LabelBack);
-        Raylib.DrawLineEx(a, b, 1.5f, new Color(0, 0, 0, 50));
-    }
-
-    // Draws an air bubble under a label: a pale raised spot with a glint, shrinking as left goes from 1 to 0.
-    public static void DrawLabelBubble(Vector2 at, float radius, float left)
-    {
-        float r = radius * (0.45f + 0.55f * left);
-        Raylib.DrawCircleV(at + new Vector2(1.5f, 2.5f), r, new Color(0, 0, 0, 70));
-        Raylib.DrawCircleV(at, r, new Color(255, 255, 252, 255));
-        Raylib.DrawRing(at, r - 1.5f, r, 0, 360, 24, new Color(150, 140, 120, 200));
-        Raylib.DrawCircleV(at - new Vector2(r * 0.35f), r * 0.3f, new Color(255, 255, 255, 255));
+        Raylib.DrawCircleV(at + new Vector2(0, -18), 15, HandLine);
+        Raylib.DrawCircleV(at + new Vector2(0, -18), 12.5f, Skin);
+        foreach (float x in new[] { -6f, 6f })
+        {
+            Raylib.DrawLineEx(at + new Vector2(x, -10), at + new Vector2(x * 0.7f, 5), 11, HandLine);
+            Raylib.DrawLineEx(at + new Vector2(x, -10), at + new Vector2(x * 0.7f, 5), 7.5f, Skin);
+        }
     }
 
     // Draws the back of an open right hand, fingers up and thumb out to the left, its palm centred on a point.

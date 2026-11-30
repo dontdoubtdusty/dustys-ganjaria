@@ -151,9 +151,10 @@ static partial class Art
     // Draws the scale: body, plate, and a dial with a needle. A green band runs from the order weight (target) up
     // to the weigh-heavy cap (target + room); a thin red arc below the target marks "under", which is never right.
     // glow (0-1) brightens the band and lights a halo around the dial while the needle sits in the green.
-    // grams is the running total (bag plus tray); poured, the part already in the bag, gets a blue marker.
+    // grams is the running total (bag plus tray); poured, the part already in the bag, gets a blue marker. exact is
+    // the width (grams) of the gold sliver at the start of the band that counts as an exact hit.
     public static void DrawScale(Rectangle body, Rectangle plate, Vector2 dial, float radius,
-                                 float grams, float target, float room, float max, float glow, float poured = 0)
+                                 float grams, float target, float room, float max, float glow, float poured = 0, float exact = 0)
     {
         Raylib.DrawRectangleRounded(body, 0.06f, 8, new Color(200, 200, 205, 255));
         Raylib.DrawRectangleRec(plate, new Color(150, 152, 160, 255));
@@ -170,6 +171,8 @@ static partial class Art
             float grow = 4f * glow;
             Raylib.DrawRing(dial, radius - 6, radius, Deg(0), Deg(target), 32, new Color(220, 90, 80, 200));
             Raylib.DrawRing(dial, radius - 34 - grow, radius + grow, Deg(target), Deg(target + room), 16, bandColor);
+            if (exact > 0)
+                Raylib.DrawRing(dial, radius - 34 - grow, radius + grow + 6, Deg(target), Deg(target + exact), 8, ExactGold);
         }
 
         for (int i = 0; i <= 8; i++)
@@ -224,19 +227,38 @@ static partial class Art
         for (int i = 0; i < 3; i++) Raylib.DrawLineEx(dish[i], dish[i + 1], 4, Steel);
     }
 
-    // Draws the steel tongs with their tips at a point: two arms from a hinge up and to the right; close (0-1)
-    // squeezes the tips together.
-    public static void DrawTongs(Vector2 tip, float close)
+    // The gold of an exact hit (the dial's sliver and the EXACT pop-up).
+    public static readonly Color ExactGold = new(240, 196, 60, 255);
+
+    // Draws trimming scissors with the blades' crossing point at a point, pointing down; open (0-1) spreads the blades
+    // (they snap shut on a snip).
+    public static void DrawScissors(Vector2 at, float open)
     {
-        var hinge = tip + new Vector2(70, -120);
-        float gap = 16f * (1f - close) + 3f;
-        var left = tip + new Vector2(-gap, 2);
-        var right = tip + new Vector2(gap, -2);
-        Raylib.DrawLineEx(hinge, left, 6, SteelDark);
-        Raylib.DrawLineEx(hinge, right, 6, Steel);
-        Raylib.DrawCircleV(left, 4, SteelDark);
-        Raylib.DrawCircleV(right, 4, Steel);
-        Raylib.DrawCircleV(hinge, 7, SteelDark);
+        float spread = 10f + 16f * open;
+        var pivot = at + new Vector2(0, -26);
+        var tipL = at + new Vector2(-spread * 0.5f, 22);
+        var tipR = at + new Vector2(spread * 0.5f, 22);
+        var ringL = pivot + new Vector2(-14 - spread * 0.3f, -34);
+        var ringR = pivot + new Vector2(14 + spread * 0.3f, -34);
+        Raylib.DrawLineEx(ringL, tipR, 5, SteelDark);
+        Raylib.DrawLineEx(ringR, tipL, 5, Steel);
+        Raylib.DrawRing(ringL, 6, 10, 0, 360, 20, new Color(200, 70, 60, 255));
+        Raylib.DrawRing(ringR, 6, 10, 0, 360, 20, new Color(200, 70, 60, 255));
+        Raylib.DrawCircleV(pivot, 3.5f, SteelDark);
+    }
+
+    // Shows where a snip would cut a nug: a dashed line at x through it, and the piece right of the line (which goes
+    // back to the jar) dimmed. whole dims the whole nug (it all goes back).
+    public static void DrawSnipPreview(Vector2 center, float radius, float x, bool whole)
+    {
+        var dim = new Color(20, 16, 24, 130);
+        if (whole) { Raylib.DrawCircleV(center, radius, dim); return; }
+        View.BeginScissor(new Rectangle(x, center.Y - radius - 2, radius * 2 + 4, radius * 2 + 4));
+        Raylib.DrawCircleV(center, radius, dim);
+        Raylib.EndScissorMode();
+        float half = MathF.Sqrt(MathF.Max(0, radius * radius - (x - center.X) * (x - center.X))) + 6;
+        for (float y = center.Y - half; y < center.Y + half; y += 8)
+            Raylib.DrawLineEx(new(x, y), new(x, MathF.Min(y + 5, center.Y + half)), 2.5f, new Color(250, 250, 245, 255));
     }
 
     // Draws the see-through back of the bag, behind its contents.
@@ -439,29 +461,35 @@ static partial class Art
         LabelCentered("WAITING", (left + right) / 2, floorY - 300, 22, Faint);
     }
 
-    // Draws the budtender standing behind the counter, side-on, facing the line (the counter hides the legs).
+    // Draws the budtender standing behind the counter, side-on, facing the line on the right (the counter hides the
+    // legs): the kit's base person in the staff uniform, or a placeholder without a kit.
     public static void DrawBudtender(Vector2 feet)
     {
         var head = HeadOf(feet, 1f);
+        if (DrawKitStaff(feet) is { } top)
+        {
+            LabelCentered("YOU", head.X, top - 26, 18, Faint);
+            return;
+        }
         Raylib.DrawRectangleRounded(new Rectangle(feet.X - 40, feet.Y - 205, 80, 140), 0.35f, 8, new Color(70, 70, 80, 255));
         Raylib.DrawRectangleRounded(new Rectangle(feet.X - 36, feet.Y - 175, 60, 110), 0.25f, 8, Apron);
         Raylib.DrawCircleV(head, HeadRadius, Skin);
-        Raylib.DrawRing(head, HeadRadius - 6, HeadRadius + 2, 170, 360, 16, StaffHair);
-        Raylib.DrawCircleV(head + new Vector2(-14, -4), 4, new Color(40, 34, 30, 255));
+        Raylib.DrawRing(head, HeadRadius - 6, HeadRadius + 2, 180, 370, 16, StaffHair);
+        Raylib.DrawCircleV(head + new Vector2(14, -4), 4, new Color(40, 34, 30, 255));
         LabelCentered("YOU", head.X, head.Y - 72, 18, Faint);
     }
 
-    // Draws the counter side-on in front of the budtender, with the till on top.
+    // Draws the counter side-on in front of the budtender, with the till on top at the customers' end (the right).
     public static void DrawCounterSide(Rectangle r)
     {
         Raylib.DrawRectangleRec(r, Wood);
         Raylib.DrawRectangleRec(new Rectangle(r.X - 10, r.Y, r.Width + 20, 12), WoodLight);
-        var till = new Rectangle(r.X + 60, r.Y - 50, 90, 50);
+        var till = new Rectangle(r.X + r.Width - 60 - 90, r.Y - 50, 90, 50);
         Raylib.DrawRectangleRec(till, new Color(70, 70, 80, 255));
         Raylib.DrawRectangleRec(new Rectangle(till.X + 10, till.Y + 8, 46, 18), new Color(120, 200, 110, 255));
     }
 
-    // Draws a customer standing at feet, facing right (toward the counter) or left, and (with showBar) their name and
+    // Draws a customer standing at feet, facing right or left (toward the counter), and (with showBar) their name and
     // a patience bar above the head. Customers with a sprite (see ArtCustomers.cs) are drawn from it; the rest as a
     // placeholder: shoes, trousers, shirt, a head with a face that follows their patience. inShot is for the order and
     // hand-over shots (see DrawCustomerSprite).
@@ -565,8 +593,8 @@ static partial class Art
         }
 
         // The budtender from behind: shoulders, back of the head, the arm out to the notepad.
-        Raylib.DrawRectangleRounded(new Rectangle(-80, 500, 420, 320), 0.3f, 10, new Color(70, 70, 80, 255));
-        Raylib.DrawLineEx(new(250, 590), new(420, 560), 54, new Color(70, 70, 80, 255));
+        Raylib.DrawRectangleRounded(new Rectangle(-80, 500, 420, 320), 0.3f, 10, Apron);
+        Raylib.DrawLineEx(new(250, 590), new(420, 560), 54, Apron);
         Raylib.DrawCircleV(new(170, 440), 112, Skin);
         Raylib.DrawCircleV(new(170, 424), 112, StaffHair);
 

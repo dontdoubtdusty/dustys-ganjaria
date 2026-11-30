@@ -26,18 +26,21 @@ sealed class Shop
     const float EndPause = 1.2f;
 
     // Shop view layout, side-on. Feet stand on two rows: the back row (door and waiting bench) and the front row
-    // (the line, facing the counter on the right). People on the back row are drawn smaller.
+    // (the line, facing the counter on the left). People on the back row are drawn smaller. The counter is on the left
+    // (since 0.23.1, owner) so customers walk in right to left, the way they face in the order and hand-over shots; x
+    // positions are measured from the right edge (FromRight).
     const float BackY = 470, FrontY = 625;
     const float BackScale = 0.82f;
-    static readonly Vector2 DoorSpot = new(85, BackY);
+    static float FromRight(float x) => Program.Width - x;
+    static readonly Vector2 DoorSpot = new(FromRight(85), BackY);
     const float LineFrontX = 850, LineGap = 120;
     const float WaitingX = 300, WaitingGap = 105;
-    static readonly Rectangle CounterRect = new(900, 520, 280, 156);
-    static readonly Vector2 BudtenderFeet = new(1205, 640);
+    static readonly Rectangle CounterRect = new(FromRight(900 + 280), 520, 280, 156);
+    static readonly Vector2 BudtenderFeet = new(FromRight(1110), 640);
     // Where a new ticket starts its flight up to the rail: the notepad in the order shot.
     static readonly Vector2 NotepadSpot = new(420, 420);
 
-    static readonly Rectangle TakeButton = new(925, 580, 230, 56);
+    static readonly Rectangle TakeButton = new(FromRight(925 + 230), 580, 230, 56);
     static readonly Rectangle CounterTab = new(225, 676, 160, 38);
     static readonly Rectangle WeighTab = new(395, 676, 160, 38);
     static readonly Rectangle PackTab = new(565, 676, 160, 38);
@@ -135,10 +138,10 @@ sealed class Shop
     public void RestartDay() => StartDay(progress.Day);
 
     // Spot in the line for place i (0 = at the counter).
-    static Vector2 LineSpot(int i) => new(LineFrontX - LineGap * i, FrontY);
+    static Vector2 LineSpot(int i) => new(FromRight(LineFrontX - LineGap * i), FrontY);
 
     // Spot at the waiting bench for place i.
-    static Vector2 WaitingSpot(int i) => new(WaitingX + WaitingGap * i, BackY);
+    static Vector2 WaitingSpot(int i) => new(FromRight(WaitingX + WaitingGap * i), BackY);
 
     // How big someone is drawn at a floor height: smaller toward the back row.
     static float DepthScale(float y) => BackScale + (1f - BackScale) * Math.Clamp((y - BackY) / (FrontY - BackY), 0f, 1f);
@@ -173,8 +176,8 @@ sealed class Shop
     // asks for big nugs, so tickets, the order shot and the hand-over show a looks request. --shot-pack (a pouch) and
     // --shot-pack-jar: one weighed order half closed on the pack station and another ticket on the rail.
     // --shot-handover: the end of a hand-over (a jar, so its nugs show); --shot-check: its bag check. --shot-results and --shot-tipjar: the two
-    // day-end screens. --shot-label: a packed jar on the label station with its peeled label sliding; --shot-peel, --shot-slap and
-    // --shot-smooth: the backing half peeled, the slap landing, the bubbles being rubbed out. --shot-intro:
+    // day-end screens. --shot-label: a packed jar on the label station with its label hanging near the guide marks; --shot-peel and
+    // --shot-slap: the label half pulled off its roll, and the instant it goes on. --shot-intro:
     // the day card, at a rank with all five strains open (a menu of three, and no next strain).
     public void StageForScreenshot(string mode)
     {
@@ -190,8 +193,8 @@ sealed class Shop
             Scoring.ScorePack(c, c, slip ? 12f : 6f, slip ? 1 : 0, 0, 0, c.Kind == ContainerKind.Pouch && slip ? 70 : 100);
         // A labeled order for the staged scores: the right strain, a little off (more so with slip).
         static LabelResult Labeled(Strain s, bool slip) =>
-            Scoring.ScoreLabel(s, s, slip ? 5f : 3f, slip ? 18f : 4f, 260f,
-                               slip ? new Vector2(0.1f, 0f) : new Vector2(0.02f, 0f));
+            Scoring.ScoreLabel(s, s, slip ? 5f : 3f, slip ? 18f : 4f, slip ? 6f : 1f,
+                               slip ? new Vector2(0.1f, 0.03f) : new Vector2(0.02f, 0f));
         if (mode == "--shot-results" || mode == "--shot-tipjar")
         {
             var w = Scoring.Score(3.5f, Scoring.RoomFor(3.5f), 3.55f, 13f, 0, 1);
@@ -277,7 +280,7 @@ sealed class Shop
             return;
         }
 
-        if (mode is "--shot-label" or "--shot-peel" or "--shot-slap" or "--shot-smooth")
+        if (mode is "--shot-label" or "--shot-peel" or "--shot-slap")
         {
             first.Wants = ContainerKind.Jar;
             var t = rail.For(first)!;
@@ -295,6 +298,7 @@ sealed class Shop
         screen = Screen.Weigh;
         PutOnWeigh(rail.For(first)!);
         if (mode == "--shot-pour") weigh.StagePour();
+        else if (mode == "--shot-snip") weigh.StageSnip();
         else weigh.StageForScreenshot(mode == "--shot-throw");
     }
 
@@ -814,10 +818,14 @@ sealed class Shop
         Art.DrawShopRoom(TicketRail.Height, BackY);
         Art.DrawDoor(DoorSpot);
         Art.DrawDoorSign(DoorSpot, phase == Phase.Open && !day.Closed);
-        Art.DrawBench(WaitingSpot(0).X - 60, WaitingSpot(MaxWaiting - 1).X + 60, BackY);
+        Art.DrawBench(WaitingSpot(MaxWaiting - 1).X - 60, WaitingSpot(0).X + 60, BackY);
 
         foreach (var c in line.Concat(waiting).Concat(leaving).OrderBy(c => c.Pos.Y))
-            Art.DrawCustomer(c, c.Pos, DepthScale(c.Pos.Y), c.Now != Customer.State.Leaving, faceLeft: c.Goal.X < c.Pos.X - 1);
+        {
+            // Walking: facing the way they go. Standing: facing the counter, on the left.
+            bool standing = Vector2.Distance(c.Pos, c.Goal) <= 1f;
+            Art.DrawCustomer(c, c.Pos, DepthScale(c.Pos.Y), c.Now != Customer.State.Leaving, faceLeft: standing || c.Goal.X < c.Pos.X - 1);
+        }
 
         Art.DrawBudtender(BudtenderFeet);
         Art.DrawCounterSide(CounterRect);

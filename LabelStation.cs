@@ -3,56 +3,40 @@ using Raylib_cs;
 
 namespace DustysGanjaria;
 
-// The label station: the closed container from Pack stands on the mat. Click the pad for the order's strain in the
-// rack: a hand holds its label up in front of the container, still on its backing. Drag the backing's tab away to
-// peel it; the label then slides back and forth over the front and starts to curl. Click to slap it on as it passes
-// the guide marks; where it lands is final. A curled label lands with air bubbles (and a lifted corner when badly
-// curled) that are rubbed flat by holding the button and moving over them. Another pad swaps the label (a peeled one
-// is tossed). The slide gets faster with rank. The shop hands it each ticket with Start and collects the result with
-// TakeShipped.
+// The label station: the closed container from Pack stands on the mat, and a roll of labels per menu strain hangs on
+// the right. Press on a roll and drag: the label peels off the roll and, once pulled far enough, tears free and hangs
+// from the hand by its top edge, swinging with the hand's speed. Let go over the container and it sticks right where
+// it is: scored on how close it is to the guide marks and how straight it hangs. Let go anywhere else and it is
+// dropped (time lost; pull another). Let go before it tears and it rolls back up. The shop hands it each ticket with
+// Start and collects the result with TakeShipped.
 sealed class LabelStation
 {
     const float FloorY = 665;
     static readonly Rectangle TicketRect = new(50, 150, 330, 110);
     // The container stands on the mat at MatX, drawn Zoom times its pack station size so placing is readable.
     const float MatX = 560, Zoom = 1.5f;
-    // The label rack: one pad per strain on the menu, stacked down the right side.
-    const float RackX = 990, RackTop = 330, PadW = 230, PadH = 84, PadGap = 22;
+    // The label rolls: one per strain on the menu, stacked down the right side; centre x, first centre y, gap, radius.
+    const float RollX = 1110, RollTop = 345, RollGap = 125, RollR = 40;
+    // The free end of each roll: this long, poking out to the left along the roll's bottom.
+    const float TailLen = 54, TailH = 22;
     // A label's size as a share of the container's front, and where the guide centre sits (share of the height).
     const float LabelW = 0.72f, LabelH = 0.3f, GuideY = 0.58f;
-    // The slide: how far either side of the guide the label travels (share of the front's width), its speed in
-    // pixels a second at rank 1, how much faster each rank above that makes it, and the most it can reach. It moves
-    // at an even speed and turns at the ends.
-    const float SlideReach = 0.5f, SlideSpeed = 260f, SlidePerRank = 0.1f, SlideMax = 460f;
-    // The held label: drawn this much bigger (nearer the viewer) and this many pixels above where it would land; its
-    // shadow and a set of corner marks in its colour sit on the landing spot, to line up with the guide marks.
-    const float HoverScale = 1.08f, HoverRise = 46f;
-    // Peeling: how far the backing's tab must be dragged (any direction) to come off.
-    const float PeelPull = 130f;
-    // Curl: a peeled label stays flat this many seconds, then curls fully over the next CurlSpan seconds.
-    const float CurlGrace = 0.7f, CurlSpan = 2f;
-    // Bubbles: a fully curled label lands with MaxBubbles; from CornerAt curl one corner lifts too. Rubbing flattens a
-    // bubble in RubTime seconds (a corner in CornerRubTime) while the mouse is held and moving within reach of it.
-    const int MaxBubbles = 5;
-    const float CornerAt = 0.5f, RubTime = 0.16f, CornerRubTime = 0.3f, RubReach = 20f;
-    // The slap: seconds for the label to hit the front, the hand stays pressed this long, then lifts away.
+    // Peeling: how far from the roll's free end the hand must pull before the label tears off.
+    const float PeelPull = 120f;
+    // The hanging label: it tilts toward SwingPerSpeed degrees per px/s of sideways hand speed (up to MaxSwing), on a
+    // spring (stiffness, damping), so a fast hand leaves it swinging and a still one lets it settle straight.
+    const float SwingPerSpeed = 0.035f, MaxSwing = 32f, SwingStiff = 140f, SwingDamp = 11f;
+    // How much of the new hand speed is taken each frame (smooths out mouse jitter).
+    const float SpeedSmooth = 0.35f;
+    // The stick: seconds for the hand to press it on, stay pressed, then lift away.
     const float SlamTime = 0.06f, PressTime = 0.12f, LiftTime = 0.22f;
-    // The jolt after the hit: the container squashes by this share and wobbles back (decay per second, wobble speed
+    // The jolt after the stick: the container squashes by this share and wobbles back (decay per second, wobble speed
     // in radians a second); the station shakes up to ShakePx pixels for ShakeTime seconds.
-    const float JoltAmp = 0.07f, JoltDecay = 9f, JoltFreq = 30f, ShakePx = 7f, ShakeTime = 0.25f;
-    // Pause between the label being done and the order counting as done, so the finish can be seen.
+    const float JoltAmp = 0.05f, JoltDecay = 9f, JoltFreq = 30f, ShakePx = 5f, ShakeTime = 0.2f;
+    // Pause between the label going on and the order counting as done, so the finish can be seen.
     const float ResultDelay = 0.9f;
 
-    enum Phase { Idle, Pick, Peel, Slide, Smooth, Done }
-
-    // An air bubble under a slapped label: where it is (share of the label's size from its centre), how much of it is
-    // left to rub out (1 to 0), and whether it is the lifted corner.
-    sealed class Bubble
-    {
-        public Vector2 At;
-        public float Left = 1f;
-        public bool Corner;
-    }
+    enum Phase { Idle, Pick, Peel, Carry, Done }
 
     static readonly Color Paper = new(245, 240, 225, 255);
 
@@ -67,29 +51,23 @@ sealed class LabelStation
     // The bag's weight as the label prints it, like "3.62 g".
     string netText = "";
 
-    // The label in play (null for none): its strain, its offset from the guide (pixels, sideways), and the way it is
-    // sliding (+1 right, -1 left).
+    // The label in play (null for none) and the roll it came from; where the hand holds it (the middle of its top
+    // edge), its tilt (degrees, clockwise) and how fast that changes, and the hand's smoothed sideways speed.
     Strain? label;
-    float offset, dir = 1f, slideSpeed;
-    // Peeling: how far the backing has been pulled (pixels from where it sat), whether its tab is held, and where.
-    Vector2 pull, grabFrom;
-    bool grabbing;
-    // The torn-off backing flying away: where, how fast, its turn and spin (degrees), and seconds left on screen.
-    Vector2 backPos, backVel;
-    float backAngle, backSpin, backLife;
-    // Seconds since the peel (the curl clock), the curl now (0-1), and seconds from pick to peel.
-    float sincePeel, curl, peelSeconds;
-    // Seconds since the slap (below zero before it), and the slap's placement: pixels off the guide and the offset
-    // as a share of the front (for the hand-over).
-    float slamT = -1f, slappedOff;
-    Vector2 slappedAt;
-    readonly List<Bubble> bubbles = new();
-    int bubbleCount;
-    // Smoothing: seconds spent rubbing out bubbles, where the rubbing hand is, whether it is rubbing, the mouse last
-    // frame (rubbing needs movement), and a timer that spaces out the rub sound.
-    float rubSeconds, rubSound;
-    Vector2 handAt, lastMouse;
-    bool rubbing;
+    int fromRoll = -1;
+    Vector2 hold;
+    float swing, swingVel, handSpeed;
+    // A dropped label falling away: where, how fast, its turn and spin (degrees), its strain, seconds left on screen.
+    Vector2 dropPos, dropVel;
+    float dropAngle, dropSpin, dropLife;
+    Strain? dropped;
+    // Seconds from the ticket's start to the first tear-off, and how many labels were dropped.
+    float peelSeconds;
+    int tossed;
+    // Seconds since the label went on (below zero before), and where it went: pixels off the guide, its tilt, and
+    // the offset as a share of the front (for the hand-over).
+    float slamT = -1f, stuckOff, stuckAngle;
+    Vector2 stuckAt;
     float seconds, doneTime;
     // started: the clock runs. frozen: a staged screenshot, held still.
     bool started, frozen;
@@ -105,7 +83,7 @@ sealed class LabelStation
     // True when the station has no ticket and can take the next one.
     public bool IsIdle => phase == Phase.Idle;
 
-    bool Slapped => slamT >= 0;
+    bool Stuck => slamT >= 0;
 
     // The container's front on the mat.
     Rectangle Front
@@ -128,29 +106,22 @@ sealed class LabelStation
 
     Vector2 LabelSize => LabelOn(Front, Vector2.Zero).Size;
     Vector2 Guide => LabelOn(Front, Vector2.Zero).Center;
-    float Reach => Front.Width * SlideReach;
 
-    // Where the held label is drawn and how big, before the slap.
-    Vector2 HeldCenter => Guide + new Vector2(offset, -HoverRise);
-    Vector2 HeldSize => LabelSize * HoverScale;
+    // The hanging label's centre: half its height below the hand, turned with its tilt.
+    Vector2 HangCenter => hold + Turn(new Vector2(0, LabelSize.Y / 2), swing);
 
-    // The backing's tab while peeling: a grab target at the label's lower left corner, moved with the pull.
-    Rectangle TabRect
+    static Vector2 Turn(Vector2 v, float degrees)
     {
-        get
-        {
-            var c = HeldCenter + pull - HeldSize / 2 + new Vector2(0, HeldSize.Y);
-            return new Rectangle(c.X - 30, c.Y - 22, 52, 40);
-        }
+        float a = degrees * MathF.PI / 180f;
+        return new(v.X * MathF.Cos(a) - v.Y * MathF.Sin(a), v.X * MathF.Sin(a) + v.Y * MathF.Cos(a));
     }
 
-    static Rectangle PadRect(int i) => new(RackX, RackTop + i * (PadH + PadGap), PadW, PadH);
+    static Vector2 RollCenter(int i) => new(RollX, RollTop + i * RollGap);
+    // The tip of a roll's free end, where the label is pulled from.
+    static Vector2 TailTip(int i) => RollCenter(i) + new Vector2(-RollR - TailLen, RollR - TailH / 2);
 
-    // The label slide's speed at a rank.
-    static float SlideSpeedFor(int rank) => MathF.Min(SlideMax, SlideSpeed * (1f + SlidePerRank * (rank - 1)));
-
-    // Starts a ticket: the closed container from Pack on the mat, and a label pad for each strain on the menu. grams
-    // is what the bag weighed; the label prints it. bagFill is the nugs in the bag. rank sets the slide's speed.
+    // Starts a ticket: the closed container from Pack on the mat, and a label roll for each strain on the menu. grams
+    // is what the bag weighed; the label prints it. bagFill is the nugs in the bag. rank is not used by this station.
     public void Start(Customer c, Container used, Strain[] dayMenu, float grams, BagFill? bagFill, int rank)
     {
         Reset();
@@ -159,7 +130,6 @@ sealed class LabelStation
         container = used;
         fill = bagFill;
         menu = dayMenu;
-        slideSpeed = SlideSpeedFor(rank);
         phase = Phase.Pick;
     }
 
@@ -173,49 +143,46 @@ sealed class LabelStation
     void Reset()
     {
         label = null;
-        offset = seconds = 0;
-        dir = 1f;
-        pull = Vector2.Zero;
-        grabbing = false;
-        backLife = 0;
-        sincePeel = curl = peelSeconds = 0;
+        fromRoll = -1;
+        swing = swingVel = handSpeed = 0;
+        dropLife = 0;
+        peelSeconds = 0;
+        tossed = 0;
         slamT = -1f;
-        slappedOff = 0;
-        slappedAt = Vector2.Zero;
-        bubbles.Clear();
-        bubbleCount = 0;
-        rubSeconds = rubSound = 0;
-        rubbing = false;
+        stuckOff = stuckAngle = 0;
+        stuckAt = Vector2.Zero;
+        seconds = 0;
         started = false;
         scored = shipped = null;
         fx.Clear();
     }
 
-    // Live values for the F1 tuning panel: the strain wanted and picked, the slide, the curl and bubbles, how far off
-    // the guide the label is and the placement a slap would score now, and time against par.
+    // Placement if the label went on now: pixels off the guide and degrees off straight (null when not over the front).
+    (float Off, float Angle)? WouldLand()
+    {
+        if (phase != Phase.Carry) return null;
+        var c = HangCenter;
+        if (!Raylib.CheckCollisionPointRec(c, Front)) return null;
+        return (Vector2.Distance(c, Guide), MathF.Abs(swing));
+    }
+
+    // Live values for the F1 tuning panel: the strain wanted and pulled, the swing, the placement a drop would score
+    // now, and time against par.
     public List<TuningLine> TuningLines()
     {
         if (phase == Phase.Idle) return new() { new("No ticket on the station.") };
         var lines = new List<TuningLine>
         {
-            new($"Wants {wantedStrain.Name}, picked: {label?.Name ?? "nothing"}", label != null && label != wantedStrain),
-            new($"Slide {slideSpeed:0} px/s (rank 1 {SlideSpeed:0}, +{SlidePerRank * 100:0}% a rank, max {SlideMax:0}), reach {Reach:0} px"),
+            new($"Wants {wantedStrain.Name}, pulled: {label?.Name ?? "nothing"}", label != null && label != wantedStrain),
+            new($"Swing {swing:0.0} deg (target {SwingPerSpeed} deg per px/s, max {MaxSwing:0}), hand {handSpeed:0} px/s"),
         };
-        if (phase == Phase.Peel) lines.Add(new($"Peel {pull.Length():0} of {PeelPull:0} px"));
-        if (phase >= Phase.Slide)
-            lines.Add(new($"Peeled at {peelSeconds:0.0} s; curl {curl * 100:0}% (flat for {CurlGrace:0.0} s, full {CurlSpan:0.0} s later)", curl > 0));
-        if (phase == Phase.Slide)
+        if (WouldLand() is { } w)
         {
-            float off = MathF.Abs(offset);
-            int place = Scoring.PlacementFor(off);
-            lines.Add(new($"Off the guide {off:0} px, full marks within {Scoring.OffFull:0}, zero at {Scoring.OffZero:0}", off > Scoring.OffFull));
-            lines.Add(new($"Placement if slapped now: {place}, bubbles {(int)MathF.Round(curl * MaxBubbles)}", place < 90));
+            lines.Add(new($"Off the guide {w.Off:0} px (full within {Scoring.OffFull:0}, zero at {Scoring.OffZero:0}), tilt {w.Angle:0.0} deg (full within {Scoring.AngleFull:0}, zero at {Scoring.AngleZero:0})", w.Off > Scoring.OffFull || w.Angle > Scoring.AngleFull));
+            lines.Add(new($"Placement if dropped now: {Scoring.PlacementFor(w.Off, w.Angle)}"));
         }
-        if (Slapped)
-        {
-            lines.Add(new($"Slapped {slappedOff:0} px off: placement {Scoring.PlacementFor(slappedOff)}"));
-            lines.Add(new($"Bubbles {bubbles.Count(b => b.Left > 0)} of {bubbleCount} left, rubbing {rubSeconds:0.00} s", bubbleCount > 0));
-        }
+        if (Stuck) lines.Add(new($"Stuck {stuckOff:0} px off, {stuckAngle:0.0} deg: placement {Scoring.PlacementFor(stuckOff, stuckAngle)}"));
+        lines.Add(new($"Dropped {tossed}, first tear at {peelSeconds:0.0} s"));
         lines.Add(new($"Time {seconds:0.0} s, par {Scoring.LabelPar:0.0} s", seconds > Scoring.LabelPar));
         return lines;
     }
@@ -228,62 +195,49 @@ sealed class LabelStation
         return done;
     }
 
-    // Sets up the station for a screenshot, the right label picked: "peel" the backing half pulled off, "slap" the
-    // instant the label hits (a curled label, so bubbles and a lifted corner), "smooth" rubbing those bubbles out,
-    // anything else the peeled label sliding just short of the guide marks, a little curled.
+    // Sets up the station for a screenshot, the right label pulled: "peel" half pulled off its roll, "slap" the
+    // instant it goes on (a little off and tilted), anything else hanging from the hand just short of the guide marks.
     public void StageForScreenshot(string kind)
     {
         frozen = true;
-        label = wantedStrain;
         started = true;
+        int i = Math.Max(0, Array.IndexOf(menu, wantedStrain));
+        label = wantedStrain;
+        fromRoll = i;
+        seconds = 1.2f;
         if (kind == "peel")
         {
             phase = Phase.Peel;
-            offset = -Reach;
-            pull = new Vector2(-50, 50);
-            grabbing = true;
-            seconds = 0.6f;
+            hold = TailTip(i) + new Vector2(-75, 20);
+            swing = 8f;
             return;
         }
-        peelSeconds = 0.6f;
-        offset = -Reach * 0.3f;
-        phase = Phase.Slide;
-        if (kind == "slap" || kind == "smooth")
+        peelSeconds = 0.9f;
+        phase = Phase.Carry;
+        hold = Guide - new Vector2(0, LabelSize.Y / 2) + new Vector2(kind == "slap" ? 7 : 26, kind == "slap" ? 3 : -30);
+        swing = kind == "slap" ? 2.5f : 6f;
+        seconds = 2.1f;
+        if (kind == "slap")
         {
-            curl = 0.7f;
-            seconds = 2.3f;
-            Slap();
+            Stick();
             fx.Clear();
-            slamT = kind == "slap" ? SlamTime + 0.03f : SlamTime + PressTime + LiftTime * 0.5f;
-            if (kind == "smooth")
-            {
-                bubbles[0].Left = 0;
-                bubbles[1].Left = 0.5f;
-                rubbing = true;
-                var (c, size) = LabelOn(Front, slappedAt);
-                handAt = c + bubbles[1].At * size;
-            }
-            return;
+            slamT = SlamTime + 0.03f;
         }
-        sincePeel = 1.1f;
-        curl = 0.2f;
-        seconds = 1.9f;
     }
 
-    // Handles input for one frame. A picked label keeps sliding (and curling) even while another screen shows.
+    // Handles input for one frame.
     public void Update(float dt, bool input)
     {
         if (frozen) return;
         dt = MathF.Min(dt, 1f / 30f);
         var mouse = Raylib.GetMousePosition();
-        // Clicks count only on the station itself, between the ticket rail and the tab bar (Space works anywhere).
+        // Clicks count only on the station itself, between the ticket rail and the tab bar.
         bool onStation = mouse.Y > TicketRail.Height && mouse.Y < FloorY + 8;
         bool click = input && Raylib.IsMouseButtonPressed(MouseButton.Left) && onStation;
         bool down = input && Raylib.IsMouseButtonDown(MouseButton.Left);
-        bool press = click || (input && Raylib.IsKeyPressed(KeyboardKey.Space));
         fx.Update(dt);
-        UpdateBacking(dt);
-        if (Slapped) slamT += dt;
+        UpdateDropped(dt);
+        if (Stuck) slamT += dt;
 
         if (phase == Phase.Done)
         {
@@ -294,183 +248,132 @@ sealed class LabelStation
         if (phase == Phase.Idle) return;
         if (started) seconds += dt;
 
-        if (phase == Phase.Smooth)
+        // The hand's sideways speed, smoothed, and the hanging label's swing toward the tilt it sets.
+        float vx = dt > 0 ? (mouse.X - hold.X) / dt : 0;
+        if (phase is Phase.Peel or Phase.Carry)
         {
-            Smooth(dt, mouse, down && onStation);
-            lastMouse = mouse;
-            return;
+            handSpeed += (vx - handSpeed) * SpeedSmooth;
+            hold = mouse;
+            float target = Math.Clamp(handSpeed * SwingPerSpeed, -MaxSwing, MaxSwing);
+            swingVel += (SwingStiff * (target - swing) - SwingDamp * swingVel) * dt;
+            swing += swingVel * dt;
         }
 
-        int pad = click ? PadAt(mouse) : -1;
-        if (pad >= 0) { Pick(menu[pad]); return; }
-
-        if (phase == Phase.Peel) Peel(mouse, click, down);
-        else if (phase == Phase.Slide)
+        switch (phase)
         {
-            offset += dir * slideSpeed * dt;
-            if (offset > Reach) { offset = Reach; dir = -1f; }
-            if (offset < -Reach) { offset = -Reach; dir = 1f; }
-            sincePeel += dt;
-            curl = Math.Clamp((sincePeel - CurlGrace) / CurlSpan, 0f, 1f);
-            if (press) Slap();
+            case Phase.Pick:
+                if (click && RollAt(mouse) is int r and >= 0) Grab(r, mouse);
+                break;
+            case Phase.Peel:
+                if (!down) { LetGoOfPeel(); break; }
+                if (Vector2.Distance(hold, TailTip(fromRoll)) >= PeelPull) TearOff();
+                break;
+            case Phase.Carry:
+                if (!down)
+                {
+                    if (WouldLand() != null) Stick();
+                    else Drop();
+                }
+                break;
         }
     }
 
-    // The rack pad under the mouse, or -1.
-    int PadAt(Vector2 mouse)
+    // The roll (or its free end) under the mouse, or -1.
+    int RollAt(Vector2 mouse)
     {
         for (int i = 0; i < menu.Length; i++)
-            if (Raylib.CheckCollisionPointRec(mouse, PadRect(i))) return i;
+        {
+            var c = RollCenter(i);
+            var tail = new Rectangle(c.X - RollR - TailLen - 10, c.Y + RollR - TailH - 10, TailLen + RollR + 10, TailH + 20);
+            if (Vector2.Distance(mouse, c) <= RollR + 8 || Raylib.CheckCollisionPointRec(mouse, tail)) return i;
+        }
         return -1;
     }
 
-    // Takes a label off a pad, still on its backing, held up at the left end of the slide. Picking another pad swaps
-    // it; a label already peeled is tossed (it cannot go back on its pad).
-    void Pick(Strain s)
+    // Takes hold of a roll's free end and starts peeling its label off.
+    void Grab(int roll, Vector2 mouse)
     {
-        if (label == s) return;
-        if (label != null && phase == Phase.Slide)
-        {
-            fx.Puff(HeldCenter, 10, 160f, new[] { Paper, label.Tag });
-            fx.Say("Tossed it", HeldCenter + new Vector2(0, -70), Art.Text, 22);
-        }
-        label = s;
-        offset = -Reach;
-        dir = 1f;
-        pull = Vector2.Zero;
-        grabbing = false;
-        sincePeel = curl = 0;
+        fromRoll = roll;
+        label = menu[roll];
+        hold = mouse;
+        swing = swingVel = handSpeed = 0;
         started = true;
         phase = Phase.Peel;
-        Audio.Play(Audio.Pluck, 0.6f, 1.1f);
+        Audio.Play(Audio.Pluck, 0.5f, 1.4f);
     }
 
-    // Peeling: grab the backing's tab and drag it away; once it has come PeelPull pixels the backing tears off and
-    // flies away, and the label starts to slide. Letting go early leaves it half peeled, to grab again.
-    void Peel(Vector2 mouse, bool click, bool down)
+    // Let go before the label tore off: it rolls back up.
+    void LetGoOfPeel()
     {
-        if (click && Raylib.CheckCollisionPointRec(mouse, TabRect))
-        {
-            grabbing = true;
-            grabFrom = mouse - pull;
-            Audio.Play(Audio.Pluck, 0.4f, 1.5f);
-        }
-        if (!down) grabbing = false;
-        if (!grabbing) return;
+        label = null;
+        fromRoll = -1;
+        phase = Phase.Pick;
+        Audio.Play(Audio.Pluck, 0.3f, 0.9f);
+    }
 
-        pull = mouse - grabFrom;
-        if (pull.Length() < PeelPull) return;
-
-        // Torn off: the backing flies off the way it was pulled.
-        var away = Vector2.Normalize(pull);
-        backPos = HeldCenter + pull;
-        backVel = away * 420f + new Vector2(0, -160f);
-        backAngle = 0;
-        backSpin = (away.X < 0 ? -1f : 1f) * 540f;
-        backLife = 1.2f;
-        pull = Vector2.Zero;
-        grabbing = false;
-        peelSeconds = seconds;
-        sincePeel = curl = 0;
-        phase = Phase.Slide;
+    // Pulled far enough: the label tears off the roll and hangs from the hand.
+    void TearOff()
+    {
+        if (peelSeconds <= 0) peelSeconds = seconds;
+        phase = Phase.Carry;
         Audio.Play(Audio.Peel, 0.8f);
+        fx.Puff(TailTip(fromRoll), 5, 90f, new[] { Paper });
     }
 
-    // Moves the torn-off backing as it falls away.
-    void UpdateBacking(float dt)
+    // Let go away from the container: the label falls away and is lost; pull another.
+    void Drop()
     {
-        if (backLife <= 0) return;
-        backLife -= dt;
-        backVel.Y += Physics.Gravity * 0.6f * dt;
-        backPos += backVel * dt;
-        backAngle += backSpin * dt;
+        dropped = label;
+        dropPos = HangCenter;
+        dropVel = new Vector2(handSpeed * 0.4f, -60f);
+        dropAngle = swing;
+        dropSpin = (handSpeed >= 0 ? 1f : -1f) * 220f;
+        dropLife = 1.2f;
+        tossed++;
+        fx.Say("Dropped it", hold + new Vector2(0, -40), Art.Text, 22);
+        label = null;
+        fromRoll = -1;
+        phase = Phase.Pick;
+        Audio.Play(Audio.Pluck, 0.4f, 0.7f);
     }
 
-    // Slaps the sliding label onto the front where it is: placement is fixed now, and its curl decides how many air
-    // bubbles it lands with. The station shakes and the container jolts.
-    void Slap()
+    // Moves a dropped label as it falls away.
+    void UpdateDropped(float dt)
     {
+        if (dropLife <= 0) return;
+        dropLife -= dt;
+        dropVel.Y += Physics.Gravity * 0.5f * dt;
+        dropVel.X *= MathF.Exp(-2f * dt);
+        dropPos += dropVel * dt;
+        dropAngle += dropSpin * dt;
+    }
+
+    // Let go over the container: the label goes on right where it hangs, pressed flat by the hand. Scored now.
+    void Stick()
+    {
+        var c = HangCenter;
         slamT = 0;
-        slappedOff = MathF.Abs(offset);
-        slappedAt = new Vector2(offset / Front.Width, 0f);
-        MakeBubbles();
-        phase = Phase.Smooth;
-        Audio.Play(Audio.Slap, 1f);
+        stuckOff = Vector2.Distance(c, Guide);
+        stuckAngle = swing;
+        var f = Front;
+        stuckAt = (c - Guide) / new Vector2(f.Width, f.Height);
+        Audio.Play(Audio.Slap, 0.8f);
 
-        var (center, _) = LabelOn(Front, slappedAt);
-        fx.Puff(center, 12, 170f, new[] { Paper, label!.Tag });
+        fx.Puff(c, 10, 150f, new[] { Paper, label!.Tag });
         var pop = new Vector2(MatX, Front.Y - 70);
-        int place = Scoring.PlacementFor(slappedOff);
+        int place = Scoring.PlacementFor(stuckOff, MathF.Abs(stuckAngle));
         if (label != wantedStrain) fx.Say($"Wrong label! (they wanted {wantedStrain.Name})", pop, Art.Warn, 22);
         else if (place >= 95) fx.Say("Dead on!", pop, Art.Accent);
-        else if (place >= 70) fx.Say("Nice slap", pop, Art.Accent, 26);
-        else fx.Say("A bit off", pop, Art.Text, 26);
-    }
+        else if (place >= 70) fx.Say("Nice", pop, Art.Accent, 26);
+        else fx.Say(MathF.Abs(stuckAngle) > Scoring.AngleFull * 3 ? "A bit crooked" : "A bit off", pop, Art.Text, 26);
 
-    // Scatters air bubbles over the label for its curl (kept apart from each other), plus the lifted corner.
-    void MakeBubbles()
-    {
-        bubbles.Clear();
-        int n = (int)MathF.Round(curl * MaxBubbles);
-        for (int i = 0; i < n; i++)
-        {
-            var at = Vector2.Zero;
-            for (int tries = 0; tries < 12; tries++)
-            {
-                at = new Vector2((float)rng.NextDouble() * 0.7f - 0.35f, (float)rng.NextDouble() * 0.5f - 0.25f);
-                if (bubbles.All(b => Vector2.Distance(b.At * new Vector2(3f, 1f), at * new Vector2(3f, 1f)) > 0.3f)) break;
-            }
-            bubbles.Add(new Bubble { At = at });
-        }
-        if (curl >= CornerAt) bubbles.Add(new Bubble { At = new Vector2(0.5f, 0.5f), Corner = true });
-        bubbleCount = bubbles.Count;
-    }
-
-    // Smoothing: once the hand has pressed, rubbing (button held, mouse moving) over a bubble flattens it. When none
-    // are left the label is done and scored.
-    void Smooth(float dt, Vector2 mouse, bool down)
-    {
-        rubbing = down;
-        handAt = mouse;
-        if (slamT < SlamTime + PressTime) return;
-        if (bubbles.All(b => b.Left <= 0)) { Finish(); return; }
-
-        rubSeconds += dt;
-        rubSound -= dt;
-        if (!down || Vector2.Distance(mouse, lastMouse) < 0.5f) return;
-
-        var (center, size) = LabelOn(Front, slappedAt);
-        foreach (var b in bubbles)
-        {
-            if (b.Left <= 0) continue;
-            var at = BubblePoint(center, size, b);
-            float reach = RubReach + (b.Corner ? size.Y * 0.2f : 0f);
-            if (Vector2.Distance(mouse, at) > reach) continue;
-            b.Left -= dt / (b.Corner ? CornerRubTime : RubTime);
-            if (rubSound <= 0) { Audio.Play(Audio.Rub, 0.5f); rubSound = 0.09f; }
-            if (b.Left > 0) continue;
-            b.Left = 0;
-            Audio.Play(Audio.Tick, 0.7f, 1.6f);
-            fx.Puff(at, 4, 80f, new[] { Paper });
-        }
-    }
-
-    // Where a bubble is on the label: its point for rubbing (a corner's sits just inside the corner).
-    static Vector2 BubblePoint(Vector2 center, Vector2 size, Bubble b) =>
-        b.Corner ? center + size / 2 - new Vector2(size.Y * 0.14f) : center + b.At * size;
-
-    // The label is flat: score it and hold the result for a moment so the finish can be seen.
-    void Finish()
-    {
-        scored = Scoring.ScoreLabel(wantedStrain, label!, seconds, slappedOff, slideSpeed, slappedAt,
-                                    peelSeconds, curl, bubbleCount, rubSeconds);
-        if (bubbleCount > 0) fx.Say("Smooth", new Vector2(MatX, Front.Y - 40), Art.Accent, 22);
+        scored = Scoring.ScoreLabel(wantedStrain, label!, seconds, stuckOff, MathF.Abs(stuckAngle), stuckAt, peelSeconds, tossed);
         doneTime = 0;
         phase = Phase.Done;
     }
 
-    // Draws the station. The ticket holder glows while a ticket is dragged toward an idle station. After a slap the
-    // whole station shakes for a moment.
+    // Draws the station. The ticket holder glows while a ticket is dragged toward an idle station. After the label
+    // goes on, the whole station shakes for a moment.
     public void Draw(Customer? customer, int ticketNumber, bool dropGlow)
     {
         var mouse = Raylib.GetMousePosition();
@@ -482,10 +385,13 @@ sealed class LabelStation
         Art.DrawTicket(TicketRect, customer, ticketNumber, dropGlow && phase == Phase.Idle);
         if (phase != Phase.Idle)
         {
-            Art.DrawLabelRack(new Rectangle(RackX - 16, RackTop - 16, PadW + 32, menu.Length * (PadH + PadGap) - PadGap + 32));
-            bool picking = phase is Phase.Pick or Phase.Peel or Phase.Slide;
+            Art.DrawLabelRack(new Rectangle(RollX - RollR - TailLen - 30, RollTop - RollR - 30, RollR * 2 + TailLen + 60,
+                                            (menu.Length - 1) * RollGap + RollR * 2 + 60));
             for (int i = 0; i < menu.Length; i++)
-                Art.DrawLabelPad(PadRect(i), menu[i], picking && Raylib.CheckCollisionPointRec(mouse, PadRect(i)));
+            {
+                bool hover = phase == Phase.Pick && RollAt(mouse) == i;
+                Art.DrawLabelRoll(RollCenter(i), RollR, TailLen, TailH, menu[i], hover);
+            }
         }
 
         Art.DrawMat(MatX, FloorY, false, phase == Phase.Idle, "LABEL HERE");
@@ -493,90 +399,78 @@ sealed class LabelStation
         {
             var front = JoltedFront();
             Art.DrawPackedContainer(front, container, wantedStrain, true, fill);
-            if (!Slapped) Art.DrawLabelGuide(Guide, LabelSize);
-            if (label != null) DrawLabel(front, mouse);
+            if (!Stuck)
+            {
+                // The guide marks light up when a drop now would be dead on.
+                bool deadOn = WouldLand() is { } w && Scoring.PlacementFor(w.Off, w.Angle) >= 95;
+                Art.DrawLabelGuide(Guide, LabelSize, deadOn ? Art.Accent : null);
+            }
+            if (label != null) DrawLabel(front);
         }
-        if (backLife > 0) Art.DrawLabelBacking(backPos, HeldSize, backAngle, false);
+        if (dropLife > 0 && dropped != null)
+            Art.DrawStrainLabel(dropPos, LabelSize, dropAngle, dropped, true, false, 0, false);
 
         fx.Draw();
         Rlgl.PopMatrix();
         DrawHud();
     }
 
-    // The station's shake offset just after a slap: strong at the hit, gone after ShakeTime.
+    // The station's shake offset just after the label goes on: strong at the hit, gone after ShakeTime.
     Vector2 Shake()
     {
-        if (!Slapped || slamT < SlamTime || slamT > SlamTime + ShakeTime) return Vector2.Zero;
+        if (!Stuck || slamT < SlamTime || slamT > SlamTime + ShakeTime) return Vector2.Zero;
         float u = slamT - SlamTime, k = 1f - u / ShakeTime;
         return new Vector2(MathF.Sin(u * 97f), MathF.Cos(u * 71f) * 0.6f) * ShakePx * k * k;
     }
 
-    // The container's front squashed by the jolt after a slap (bottom stays on the mat), wobbling back to rest.
+    // The container's front squashed by the jolt after the stick (bottom stays on the mat), wobbling back to rest.
     Rectangle JoltedFront()
     {
         var f = Front;
-        if (!Slapped || slamT < SlamTime) return f;
+        if (!Stuck || slamT < SlamTime) return f;
         float u = slamT - SlamTime;
         float sq = JoltAmp * MathF.Exp(-u * JoltDecay) * MathF.Cos(u * JoltFreq);
         float w = f.Width * (1f + sq * 0.5f), h = f.Height * (1f - sq);
         return new Rectangle(f.X + (f.Width - w) / 2, f.Y + f.Height - h, w, h);
     }
 
-    // Draws the label in its current state: held on its backing, peeling, sliding and curling, slamming down with
-    // the hand, or stuck on with its bubbles; plus the hand that holds, slaps or rubs it.
-    void DrawLabel(Rectangle front, Vector2 mouse)
+    // Draws the label: peeling off its roll (a strip still joins it to the roll), hanging from the hand, or stuck on
+    // with the hand pressing it flat and lifting away.
+    void DrawLabel(Rectangle front)
     {
-        var (land, landSize) = LabelOn(front, Slapped ? slappedAt : new Vector2(offset / Front.Width, 0f));
-        if (!Slapped)
+        var size = LabelSize;
+        if (!Stuck)
         {
-            // Its shadow on the landing spot, then the backing (while on), the label, its curl and the holding hand.
-            Raylib.DrawRectangleRec(new Rectangle(land.X - landSize.X / 2, land.Y - landSize.Y / 2, landSize.X, landSize.Y),
-                                    new Color(0, 0, 0, 70));
-            Art.DrawLabelGuide(land, landSize, label!.Tag);
-            var c = HeldCenter;
-            var size = HeldSize;
+            var c = HangCenter;
             if (phase == Phase.Peel)
-                Art.DrawLabelBacking(c + pull, size, pull.X * -0.06f,
-                                     !grabbing && Raylib.CheckCollisionPointRec(mouse, TabRect));
-            Art.DrawStrainLabel(c, size, 0, label!, false, false, 0, false, netText);
-            if (phase == Phase.Slide) Art.DrawLabelCurl(c, size, curl);
-            Art.DrawSlapHand(HandOn(c, size), size.Y / 80f, 1f);
+            {
+                // The strip still on the roll, from its free end to the label's near top corner.
+                var corner = hold + Turn(new Vector2(size.X / 2, 0), swing);
+                Raylib.DrawLineEx(TailTip(fromRoll), corner, TailH * 0.8f, Paper);
+                Raylib.DrawLineEx(TailTip(fromRoll), corner, 2f, label!.Tag);
+            }
+            Art.DrawStrainLabel(c, size, swing, label!, true, false, 0, false, netText);
+            Art.DrawPinchHand(hold);
             return;
         }
 
-        // Slamming down: from held to the front, speeding up, then a squash on impact that settles.
-        float k = Math.Clamp(slamT / SlamTime, 0f, 1f);
-        k *= k;
-        var held = Guide + new Vector2(slappedAt.X * Front.Width, -HoverRise);
-        var at = Vector2.Lerp(held, land, k);
-        var labelSize = landSize * (HoverScale + (1f - HoverScale) * k);
+        var (at, landSize) = LabelOn(front, stuckAt);
         if (slamT >= SlamTime)
         {
             float u = MathF.Max(0, 1f - (slamT - SlamTime) * 4f);
-            labelSize *= new Vector2(1f + 0.06f * u, 1f - 0.1f * u);
+            landSize *= new Vector2(1f + 0.05f * u, 1f - 0.08f * u);
         }
-        Art.DrawStrainLabel(at, labelSize, 0, label!, false, false, 0, false, netText);
-        foreach (var b in bubbles)
-        {
-            if (b.Left <= 0) continue;
-            if (b.Corner) Art.DrawLabelCorner(at, labelSize, b.Left);
-            else Art.DrawLabelBubble(at + b.At * labelSize, labelSize.Y * 0.13f + 4f, b.Left);
-        }
+        Art.DrawStrainLabel(at, landSize, stuckAngle, label!, false, false, 0, false, netText);
 
-        // The hand presses, then lifts up and away, fading; while rubbing, a smaller hand follows the mouse.
+        // The hand presses, then lifts up and away, fading.
         float lift = Math.Clamp((slamT - SlamTime - PressTime) / LiftTime, 0f, 1f);
         if (lift < 1f)
         {
             float pressed = slamT >= SlamTime && lift <= 0 ? 1.06f : 1f;
-            var hand = HandOn(at, labelSize) + new Vector2(30f, -70f) * lift;
-            Art.DrawSlapHand(hand, labelSize.Y / 80f * pressed * (1f + 0.25f * lift), 1f - lift);
+            var hand = at + new Vector2(landSize.X * 0.5f + 4f, -landSize.Y * 0.18f) + new Vector2(30f, -70f) * lift;
+            Art.DrawSlapHand(hand, landSize.Y / 80f * pressed * (1f + 0.25f * lift), 1f - lift);
         }
-        if (phase == Phase.Smooth && rubbing && lift > 0)
-            Art.DrawSlapHand(handAt + new Vector2(0, 8), 0.55f, 0.9f);
     }
-
-    // Where the hand's palm sits on a label: on its top right corner, clear of the strain name.
-    static Vector2 HandOn(Vector2 center, Vector2 size) => center + new Vector2(size.X * 0.5f + 4f, -size.Y * 0.18f);
 
     // Draws the hint for the current step and the timer.
     void DrawHud()
@@ -584,10 +478,9 @@ sealed class LabelStation
         string hint = phase switch
         {
             Phase.Idle => "No ticket on the station. Drag a packed ticket down from the rail.",
-            Phase.Pick => "Click the order's strain in the label rack.",
-            Phase.Peel => "Grab the backing's tab and drag it away to peel it.\nWrong strain? Click the right pad to swap.",
-            Phase.Slide => "Click to slap it on as it lines up with the corner marks.\nIt curls if you wait: curled labels land with bubbles.",
-            Phase.Smooth when bubbles.Any(b => b.Left > 0) => "Hold the button and rub out the bubbles.",
+            Phase.Pick => "Press on the order's strain roll and pull a label off.",
+            Phase.Peel => "Keep pulling to tear it off.",
+            Phase.Carry => "Let go over the corner marks. Slow down so it hangs straight.",
             _ => "",
         };
         Art.Label(hint, 420, 150, 22, Art.Faint);

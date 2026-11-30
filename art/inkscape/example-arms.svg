@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Example: a customer built from simple shapes, one hand in the pocket (far arm) and one hanging (near arm).
+     Same cell as template.svg (422 x 705, feet at y 692). Open it with File > Open and click through the shapes. -->
+<svg xmlns="http://www.w3.org/2000/svg"
+     xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+     xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+     width="422" height="705" viewBox="0 0 422 705">
+  <sodipodi:namedview pagecolor="#5a5f61" inkscape:pagecheckerboard="true" inkscape:document-units="px">
+    <sodipodi:guide position="0,13" orientation="0,1" inkscape:label="ground line (feet)" inkscape:color="rgb(194,86,40)"/>
+  </sodipodi:namedview>
+
+  <!-- Legs layer: two rectangles turned into paths (wide hip, narrow ankle, a knee point), shoes as wedges. -->
+  <g inkscape:groupmode="layer" inkscape:label="Legs" id="layer-legs">
+    <g id="legs-slacks" inkscape:label="legs-slacks">
+      <path id="leg-far" inkscape:label="leg-far" fill="#9A948A" d="M 207,356 L 248,356 L 243,515 L 238,674 L 214,674 L 219,515 Z"/>
+      <path id="leg-near" inkscape:label="leg-near" fill="#9A948A" d="M 163,356 L 212,356 L 204,512 L 194,678 L 168,678 L 175,512 Z"/>
+      <path id="shoe-far" inkscape:label="shoe-far" fill="#383E40" d="M 211,668 L 241,666 L 262,686 L 258,692 L 209,692 Z"/>
+      <path id="shoe-near" inkscape:label="shoe-near" fill="#383E40" d="M 164,672 L 197,670 L 216,688 L 212,692 L 160,692 Z"/>
+    </g>
+  </g>
+
+  <!-- Body layer, bottom to top: far arm (behind the shirt), its pocket, neck, shirt, collar, belt. -->
+  <g inkscape:groupmode="layer" inkscape:label="Body" id="layer-body">
+    <g id="arm-pocket" inkscape:label="arm-pocket (far arm, below the shirt)">
+      <path id="far-arm" inkscape:label="far-arm" fill="#367E7A" d="M 238,194 L 270,198 L 290,290 L 262,380 L 240,376 L 262,292 Z"/>
+      <path id="pocket-lip" inkscape:label="pocket-lip (covers the hand)" fill="#9A948A" d="M 228,364 L 262,362 L 260,390 L 230,392 Z"/>
+      <path id="pocket-slit" inkscape:label="pocket-slit" fill="#2A2A25" d="M 230,363 L 261,361 L 260,367 L 231,369 Z"/>
+    </g>
+    <path id="neck" inkscape:label="neck" fill="#D1995C" d="M 190,150 L 218,150 L 220,192 L 188,192 Z"/>
+    <path id="shirt" inkscape:label="shirt" fill="#367E7A" d="M 162,192 L 258,186 L 245,362 L 168,364 Z"/>
+    <path id="undershirt" inkscape:label="undershirt" fill="#E9E2B6" d="M 192,188 L 220,187 L 207,214 Z"/>
+    <path id="belt" inkscape:label="belt" fill="#383E40" d="M 162,350 L 248,348 L 247,364 L 163,366 Z"/>
+  </g>
+
+  <!-- Arms layer (in front of everything): near arm hanging, short sleeve, forearm, mitten hand. -->
+  <g inkscape:groupmode="layer" inkscape:label="Arms" id="layer-arms">
+    <g id="arm-hang" inkscape:label="arm-hang (near arm)">
+      <path id="forearm" inkscape:label="forearm" fill="#E8C3A0" d="M 136,250 L 160,256 L 142,370 L 120,364 Z"/>
+      <ellipse id="hand" inkscape:label="hand (mitten)" fill="#E8C3A0" cx="129" cy="384" rx="14" ry="21"/>
+      <path id="thumb" inkscape:label="thumb (wedge)" fill="#E8C3A0" d="M 135,370 L 150,380 L 139,390 Z"/>
+      <path id="sleeve" inkscape:label="sleeve" fill="#367E7A" d="M 152,190 L 184,196 L 164,264 L 132,256 Z"/>
+    </g>
+  </g>
+
+  <!-- Head layer: head, ear. -->
+  <g inkscape:groupmode="layer" inkscape:label="Head" id="layer-head">
+    <ellipse id="head" inkscape:label="head" fill="#E8C3A0" cx="208" cy="116" rx="40" ry="47"/>
+    <ellipse id="ear" inkscape:label="ear" fill="#D1995C" cx="180" cy="122" rx="8" ry="13"/>
+  </g>
+
+  <!-- Hair layer: the cap (crown and brim) stands in for hair. -->
+  <g inkscape:groupmode="layer" inkscape:label="Hair" id="layer-hair">
+    <path id="cap-crown" inkscape:label="cap-crown" fill="#367E7A" d="M 166,98 L 172,70 L 206,56 L 242,66 L 250,94 Z"/>
+    <path id="cap-brim" inkscape:label="cap-brim" fill="#4F6D8F" d="M 226,88 L 280,84 L 274,98 L 228,100 Z"/>
+  </g>
+
+  <!-- Face calm layer: dot eyes, wedge nose, line mouth. -->
+  <g inkscape:groupmode="layer" inkscape:label="Face calm" id="layer-face-calm">
+    <ellipse id="eye-near" fill="#2A2A25" cx="220" cy="118" rx="3.5" ry="4"/>
+    <ellipse id="eye-far" fill="#2A2A25" cx="240" cy="117" rx="3" ry="4"/>
+    <path id="nose" inkscape:label="nose" fill="#D1995C" d="M 243,120 L 258,138 L 242,140 Z"/>
+    <path id="mouth" inkscape:label="mouth" fill="#2A2A25" d="M 214,150 L 231,148 L 231,152 L 214,154 Z"/>
+  </g>
+
+  <!-- Notes layer: explanations off the page to the right, so they never export. Hide or delete freely. -->
+  <g inkscape:groupmode="layer" inkscape:label="Notes" id="layer-notes" sodipodi:insensitive="true"
+     font-family="sans-serif" font-size="13" fill="#2A2A25">
+    <g stroke="#C25628" stroke-width="1.5" fill="none">
+      <path d="M 284,260 L 440,250"/>
+      <path d="M 262,376 L 440,376"/>
+      <path d="M 150,384 L 440,470"/>
+      <path d="M 226,520 L 440,580"/>
+    </g>
+    <text x="446" y="238">Far arm (Body layer, BELOW the shirt).</text>
+    <text x="446" y="254">Bent out at the elbow: the gap of</text>
+    <text x="446" y="270">background shows its shape, same teal.</text>
+    <text x="446" y="364">Pocket: a gray lip over the arm's end</text>
+    <text x="446" y="380">and a dark slit. No hand to draw.</text>
+    <text x="446" y="458">Near arm (Arms layer, in front):</text>
+    <text x="446" y="474">angled away from the shirt so a gap</text>
+    <text x="446" y="490">splits the teal. Mitten hand = oval</text>
+    <text x="446" y="506">+ thumb wedge. No fingers.</text>
+    <text x="446" y="568">Legs: rectangles turned into paths,</text>
+    <text x="446" y="584">wide at the hip, narrow at the ankle,</text>
+    <text x="446" y="600">a middle point for the knee.</text>
+  </g>
+</svg>

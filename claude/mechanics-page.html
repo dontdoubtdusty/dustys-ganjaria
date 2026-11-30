@@ -1,6 +1,6 @@
-<title>Mechanic Intersectionality Tool</title>
+<title>Design page</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="mechanics-kit" content="1.0.0">
+<meta name="mechanics-kit" content="1.1.0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
 
@@ -8,11 +8,11 @@
 <script type="application/json" id="mechanics-data">
 {
   "project": "Dusty's Ganjaria",
-  "eyebrow": "Dusty's Ganjaria design tool",
+  "eyebrow": "Dusty's Ganjaria design page",
   "accent": { "light": "#3f8a36", "dark": "#7fd672" },
-  "about": "A link means the player can SEE mechanic 'from' change mechanic 'to'; code links with no visible effect do not count. Direct effects only. Levels: 1 flavor (a cosmetic touch), 2 nudge (changes odds or choices), 3 drives (B depends on A). Ideas are proposed links, not built. Checked against Shop.cs, Day.cs, HandOver.cs, DayEnd.cs, Progress.cs, Customer.cs, TicketRail.cs, OrderShot.cs, Audio.cs, WeighStation.cs, PackStation.cs, LabelStation.cs, Strain.cs, Physics.cs, Bag.cs, IdCard.cs and Scoring.cs at 0.21.0: shop days, the counter (shop view, order shot with the ID check, hand-over shot), the ticket rail, strains and the day menu, the weigh, pack and label stations and the day end (results, tip jar, rank) exist so far.",
-  "updated": "2026-11-26",
-  "version": "0.21.0",
+  "about": "A link means the player can SEE mechanic 'from' change mechanic 'to'; code links with no visible effect do not count. Direct effects only. Levels: 1 flavor (a cosmetic touch), 2 nudge (changes odds or choices), 3 drives (B depends on A). Ideas are proposed links, not built. Checked against ArtRig.cs (customers only look different; no mechanic links), Shop.cs, Day.cs, HandOver.cs, DayEnd.cs, Progress.cs, Customer.cs, TicketRail.cs, OrderShot.cs, Audio.cs, WeighStation.cs, PackStation.cs, LabelStation.cs, Strain.cs, Physics.cs, Bag.cs, IdCard.cs and Scoring.cs at 0.24.0: shop days, the counter (shop view, order shot with the ID check, hand-over shot), the ticket rail, strains and the day menu, the weigh, pack and label stations and the day end (results, tip jar, rank) exist so far.",
+  "updated": "2026-11-28",
+  "version": "0.24.0",
   "levels": [
     { "level": 0, "name": "None", "percent": 0 },
     { "level": 1, "name": "Flavor", "percent": 33 },
@@ -39,27 +39,28 @@
     { "id": "request", "name": "Looks requests", "group": "order", "summary": "From day 3 about 1 in 5 customers asks for Big nugs (at least 70% of the bag's weight in the strain's large pieces) or No shake (no shake piece at all: shake is its own kind of piece, the flat leafy crumbs, fixed when the jar is filled, so a chipped small bud never becomes shake; the station ticket shows a crossed-out crumb). They say it last in the order shot; it is written on the notepad, the station ticket and the rail card. Scores do not change." },
     { "id": "order", "name": "Order ticket", "group": "order", "summary": "Each order asks for 1 g, 3.5 g or 7 g of one strain from the day's menu, in a pouch or a jar, with the customer's name and patience bar; the strain shows as a coloured tag. The customer only says the kind; the budtender writes the size that the grams need on the ticket (Jar L, Pouch S), in the shelf labels' words." },
     { "id": "strain", "name": "Strains and menu", "group": "order", "summary": "Five strains, each with its own bud colours, bud size mix and label colour: Prairie Haze, Midnight Kush and Copper Sun from day 1, Frost Mule at rank 3, Dust Devil at rank 5. Each day's menu holds up to 3 (the newest unlocked always on), shown on the day card with the next strain to unlock." },
-    { "id": "jar", "name": "Strain jars", "group": "station", "summary": "A jar per strain on the menu, side by side and tagged with its name, each a settled pile of that strain's buds plus small shake; a bud's size matches its weight. Every jar holds enough small buds and shake to make the order without its large buds, so a chunky strain never makes a small order impossible, and is checked that some set of its whole pieces lands in the green (nugs are never broken). Buds of the wrong strain weigh on the scale but do not count toward the order, and each costs 15 handling." },
-    { "id": "physics", "name": "Tongs and physics", "group": "station", "summary": "The tongs pick one nug at a time; a heavy nug lags and swings behind them. A let-go nug keeps the tongs' speed; if its first landing is hard (faster than about a 60 px fall) it chips a crumb: 5% of it (at least 0.02 g), given away, 5 handling. Shake never chips. Loose nugs and the thrown sealed bag fall, roll and push each other; hard landings tick, squash and throw off leaf bits." },
+    { "id": "jar", "name": "Strain jars", "group": "station", "summary": "A jar per strain on the menu, side by side and tagged with its name, each a settled pile of that strain's buds plus small shake; a bud's size matches its weight. Every jar holds enough small buds and shake to make the order without its large buds, so a chunky strain never makes a small order impossible, and is checked that some set of its whole pieces lands in the green (nugs are never broken). Snipped pieces fly back into their own jar. Buds of the wrong strain weigh on the scale but do not count toward the order, and each costs 15 handling." },
+    { "id": "physics", "name": "Toss and physics", "group": "station", "summary": "Click a loose nug (in a jar or anywhere on the counter) and it is tossed onto the weigh tray in an arc, landing softly; several can be in the air at once. Loose nugs and the thrown sealed bag fall, roll and push each other; hard landings tick, squash and throw off leaf bits. Nothing chips any more." },
+    { "id": "snip", "name": "Scissors snip", "group": "station", "summary": "Hover a nug on the tray and scissors show a dashed cut line where the mouse is, the piece past it dimmed. Click to snip: that piece (by its share of the nug's area, at least 0.02 g) flies back to its jar and the nug shrinks. Near its left edge, or for shake, the whole nug goes back. This is how a heavy tray is trimmed to the weight." },
     { "id": "tray", "name": "Weigh tray", "group": "station", "summary": "Nugs go on a tray on the scale. Grab it by the handle (only with nugs on it) and carry it: with its lip over the bag's mouth it tips toward 55 degrees and the nugs slide in one after another, keeping 80% of the tray's speed, so a fast swing throws them past. Let go and it glides back to the scale with whatever is left. It holds about 4 g, so 7 g takes two scoops or more." },
     { "id": "bag", "name": "Bag", "group": "station", "summary": "An open bag, sized for the order, stands ready on the counter beside the scale; only buds inside it are sealed in." },
-    { "id": "scale", "name": "Scale dial", "group": "station", "summary": "A spring needle that overshoots and settles on a running total: what is already in the bag plus what is on the tray (only the bag while the tray is lifted), so an order can take several scoops; a blue arc and marker show the bag's part. The green band runs from the order weight up to the weigh-heavy cap, the order plus 6% or 0.15 g, whichever is more; a red arc marks under the weight. The band glows while the needle is in it and dings once the weight sits there. No number readout." },
-    { "id": "zip", "name": "Zip seal", "group": "station", "summary": "Drag the zip tab across the bag; each tooth clicks shut. Too fast or off the line and it slips open; the tab shakes and reddens just before. Sealing presses the bag to 60 percent size and pops up how the weight came out." },
+    { "id": "scale", "name": "Scale dial", "group": "station", "summary": "A spring needle that overshoots and settles on a running total: what is already in the bag plus what is on the tray (only the bag while the tray is lifted), so an order can take several scoops; a blue arc and marker show the bag's part. The green band runs from the order weight up to the weigh-heavy cap, the order plus 6% or 0.15 g, whichever is more; a red arc marks under the weight. The band glows while the needle is in it and dings once the weight sits there. A gold sliver at the start of the band (the first 0.03 g over the order weight) marks an exact hit. No number readout." },
+    { "id": "zip", "name": "Zip seal", "group": "station", "summary": "Drag the zip tab across the bag; each tooth clicks shut. Too fast or off the line and it slips open; the tab shakes and reddens just before. Sealing presses the bag to 60 percent size and pops up how the weight came out: EXACT (gold, with the streak count), In the green, short or over." },
     { "id": "bin", "name": "OUT bin", "group": "station", "summary": "Throw the sealed bag into the bin; it ships once it sits still inside, the bin wobbles, and a throw that lands straight in pops Clean throw (no points). A moment later its ticket flies back up to the rail, weighed." },
     { "id": "shelf", "name": "Container shelf", "group": "packg", "summary": "Small and large pouches and jars (small on the shelf for 1 g and 3.5 g, large on the table for 7 g). Drag one onto the mat; until the bag is in, dragging another one on replaces it." },
     { "id": "packbag", "name": "Bag drop", "group": "packg", "summary": "The sealed bag waits in the IN tray until a container is on the mat, then is hoisted onto an overhead rail and slides back and forth over it (about 480 px/s over the mouth). Click or Space drops it straight down: close enough over the mouth it slides in and is locked in; a 7 g bag over a small container rests on the rim (Too big); otherwise it is knocked off the rim onto the table, counts as dropped, and is hoisted back." },
     { "id": "lid", "name": "Jar lid notch", "group": "packg", "summary": "A notch circles a dial above the lid (230 degrees a second). Click when it is on the mark at the top (within 17 degrees): the lid turns one step, clicks and sinks, a pip lights, and the notch speeds up 22%. Three turns close it. A click off the mark cross-threads: the lid jumps and reddens, no turn." },
     { "id": "strip", "name": "Pouch heat seal", "group": "packg", "summary": "Hold the mouse (or Space): the sealer jaws clamp the strip and a heat gauge beside the pouch fills in 1.5 s. Let go in the green band (60-78%) to seal; the middle is perfect. Early leaves gaps in the seal, late scorches it dark with smoke; a full gauge scorches and seals by itself. One try." },
     { "id": "restart", "name": "Start over", "group": "packg", "summary": "Puts the container back and the bag in the tray, adding 5 s to the packing clock. The only way out of a wrong container." },
-    { "id": "rack", "name": "Label rack", "group": "labelg", "summary": "The closed container from Pack stands on the mat; a pad of labels for each strain on the menu hangs in the rack. Take the label for the order's strain; corner marks on the container show where it goes. The label prints the bag's net weight." },
-    { "id": "peel", "name": "Label peel", "group": "labelg", "summary": "Clicking a pad puts its label in a hand over the container, still on its backing. Grab the backing's tab and drag it 130 px away (any direction) to tear it off. Another pad swaps the label before the peel; after it, the peeled label is tossed." },
-    { "id": "swing", "name": "Label slide and curl", "group": "labelg", "summary": "Once peeled, the label slides back and forth across the front at an even speed (260 px/s at rank 1, 10% faster a rank, up to 460), its landing spot marked in its colour. It stays flat for 0.7 s, then its corners curl up, fully 2 s later." },
-    { "id": "press", "name": "Label slap", "group": "labelg", "summary": "Click (or Space) and the hand slaps the label onto the front where it is, straight: a smack, the station shakes, the container jolts. Dead on, Nice slap or A bit off. Where it lands is final." },
-    { "id": "smooth", "name": "Bubbles", "group": "labelg", "summary": "A curled label lands with air bubbles, one per 20% of curl, and a lifted corner from 50%. Hold the button and rub over each one to flatten it (0.16 s of rubbing, 0.3 s for the corner). The order is done when the label is flat." },
-    { "id": "timer", "name": "Timer", "group": "score", "summary": "Each station counts from its first grab until its work is done (weigh: bag in the bin; pack: container closed; label: flat after the slap and any rubbing)." },
-    { "id": "score", "name": "Score and grade", "group": "score", "summary": "Four metrics per order: Waiting (time in line plus time from order to hand-over, full marks up to par: 74 s + 4 s per gram, zero 60 s later), Weighing (accuracy 50, speed 30, handling 20; accuracy is full from the order weight to the cap, at most half just under the weight and zero one room-width under, and falls off over the cap), Packing (right container 40, speed 25 against 7 s pouch or 9 s jar, handling 35: the pouch seal, or 100 for a jar, less 25 per missed notch and 10 per drop) and Labeling (placement 65: full within 6 px of the guide, zero at 50 px; speed 35: full up to 3.5 s, zero 3 s later; a wrong-strain label costs 50 off the total). Order score is their average. Graded Perfect to Poor." },
+    { "id": "rack", "name": "Label rolls", "group": "labelg", "summary": "The closed container from Pack stands on the mat; a roll of labels for each strain on the menu hangs on the right, its next label's end poking out. Corner marks on the container show where the label goes. The label prints the bag's net weight." },
+    { "id": "peel", "name": "Pull off the roll", "group": "labelg", "summary": "Press on a roll and drag: the label comes away from the roll's end on a strip. Pulled 120 px from the roll it tears free; let go before that and it rolls back up." },
+    { "id": "swing", "name": "Hanging swing", "group": "labelg", "summary": "The torn-off label hangs from the hand by its top edge and tilts with the hand's sideways speed (0.035 degrees per px/s, up to 32), on a spring: move fast and it swings, slow down and it settles straight. The corner marks turn gold when letting go now would be dead on." },
+    { "id": "press", "name": "Stick", "group": "labelg", "summary": "Let go with the label over the container and it sticks right where it hangs, crooked or not; the hand presses it flat, the station shakes, the container jolts. Dead on, Nice, A bit off or A bit crooked. Let go anywhere else and the label falls away (Dropped it): pull another." },
+    { "id": "timer", "name": "Timer", "group": "score", "summary": "Each station counts from its first grab until its work is done (weigh: bag in the bin; pack: container closed; label: the label stuck on)." },
+    { "id": "score", "name": "Score and grade", "group": "score", "summary": "Four metrics per order: Waiting (time in line plus time from order to hand-over, full marks up to par: 74 s + 4 s per gram, zero 60 s later), Weighing (accuracy 50, speed 30, handling 20; accuracy is full from the order weight to the cap, at most half just under the weight and zero one room-width under, and falls off over the cap), Packing (right container 40, speed 25 against 7 s pouch or 9 s jar, handling 35: the pouch seal, or 100 for a jar, less 25 per missed notch and 10 per drop) and Labeling (placement 65: the worse of position, full within 6 px of the guide and zero at 50, and straightness, full within 2 degrees and zero at 15; speed 35: full up to 3.5 s, zero 3 s later; a wrong-strain label costs 50 off the total). Order score is their average. Graded Perfect to Poor." },
     { "id": "handover", "name": "Hand-over shot", "group": "score", "summary": "A labeled order cuts to the over-the-shoulder shot: the closed container slides across, the customer lifts it and looks it over with a neutral face (no hint of the verdict), a soft chime, the four scores land one by one, the customer's face and line react to the total (or to their looks request, met or missed), and their tip arcs into the jar. Click skips; Next closes. Waits while the order shot runs." },
-    { "id": "tips", "name": "Tips", "group": "score", "summary": "Nothing below 40, then $0.50 rising to $5.00 at 100, plus 25% of the value of any grams given away in a heavy bag; a looks request met adds $1, missed halves the tip. Flower given away (grams over the order plus crumbs, at $10 a gram) comes off the day's tips. The bottom bar counts served of expected, walkouts and the day's tips. Tips buy nothing yet." },
+    { "id": "tips", "name": "Tips", "group": "score", "summary": "Nothing below 40, then $0.50 rising to $5.00 at 100, plus 25% of the value of any grams given away in a heavy bag, plus $0.25 times the exact streak (up to 4) for an exact bag; a looks request met adds $1, missed halves the tip. Flower given away (grams over the order, at $10 a gram) comes off the day's tips. The bottom bar counts served of expected, walkouts and the day's tips. Tips buy nothing yet." },
+    { "id": "streak", "name": "Exact streak", "group": "score", "summary": "A bag sealed no more than 0.03 g over the order weight (the gold sliver), with no wrong strain, is exact and adds one to the streak; any other bag ends it, and each day starts it at zero. The weigh screen shows Exact streak xN in gold." },
     { "id": "day", "name": "Shop day", "group": "dayg", "summary": "Day 1 has 2 customers, one more each day (up to 16), on a schedule with a lunch and an evening rush. A card opens each day. The wall clock runs 10 AM to 8 PM, sped up 5x while the shop is empty; at closing the door sign flips and you finish whoever is inside." },
     { "id": "dayend", "name": "Day results", "group": "dayg", "summary": "Customers today (and walkouts), service quality (average of the metric averages) and each metric's day average counting up row by row, then the flower given away (grams and cost) and any bad IDs. Walkouts count as 0 for Waiting." },
     { "id": "rank", "name": "Tip jar and rank", "group": "dayg", "summary": "The day's tips drop into the jar as coins and are counted; the jar total carries over. Each served order's score adds rank points; the meter fills and a new rank plays a fanfare. Saved at the end of every day. Ranks 3 and 5 unlock a new strain." }
@@ -70,30 +71,25 @@
     { "from": "order", "to": "jar", "level": 3, "why": "The ticket's strain says which jar to pick from; the jars hold more for bigger orders." },
     { "from": "strain", "to": "order", "level": 3, "why": "Customers order from the day's menu." },
     { "from": "strain", "to": "jar", "level": 3, "why": "The menu sets which jars stand on the bench, and each strain's bud sizes change how a bag fills." },
-    { "from": "strain", "to": "rack", "level": 3, "why": "The menu sets which label pads hang in the rack." },
+    { "from": "strain", "to": "rack", "level": 3, "why": "The menu sets which label rolls hang on the right." },
     { "from": "rank", "to": "strain", "level": 3, "why": "Ranks 3 and 5 unlock Frost Mule and Dust Devil, which then join the menu." },
     { "from": "jar", "to": "score", "level": 3, "why": "Wrong-strain buds in the bag do not count toward the weight and each costs handling." },
     { "from": "rail", "to": "rack", "level": 3, "why": "Dropping a packed ticket on a free label station brings its closed container to the mat." },
     { "from": "order", "to": "rack", "level": 3, "why": "The ticket's strain decides which label is right." },
     { "from": "rack", "to": "score", "level": 3, "why": "A label of the wrong strain costs 50 points off Labeling." },
     { "from": "shelf", "to": "rack", "level": 1, "why": "The container packed is the one labeled; a large one gets a bigger label." },
-    { "from": "press", "to": "score", "level": 3, "why": "How far off the corner marks the label is slapped on sets placement." },
-    { "from": "swing", "to": "press", "level": 3, "why": "The slap lands where the slide has the label at that moment." },
-    { "from": "rank", "to": "swing", "level": 2, "why": "Each rank makes the label slide 10% faster, up to 460 px/s." },
-    { "from": "smooth", "to": "handover", "level": 3, "why": "A flat label finishes the order and cuts to the hand-over; the hand-over shows it where it landed." },
-    { "from": "peel", "to": "swing", "level": 3, "why": "The label only slides once its backing is off, and starts to curl from then." },
-    { "from": "swing", "to": "smooth", "level": 3, "why": "The longer the peeled label slides before the slap, the more it curls and the more bubbles it lands with." },
-    { "from": "press", "to": "smooth", "level": 2, "why": "The slap fixes the curl: slapping early on a good pass lands it flat." },
-    { "from": "smooth", "to": "timer", "level": 2, "why": "Rubbing out bubbles costs time." },
-    { "from": "rack", "to": "peel", "level": 2, "why": "Picking another pad after the peel tosses the peeled label; the new one must be peeled again." },
+    { "from": "press", "to": "score", "level": 3, "why": "How far off the corner marks the label sticks, and how crooked, sets placement." },
+    { "from": "swing", "to": "press", "level": 3, "why": "The label sticks with whatever tilt its swing has at the moment you let go." },
+    { "from": "press", "to": "handover", "level": 3, "why": "Sticking the label finishes the order and cuts to the hand-over; the hand-over shows it where it went, as crooked as it went on." },
+    { "from": "peel", "to": "swing", "level": 3, "why": "The label only hangs and swings once it has torn off the roll." },
+    { "from": "rack", "to": "peel", "level": 2, "why": "The roll you pull from is the strain you get; a wrong one has to be dropped and another pulled." },
     { "from": "patience", "to": "press", "level": 3, "why": "If the customer walks out while their order is on the label station, it is cleared." },
     { "from": "jar", "to": "scale", "level": 3, "why": "Each bud's weight, shown by its size, moves the needle when it lands on the tray." },
-    { "from": "physics", "to": "tray", "level": 3, "why": "Nugs set down on the tray settle there; a badly piled heap can roll off." },
+    { "from": "physics", "to": "tray", "level": 3, "why": "Tossed nugs land on the tray and settle there; a badly piled heap can roll off." },
     { "from": "tray", "to": "bag", "level": 3, "why": "Pouring the tray is how nugs get into the bag; a fast swing throws them past the mouth onto the counter." },
     { "from": "tray", "to": "scale", "level": 3, "why": "What is on the tray adds to the needle's running total, until it is lifted." },
     { "from": "bag", "to": "scale", "level": 3, "why": "What is already poured into the bag shows as the blue marker and counts in the running total, so earlier scoops are not lost." },
-    { "from": "physics", "to": "tips", "level": 2, "why": "A crumb chipped off a hard landing is flower given away; its cost comes off the day's tips." },
-    { "from": "physics", "to": "score", "level": 2, "why": "Nugs left on the counter and crumbs from hard landings cost handling." },
+    { "from": "physics", "to": "score", "level": 2, "why": "Nugs left on the counter cost handling." },
     { "from": "physics", "to": "bin", "level": 3, "why": "The sealed bag has to be thrown and land in the bin." },
     { "from": "bag", "to": "zip", "level": 3, "why": "The zip runs along the top of the bag and can't start on an empty one." },
     { "from": "zip", "to": "bin", "level": 3, "why": "Only a sealed bag can be thrown to the bin." },
@@ -163,15 +159,40 @@
     { "from": "idcheck", "to": "tips", "level": 3, "why": "Each accepted bad ID takes $5 off that order's tip; a day can end below zero, the jar cannot." },
     { "from": "idcheck", "to": "rank", "level": 2, "why": "Each bad ID refused adds 15 rank points." },
     { "from": "idcheck", "to": "dayend", "level": 2, "why": "A good ID refused counts as a walkout, and the results list bad IDs caught and missed." },
-    { "from": "score", "to": "tips", "level": 3, "why": "The order score sets the tip." }
+    { "from": "score", "to": "tips", "level": 3, "why": "The order score sets the tip." },
+    { "from": "snip", "to": "scale", "level": 3, "why": "A snip takes weight off the tray, so the needle drops by the piece's weight." },
+    { "from": "snip", "to": "jar", "level": 2, "why": "Snipped pieces fly back into their jar, where they can be tossed again." },
+    { "from": "jar", "to": "physics", "level": 3, "why": "Clicking a nug in a jar tosses it onto the tray." },
+    { "from": "scale", "to": "streak", "level": 3, "why": "Sealing a bag on the gold sliver is an exact hit and adds to the streak; any other weight ends it." },
+    { "from": "streak", "to": "tips", "level": 3, "why": "An exact bag adds $0.25 times the streak (up to 4) to the tip." },
+    { "from": "streak", "to": "zip", "level": 1, "why": "The seal pop-up says EXACT with the streak count, in gold." },
+    { "from": "day", "to": "streak", "level": 2, "why": "Each day starts the streak over." }
   ],
   "ideas": [
     { "from": "rank", "to": "order", "level": 2, "fits": "Rank and unlocks", "idea": "New ranks unlock bigger or trickier orders, pre-rolls and new regulars." },
     { "from": "tips", "to": "patience", "level": 2, "fits": "Upgrades", "idea": "Tips buy a comfier waiting area that slows patience drain." },
-    { "from": "timer", "to": "physics", "level": 2, "fits": "Later", "idea": "A waiting customer's impatience shakes the bench a little, making the tongs shakier the longer you take." },
-    { "from": "bin", "to": "timer", "level": 1, "fits": "Later", "idea": "A clean first-throw landing gives a small time bonus; a bounce-out costs a moment." }
+    { "from": "bin", "to": "timer", "level": 1, "fits": "Later", "idea": "A clean first-throw landing gives a small time bonus; a bounce-out costs a moment." },
+    { "from": "streak", "to": "rank", "level": 2, "fits": "Later", "idea": "A long exact streak earns bonus rank points, or a title on the day results." }
   ],
-  "onPurpose": []
+  "onPurpose": [],
+  "areasUpdated": "2026-11-29",
+  "areasNote": "Weakest that matter now: the core loop and game feel, judged by the owner playing 0.24.x (toss and snip, the label roll); then the next kit pieces for the art.",
+  "areas": [
+    { "area": "core-loop", "status": "rough", "source": "docs", "focus": true, "notes": "Per order (queue, ID, weigh, pack, label, hand-over), per day (rushes, day results, tip jar) and across days (ranks, more customers) all built. Weigh and label were redone in 0.24.0 and not played yet. Owner (0.21.1): the game needs life." },
+    { "area": "game-feel", "status": "rough", "source": "docs", "focus": true, "notes": "Pillar 4, feel first: station shake, smack, puff, a placeholder sound per action, floating hands and head. Toss and snip and the label roll not yet judged by play; tuning questions open in vision.md." },
+    { "area": "agency", "status": "rough", "source": "docs", "notes": "Choices inside the stations (big nugs then trim, container, which ticket next on the rail, accept or refuse an ID). Little to choose between orders until the tip shop exists." },
+    { "area": "progression", "status": "rough", "source": "docs", "notes": "Ten ranks (Fresh Hire to Shop Legend) unlock strains; one more customer each day; progress saved. Tip shop, regulars and the Roll station are planned." },
+    { "area": "balance", "status": "rough", "source": "docs", "notes": "Pars, patience, bands and tips are first guesses. A long list of tuning questions waits on play (vision.md, Open questions)." },
+    { "area": "rewards", "status": "rough", "source": "docs", "notes": "Scores land one by one at the hand-over, then tips, exact streaks, request bonuses and rank points. Tips have nothing to buy yet (tip shop planned)." },
+    { "area": "world", "status": "rough", "source": "docs", "notes": "Behind the counter of a legal dispensary; real budtender work is the rule (pillar 2). The shop and stations are not in the art style yet." },
+    { "area": "levels", "status": "rough", "source": "docs", "notes": "One shop floor and four station benches that do not change. They move into the art style later (gdd, Next 3)." },
+    { "area": "story", "status": "deliberately minimal", "source": "docs", "notes": "No story weeks (gdd, out of scope). Customers react at the hand-over; named regulars are planned." },
+    { "area": "art", "status": "rough", "source": "docs", "notes": "Mid-century cut-paper style guide and a 19-colour palette; customers built from the owner's own Inkscape kit (bodies, hair and lips drawn in 0.24.1). Shop and stations still placeholder; more kit pieces to draw." },
+    { "area": "sound", "status": "rough", "source": "docs", "notes": "Placeholder sounds per action in Audio.cs (smack, peel, rub and others). No music." },
+    { "area": "ux", "status": "rough", "source": "docs", "notes": "Genre-familiar layout (pillar 1): counter, ticket rail, station tabs, keys 1 to 4, pointers instead of tutorials. Not yet tried on a new player." },
+    { "area": "tech", "status": "rough", "source": "docs", "notes": "Full screen, saved settings and progress, a play log and screenshot runs. No auto-updates and no frame-time numbers yet." },
+    { "area": "identity", "status": "rough", "source": "docs", "notes": "The hook is clear: real budtender work as small skill games, with the owner's own cut-paper people. The art that carries it is half drawn." }
+  ]
 }
 </script>
 <!-- MECHANICS DATA END -->
@@ -294,16 +315,57 @@ aside { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); }
 .ideas .lk { align-content: start; }
 .err { color: var(--err); }
 .linkbtn { background: none; border: none; padding: 0; color: var(--holo); font: inherit; cursor: pointer; text-decoration: underline; }
-@media (prefers-reduced-motion: no-preference) { .rrow, td.c, .gchip { transition: background-color 0.12s, opacity 0.12s; } }
+@media (prefers-reduced-motion: no-preference) { .rrow, td.c, .gchip, .tab { transition: background-color 0.12s, opacity 0.12s; } }
+
+/* tabs */
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-top: 10px; }
+.tab { font: inherit; font-family: var(--font-display); font-size: 15px; font-weight: 600; letter-spacing: 0.02em; padding: 8px 16px 9px; border: 1px solid transparent; border-bottom: none; border-radius: 8px 8px 0 0; background: none; color: var(--muted); cursor: pointer; margin-bottom: -1px; display: inline-flex; gap: 8px; align-items: center; }
+.tab:hover { color: var(--ink); }
+.tab[aria-selected="true"] { color: var(--ink); background: var(--panel); border-color: var(--line); border-bottom: 1px solid var(--panel); }
+.tab .pct { font-family: var(--font-body); font-weight: 500; }
+.panel { display: grid; gap: 20px; }
+.panel[hidden] { display: none; }
+.intro { display: grid; gap: 4px; }
+
+/* areas: status colours run weakest (alarm) to strongest (accent) */
+.arow { grid-template-columns: 26px minmax(120px, 220px) 92px minmax(0, 1fr); }
+@media (max-width: 560px) { .arow { grid-template-columns: 22px minmax(0, 1fr) 70px; } .arow .tc { display: none; } }
+.meter { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+.meter i { height: 10px; border-radius: 3px; background: color-mix(in srgb, var(--line) 60%, transparent); }
+.meter.s1 i:nth-child(-n+1) { background: var(--idea); }
+.meter.s2 i:nth-child(-n+2) { background: var(--l2); }
+.meter.s3 i { background: var(--l3); }
+.meter.s0 { outline: 1px dashed var(--err); outline-offset: 2px; border-radius: 3px; }
+.meter.apart i { background: repeating-linear-gradient(45deg, var(--line) 0 2px, transparent 2px 5px); }
+.achips { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; min-width: 0; }
+.achips .meter { width: 92px; margin-right: 4px; }
+.chip.st0 { border-color: var(--err); color: var(--err); }
+.chip.st1 { border-color: var(--idea); color: var(--idea); }
+.chip.st2 { border-color: var(--l2); color: var(--ink); }
+.chip.st3 { background: var(--l3); border-color: var(--l3); color: var(--panel); }
+.chip.focus { border-color: var(--brass); color: var(--brass); }
+.chip.docs { border-style: dashed; }
+.stats .tally { display: flex; height: 12px; max-width: 640px; border-radius: 6px; overflow: hidden; gap: 2px; }
+.tally i { display: block; min-width: 4px; }
+.kv { display: grid; gap: 2px; }
+.kv .k { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
 </style>
 
 <div class="wrap">
   <header>
-    <div class="eyebrow" id="eyebrow">Design tool</div>
-    <h1>Mechanic Intersectionality Tool</h1>
+    <div class="eyebrow" id="eyebrow">Design page</div>
+    <h1 id="pageTitle">Design page</h1>
+    <div class="tabs" role="tablist" aria-label="Views">
+      <button class="tab" type="button" role="tab" id="tab-mechanics" aria-controls="panel-mechanics" data-tab="mechanics">Mechanics</button>
+      <button class="tab" type="button" role="tab" id="tab-areas" aria-controls="panel-areas" data-tab="areas">Areas <span class="pct" id="areasCount"></span></button>
+    </div>
+  </header>
+
+  <div class="panel" id="panel-mechanics" role="tabpanel" aria-labelledby="tab-mechanics">
+  <div class="intro">
     <p class="sub">How strongly each mechanic visibly changes the others. A link counts only when the player can see A change B; code links with no visible effect don't. Percent is the average strength across every other mechanic, so 100% would mean it drives everything.</p>
     <div class="stats" id="stats"></div>
-  </header>
+  </div>
 
   <div class="controls">
     <div class="crow">
@@ -347,12 +409,34 @@ aside { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); }
       <section class="box readout" id="readout"></section>
     </aside>
   </div>
+  </div>
+
+  <div class="panel" id="panel-areas" role="tabpanel" aria-labelledby="tab-areas" hidden>
+    <div class="intro">
+      <p class="sub">Working mechanics are a small part of a finished game. Each area below is judged on its own: not started, rough, good or done, or kept minimal on purpose. A status from docs is Claude's reading of the docs and code; only the owner's play makes it certain.</p>
+      <div class="stats" id="areaStats"></div>
+    </div>
+    <div class="main">
+      <div class="col">
+        <section class="box">
+          <div>
+            <h2>Focus first, then weakest</h2>
+            <p class="hint">Areas marked focus matter for the next exit test. Areas kept minimal on purpose or frozen sit at the bottom, dimmed. Pick a row for its notes.</p>
+          </div>
+          <div class="rank" id="areaRank"></div>
+        </section>
+      </div>
+      <aside>
+        <section class="box readout" id="areaReadout"></section>
+      </aside>
+    </div>
+  </div>
 </div>
 
 <script>
 // Reads the data block at the top of this file, scores every mechanic and draws the ranked list, matrix, readout and ideas.
 (function () {
-  const state = { data: null, sel: null, cell: null, offGroups: new Set(), withIdeas: false, key: "mit" };
+  const state = { data: null, sel: null, cell: null, area: null, offGroups: new Set(), withIdeas: false, key: "mit" };
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const CHECK = `<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.5 2.5L10 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -375,8 +459,9 @@ aside { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); }
   // Applies the project's name and accent color from the data.
   function brand(d) {
     const name = d.project || "Project";
-    $("eyebrow").textContent = d.eyebrow || name + " design tool";
-    document.title = name + " mechanics";
+    $("eyebrow").textContent = d.eyebrow || name + " design page";
+    $("pageTitle").textContent = name;
+    document.title = name + " design page";
     const a = d.accent;
     const light = typeof a === "string" ? a : a && a.light, dark = typeof a === "string" ? a : a && (a.dark || a.light);
     if (light) document.documentElement.style.setProperty("--accent-light", light);
@@ -542,11 +627,131 @@ aside { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); }
     render();
   }
 
+  // ---- Areas tab: the game kit's section 6 areas, one status each. ----
+
+  // The fourteen areas and their questions, in the game kit's order (claude/kit/game/README.md, section 6).
+  const AREAS = [
+    ["core-loop", "Core loop", "What does the player repeat every half minute, and what pulls them into the next round?"],
+    ["game-feel", "Game feel", "Does every action answer at once with sound, motion and impact?"],
+    ["agency", "Player agency", "Do the player's choices change what happens, or only the order it happens in?"],
+    ["progression", "Progression", "What grows over an hour, and over ten hours?"],
+    ["balance", "Challenge and balance", "Is the difficulty curve right, is there no single best strategy, does losing feel fair?"],
+    ["rewards", "Reward systems", "What does the player get, how often, and why do they want it?"],
+    ["world", "Worldbuilding", "Where is this, and what rules hold it together?"],
+    ["levels", "Level and environment design", "Do the spaces teach, set the pace and surprise?"],
+    ["story", "Story and narrative", "What is told, and how much of it through play rather than text?"],
+    ["art", "Art direction", "Is there one consistent look, readable at a glance?"],
+    ["sound", "Sound and music", "Does every action have a sound; does the music set and follow the mood?"],
+    ["ux", "UX and interface", "Can a new player learn it without being told; is every screen clear?"],
+    ["tech", "Technical quality", "Steady frame rate, quick loads, no crashes, saves that never break?"],
+    ["identity", "Originality and identity", "What would someone remember and tell a friend?"]
+  ].map(([id, name, question], order) => ({ id, name, question, order }));
+
+  // Status words: rank 0-3 for real statuses, "apart" for areas kept small on purpose.
+  const STATUS = {
+    "not started": { rank: 0, label: "Not started" }, "rough": { rank: 1, label: "Rough" },
+    "good": { rank: 2, label: "Good" }, "done": { rank: 3, label: "Done" },
+    "deliberately minimal": { apart: true, label: "Minimal on purpose" }, "frozen": { apart: true, label: "Frozen" }
+  };
+  const SOURCE = { docs: "From docs", owner: "Owner played" };
+
+  // Joins the kit's area list with the project's entries; areas missing from the data come back as "not filled in".
+  function areaRows() {
+    const given = Object.fromEntries((state.data.areas || []).map(a => [a.area, a]));
+    return AREAS.map(def => {
+      const a = given[def.id];
+      const st = a ? STATUS[String(a.status).toLowerCase()] || { rank: 0, label: String(a.status), unknown: true } : { rank: -1, label: "Not filled in", missing: true };
+      return { def, a: a || {}, st };
+    });
+  }
+
+  // Sort key: focus areas first, then weakest status, then kit order; apart areas last.
+  function areaSorted() {
+    return areaRows().sort((x, y) =>
+      (x.st.apart ? 1 : 0) - (y.st.apart ? 1 : 0) || (y.a.focus ? 1 : 0) - (x.a.focus ? 1 : 0) ||
+      (x.st.rank ?? 9) - (y.st.rank ?? 9) || x.def.order - y.def.order);
+  }
+
+  const meter = st => `<span class="meter ${st.apart ? "apart" : "s" + Math.max(0, st.rank)}" aria-hidden="true"><i></i><i></i><i></i></span>`;
+  const statusChip = st => `<span class="chip ${st.apart ? "" : "st" + Math.max(0, st.rank)}">${esc(st.label)}</span>`;
+  const sourceChip = a => a.source ? `<span class="chip${a.source === "docs" ? " docs" : ""}" title="${a.source === "docs" ? "Claude's reading of the docs and code, not checked by play" : "The owner played it and judged it"}">${esc(SOURCE[a.source] || a.source)}</span>` : "";
+
+  // Header numbers and a bar of how many areas sit at each status.
+  function drawAreaStats(rows) {
+    const count = f => rows.filter(f).length;
+    const nums = [
+      [count(r => r.st.missing), "not filled in", "var(--err)"], [count(r => r.st.rank === 0 && !r.st.missing), "not started", "var(--err)"],
+      [count(r => r.st.rank === 1), "rough", "var(--idea)"], [count(r => r.st.rank === 2), "good", "var(--l2)"],
+      [count(r => r.st.rank === 3), "done", "var(--l3)"], [count(r => r.st.apart), "minimal or frozen", "var(--line)"]
+    ];
+    const docs = count(r => r.a.source === "docs");
+    $("areaStats").innerHTML = nums.filter(([n], i) => n || i > 1).map(([n, s]) => `<div><b>${n}</b><span>${s}</span></div>`).join("") +
+      `<div><b>${docs}</b><span>from docs, not play</span></div>` +
+      (state.data.areasUpdated ? `<div><b>${esc(state.data.areasUpdated)}</b><span>last checked</span></div>` : "") +
+      `<div style="flex-basis:100%"><div class="tally" role="img" aria-label="${esc(nums.filter(([n]) => n).map(([n, s]) => n + " " + s).join(", "))}">${nums.filter(([n]) => n).map(([n, , c]) => `<i style="flex:${n};background:${c}"></i>`).join("")}</div></div>`;
+    $("areasCount").textContent = rows.filter(r => r.st.rank >= 2 || r.st.apart).length + "/" + rows.length;
+  }
+
+  // The ranked list of areas.
+  function drawAreaRank(rows) {
+    $("areaRank").innerHTML = `<div class="rrow arow head"><span></span><span>Area</span><span>Status</span><span class="tc">Marks</span></div>` +
+      rows.map((r, i) => `<button class="rrow arow${state.area === r.def.id ? " sel" : ""}${r.st.apart ? " dim" : ""}" data-area="${r.def.id}" type="button">
+        <span class="num">${i + 1}</span><span class="nm" title="${esc(r.def.question)}">${esc(r.def.name)}</span>${meter(r.st)}
+        <span class="achips tc">${statusChip(r.st)}${r.a.focus ? `<span class="chip focus">Focus</span>` : ""}${sourceChip(r.a)}</span></button>`).join("");
+    $("areaRank").querySelectorAll("[data-area]").forEach(b => b.onclick = () => { state.area = state.area === b.dataset.area ? null : b.dataset.area; renderAreas(); });
+  }
+
+  // Right-hand readout for areas: the picked area, or the focus note and the key.
+  function drawAreaReadout(rows) {
+    const box = $("areaReadout"), d = state.data;
+    const bad = (d.areas || []).filter(a => !AREAS.some(x => x.id === a.area)).map(a => a.area);
+    const warn = bad.length ? `<p class="err">Unknown area ids in the data block: ${esc(bad.join(", "))}. Use the ids listed in the kit README.</p>` : "";
+    const r = rows.find(x => x.def.id === state.area);
+    if (r) {
+      box.innerHTML = `<div class="eyebrow">Area</div><h2>${esc(r.def.name)}</h2>
+        <p class="hint">${esc(r.def.question)}</p>
+        <div class="achips">${meter(r.st)} ${statusChip(r.st)}${r.a.focus ? `<span class="chip focus">Focus</span>` : ""}${sourceChip(r.a)}</div>
+        ${r.st.missing ? `<p class="note">Not in the data block yet. The kit asks for a line per area: the plan, or "deliberately minimal" and why.</p>` : ""}
+        ${r.st.unknown ? `<p class="err">Unknown status "${esc(r.a.status)}". Use not started, rough, good, done, deliberately minimal or frozen.</p>` : ""}
+        ${r.a.notes ? `<div class="kv"><span class="k">Where it stands</span><p>${esc(r.a.notes)}</p></div>` : ""}
+        ${r.a.next ? `<div class="kv"><span class="k">Next</span><p>${esc(r.a.next)}</p></div>` : ""}
+        ${r.a.source === "docs" ? `<p class="note">Read from the docs and code, not from play. Worth checking by playing before trusting it.</p>` : ""}
+        ${warn}`;
+    } else {
+      box.innerHTML = `<div class="eyebrow">Readout</div><h2>${d.areas && d.areas.length ? "Pick an area" : "No areas yet"}</h2>
+        ${d.areasNote ? `<div class="kv"><span class="k">Matters now</span><p>${esc(d.areasNote)}</p></div>` : ""}
+        ${d.areas && d.areas.length ? "" : `<p class="hint">Add an "areas" list to the data block (see the kit README).</p>`}
+        <div class="kv"><span class="k">Status</span><p class="hint">Not started, rough, good, done. Minimal on purpose and frozen are kept small by choice and do not count against the game.</p></div>
+        <div class="kv"><span class="k">Source</span><p class="hint">From docs: Claude's reading, dashed outline. Owner played: judged by playing.</p></div>
+        <p class="note">Progress is reported against this list, not against working mechanics. When asking "what next?", start at the top.</p>
+        ${warn}`;
+    }
+  }
+
+  function renderAreas() { const sorted = areaSorted(); drawAreaStats(sorted); drawAreaRank(sorted); drawAreaReadout(sorted); }
+
+  // Shows one tab and remembers it; the address bar hash (#areas, #mechanics) also picks a tab.
+  function showTab(name) {
+    if (name !== "areas") name = "mechanics";
+    document.querySelectorAll(".tab").forEach(t => { const on = t.dataset.tab === name; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; });
+    $("panel-mechanics").hidden = name !== "mechanics";
+    $("panel-areas").hidden = name !== "areas";
+    remember(state.key + "-tab", name);
+    try { if (location.hash.slice(1) !== name) history.replaceState(null, "", "#" + name); } catch (e) {}
+  }
+  document.querySelectorAll(".tab").forEach(t => {
+    t.onclick = () => showTab(t.dataset.tab);
+    t.onkeydown = e => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { const other = t.dataset.tab === "areas" ? "mechanics" : "areas"; showTab(other); $("tab-" + other).focus(); } };
+  });
+  window.addEventListener("hashchange", () => showTab(location.hash.slice(1)));
+
   // Parses the data block, restores this project's toggles and draws the page.
   try {
     const d = JSON.parse($("mechanics-data").textContent);
     state.data = d; index(d); brand(d);
     state.key = "mit-" + String(d.project || "project").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+    showTab(location.hash.slice(1) || recall(state.key + "-tab", "mechanics"));
+    renderAreas();
     const ids = new Set(d.groups.map(g => g.id));
     state.offGroups = new Set(recall(state.key + "-off", "").split(",").filter(g => ids.has(g)));
     state.withIdeas = recall(state.key + "-ideas", "0") === "1";
@@ -554,7 +759,8 @@ aside { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); }
     $("optIdeas").onchange = e => { state.withIdeas = e.target.checked; remember(state.key + "-ideas", state.withIdeas ? "1" : "0"); render(); };
     render();
   } catch (e) {
-    $("readout").innerHTML = `<p class="err">The data block at the top of this file could not be read (${esc(e.message)}). Check it is valid JSON: no trailing commas, every string in double quotes.</p>`;
+    const msg = `<p class="err">The data block at the top of this file could not be read (${esc(e.message)}). Check it is valid JSON: no trailing commas, every string in double quotes.</p>`;
+    $("readout").innerHTML = msg; $("areaReadout").innerHTML = msg;
   }
 })();
 </script>

@@ -6,7 +6,7 @@ namespace DustysGanjaria;
 // Opens the window and runs the game loop around the shop.
 static class Program
 {
-    public const string Version = "0.21.1";
+    public const string Version = "0.24.3";
     public const int Width = 1280;
     public const int Height = 720;
 
@@ -14,15 +14,15 @@ static class Program
     static void Main(string[] args) => App.Run("Dusty's Ganjaria", Version, () => RunGame(args));
 
     // Normal start opens the game on the saved day. Screenshot flags set up a scene, save one frame and quit (for
-    // checking the layout): "--shot <file.png>" a mid-order weigh station (half the order in the bag, half on the tray), "--shot-pour" the tray tipping into the bag,
+    // checking the layout): "--shot <file.png>" a mid-order weigh station (half the order in the bag, half on the tray), "--shot-pour" the tray tipping into the bag, "--shot-snip" the scissors over a tray nug showing a cut and a nug in the air,
     // "--shot-throw <file.png>" a bag sealed and
     // thrown at the bin (ends as the hand-over's bag slides over), "--shot-counter <file.png>" the shop view with
     // a line and a waiting customer, "--shot-order <file.png>" the order shot at its last line (a no-shake request), "--shot-handover"
     // the end of a hand-over, "--shot-check" the customer's bag check half way, "--shot-results" and "--shot-tipjar" the two day-end screens,
     // "--shot-pack" and "--shot-pack-jar" a weighed order half closed on the pack station (sealer heating, lid notch dial),
     // "--shot-drop" the bag sliding on the pack station's rail over the open container,
-    // "--shot-label" a packed jar on the label station with its peeled label sliding toward the guide marks,
-    // "--shot-peel" its backing half pulled off, "--shot-slap" the label hitting the jar, "--shot-smooth" its bubbles being rubbed out, "--shot-intro"
+    // "--shot-label" a packed jar on the label station with its label hanging from the hand near the guide marks,
+    // "--shot-peel" the label half pulled off its roll, "--shot-slap" the label going on, "--shot-intro"
     // the day card with a menu picked from all five strains, "--shot-pause" the pause menu over the shop view, "--shot-id" the order shot's ID check (an under-21 card).
     // A third argument "--tuning" shows the F1 tuning panel in the shot.
     // Screenshot runs make no sound, never read or write the save and never write the play log.
@@ -32,7 +32,7 @@ static class Program
         {
             "--shot", "--shot-throw", "--shot-counter", "--shot-order", "--shot-handover", "--shot-check", "--shot-results",
             "--shot-tipjar", "--shot-pack", "--shot-pack-jar", "--shot-label", "--shot-intro", "--shot-pause", "--shot-id",
-            "--shot-pour", "--shot-drop", "--shot-peel", "--shot-slap", "--shot-smooth",
+            "--shot-pour", "--shot-snip", "--shot-drop", "--shot-peel", "--shot-slap",
         };
         string? mode = args.Length >= 2 && shotModes.Contains(args[0]) ? args[0] : null;
         string? shotPath = mode != null ? args[1] : null;

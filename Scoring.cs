@@ -4,24 +4,26 @@ namespace DustysGanjaria;
 // weigh-heavy cap allows; Weight is what was sealed in the bag; WrongBuds counts buds of another strain in it.
 // Crumbs were chipped off nugs by hard landings (CrumbGrams in all); Over is the bag's weight above the order.
 // ShakePieces and BigShare (share of the weight in the strain's large nugs) are what "No shake" and "Big nugs"
-// requests are checked against.
+// requests are checked against. Streak is 0 when the bag was not an exact hit (within ExactWithin over the order
+// weight), else how many exact bags in a row it makes (it adds to the tip). Snips counts nugs trimmed with the
+// scissors (logged only).
 readonly record struct WeighResult(
     float Target, float Room, float Weight, float Seconds, int Slips, int Spilled,
     int Accuracy, int Speed, int Handling, int Total, string Grade, int WrongBuds = 0,
-    int Crumbs = 0, float CrumbGrams = 0, float Over = 0, int ShakePieces = 0, float BigShare = 0)
+    int Crumbs = 0, float CrumbGrams = 0, float Over = 0, int ShakePieces = 0, float BigShare = 0,
+    int Streak = 0, int Snips = 0)
 {
     // Grams the shop gave away on this order: the bag's overage plus the crumbs.
     public float GivenAway => Over + CrumbGrams;
 }
 
-// The outcome of one labeled order: the strain asked for and the label used, how far off the guide it was slapped
-// on, how fast the label was sliding (px/s), and the part scores (0-100 each). At (offset over the container's
-// size) lets the hand-over draw the label where it actually went. Peel is seconds from pick to peeled, Curl the
-// label's curl when slapped (0-1), Bubbles how many air bubbles (and lifted corner) it landed with, and Rub the
-// seconds spent rubbing them out (logged only; they cost time, which the speed score counts).
+// The outcome of one labeled order: the strain asked for and the label used, how far off the guide it went on (px)
+// and how crooked (degrees, clockwise positive), and the part scores (0-100 each). At (offset over the container's
+// size) and Angle let the hand-over draw the label where it actually went. Peel is seconds to the first tear-off and
+// Tossed how many labels were dropped (logged only; they cost time, which the speed score counts).
 readonly record struct LabelResult(
-    Strain Wanted, Strain Used, float Seconds, float Off, float Slide, System.Numerics.Vector2 At,
-    int Match, int Placement, int Speed, int Total, float Peel = 0, float Curl = 0, int Bubbles = 0, float Rub = 0);
+    Strain Wanted, Strain Used, float Seconds, float Off, float Angle, System.Numerics.Vector2 At,
+    int Match, int Placement, int Speed, int Total, float Peel = 0, int Tossed = 0);
 
 // The outcome of one packed order: the container asked for and the one used, the pouch's heat seal (0-100, 100 for
 // a jar), missed lid notches (CrossThreads), bags missed onto the table (Drops), and the part scores (0-100 each).
@@ -104,6 +106,11 @@ static class Scoring
     // A heavy bag pleases the customer: their tip grows by this share of the overage's value (less than its cost,
     // so landing heavy is quick but always costs a little).
     const float HeavyTipShare = 0.25f;
+    // An exact bag (no more than ExactWithin grams over the order weight, the gold sliver on the dial) starts or adds
+    // to a streak; each exact bag adds ExactTipCents times the streak (up to ExactStreakCap) to the tip. Another bag
+    // ends the streak; a new day starts it over. (0.24.0, with toss and snip.)
+    public const float ExactWithin = 0.03f;
+    const int ExactTipCents = 25, ExactStreakCap = 4;
     // A looks request met adds this to the tip; missed, the tip is halved.
     const int RequestBonusCents = 100;
     // Requests start on this day, for about this share of customers.
@@ -172,30 +179,35 @@ static class Scoring
     // a wrong one costs WrongStrainCost points off the total. (0.18.1: was strain 50, placement 30, speed 20, which
     // gave 70 points away for free; the play log showed nearly every label at 100.)
     const float PlaceShare = 0.65f, WrongStrainCost = 50f;
-    // Placement: full marks within this many pixels of the guide, zero at the far value. The label is slapped on from
-    // a slide, so this is a timing window: at 260 px/s, 6 px is about 25 ms either side.
-    // (0.20.0: was 2 px full and 30 px zero plus a straightness half, for the old carry-and-press.)
-    public const float OffFull = 6f, OffZero = 50f;
+    // Placement: full marks within OffFull pixels of the guide and AngleFull degrees of straight, zero at the far
+    // values; the worse of the two counts. The label hangs from the hand and swings, so straight means slowing down.
+    // (0.20.0 to 0.23.1 it was slapped on from a slide, position only. 0.24.0: pulled off a roll and dropped on.)
+    public const float OffFull = 6f, OffZero = 50f, AngleFull = 2f, AngleZero = 15f;
     // Seconds allowed before labeling speed starts dropping, and how many more until it is zero.
     // (0.20.0: par was 1.5 s; the slap waits for the slide to come round. 0.21.0: was 2 s; peeling and rubbing out
-    // bubbles were added.)
+    // bubbles were added. 0.24.0: kept for pull, carry and settle.)
     public const float LabelPar = 3.5f, LabelSpeedSpan = 3f;
 
-    // Placement points (0-100) for a label slapped on this many pixels off the guide.
-    public static int PlacementFor(float off) =>
-        Clamp(off <= OffFull ? 100f : 100f * (1f - (off - OffFull) / (OffZero - OffFull)));
+    // Placement points (0-100) for a label put on this many pixels off the guide and this many degrees off straight:
+    // the worse of the two.
+    public static int PlacementFor(float off, float angle)
+    {
+        float pos = off <= OffFull ? 100f : 100f * (1f - (off - OffFull) / (OffZero - OffFull));
+        float a = MathF.Abs(angle);
+        float straight = a <= AngleFull ? 100f : 100f * (1f - (a - AngleFull) / (AngleZero - AngleFull));
+        return Clamp(MathF.Min(pos, straight));
+    }
 
-    // Scores a slapped-on label: the right strain, how close to the guide, and how long it took (peel, slap and
-    // smoothing). slide, peel, curl, bubbles and rub are logged only.
-    public static LabelResult ScoreLabel(Strain wanted, Strain used, float seconds, float off, float slide,
-                                         System.Numerics.Vector2 at, float peel = 0, float curl = 0, int bubbles = 0,
-                                         float rub = 0)
+    // Scores a label: the right strain, how close to the guide and how straight, and how long it took. peel and
+    // tossed are logged only.
+    public static LabelResult ScoreLabel(Strain wanted, Strain used, float seconds, float off, float angle,
+                                         System.Numerics.Vector2 at, float peel = 0, int tossed = 0)
     {
         int match = wanted == used ? 100 : 0;
-        int place = PlacementFor(off);
+        int place = PlacementFor(off, angle);
         int s = Clamp(seconds <= LabelPar ? 100f : 100f * (1f - (seconds - LabelPar) / LabelSpeedSpan));
         int total = Clamp(PlaceShare * place + (1f - PlaceShare) * s - (match == 100 ? 0f : WrongStrainCost));
-        return new LabelResult(wanted, used, seconds, off, slide, at, match, place, s, total, peel, curl, bubbles, rub);
+        return new LabelResult(wanted, used, seconds, off, angle, at, match, place, s, total, peel, tossed);
     }
 
     // ---------- ID check ----------
@@ -235,7 +247,8 @@ static class Scoring
         int total = (int)MathF.Round((wait + weigh.Total + pack.Total + label.Total) / 4f);
         int fine = flaw == IdFlaw.None ? 0 : IdFineCents;
 
-        int tip = TipFor(total) + RoundTo5(weigh.Over * CentsPerGram * HeavyTipShare);
+        int tip = TipFor(total) + RoundTo5(weigh.Over * CentsPerGram * HeavyTipShare)
+                  + ExactTipCents * Math.Min(weigh.Streak, ExactStreakCap);
         bool met = Meets(request, weigh);
         if (request != Looks.None) tip = met ? tip + RequestBonusCents : RoundTo5(tip / 2f);
         int giveaway = (int)MathF.Round(weigh.GivenAway * CentsPerGram);

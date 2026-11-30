@@ -180,14 +180,14 @@ static partial class Art
         bag.X += lifted.X * lift + sway;
         bag.Y += lifted.Y * lift;
         DrawPackedContainer(bag, r.Pack.Used, c.Strain, true, t.Fill);
-        // The label where it actually went: as far off the guide as it was slapped on.
+        // The label where it actually went: as far off the guide, and as crooked, as it was put on.
         var (labelAt, labelSize) = LabelStation.LabelOn(bag, r.Label.At);
-        DrawStrainLabel(labelAt, labelSize, 0, r.Label.Used, false, false, 0, false, $"{r.Weigh.Weight:0.00} g");
+        DrawStrainLabel(labelAt, labelSize, r.Label.Angle, r.Label.Used, false, false, 0, false, $"{r.Weigh.Weight:0.00} g");
 
         // The budtender from behind, arm out across the counter; it draws back once the customer has the bag.
         float reach = 300 + 200 * eased * (1f - MathF.Min(1f, check * 3f));
-        Raylib.DrawRectangleRounded(new Rectangle(-80, 500, 420, 320), 0.3f, 10, new Color(70, 70, 80, 255));
-        Raylib.DrawLineEx(new(250, 590), new(reach, 560), 54, new Color(70, 70, 80, 255));
+        Raylib.DrawRectangleRounded(new Rectangle(-80, 500, 420, 320), 0.3f, 10, Apron);
+        Raylib.DrawLineEx(new(250, 590), new(reach, 560), 54, Apron);
         Raylib.DrawCircleV(new(reach, 556), 26, Skin);
         Raylib.DrawCircleV(new(170, 440), 112, Skin);
         Raylib.DrawCircleV(new(170, 424), 112, StaffHair);

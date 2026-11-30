@@ -25,8 +25,6 @@ sealed class Bud
 
     // Riding buds sit on the carried weigh tray: no physics, they move with the tray at LocalOffset.
     public bool Riding;
-    // True from the moment the tongs let go of the bud until it first lands; a hard landing then chips a crumb.
-    public bool Dropped;
 
     // Sealed buds are inside a closed bag: no physics, they ride along with the bag at LocalOffset.
     public bool Sealed;

@@ -17,6 +17,9 @@
 //       trouser colours turn into outline ink with matching transparency, so the base shows through and still
 //       recolours.
 //
+//   dotnet run --project tools/Cutter -- kit
+//       The owner's Inkscape kit pieces into resources/sprites/customer-kit.png + .json (see Kit.cs).
+//
 //   dotnet run --project tools/Cutter -- look <base name> <layer1,layer2,...>
 //       Puts the base and its layers together (in the order given) in four colour looks, as the game will:
 //       art/sprites/look-<base name>.png
@@ -58,7 +61,8 @@ static partial class Cutter
             else if (args.Length >= 2 && args[0] == "shade") Shade(args[1]);
             else if (args.Length >= 2 && args[0] == "roster") Roster(args[1..]);
             else if (args.Length >= 4 && args[0] == "layer") Layer(args[1], args[2], args[3], args.Contains("--colour"));
-            else { Console.Error.WriteLine("Usage: bases <lineup> <names>  |  layer <base> <edited> <layer> [--colour]  |  look <base> <layer1,...>  |  shade <lineup>  |  roster [--flat] <lineup>:<names> ..."); return 1; }
+            else if (args.Length >= 1 && args[0] == "kit") Kit();
+            else { Console.Error.WriteLine("Usage: bases <lineup> <names>  |  layer <base> <edited> <layer> [--colour]  |  look <base> <layer1,...>  |  shade <lineup>  |  roster [--flat] <lineup>:<names> ...  |  kit"); return 1; }
             return 0;
         }
         catch (Exception e) { Console.Error.WriteLine(e.Message); return 1; }

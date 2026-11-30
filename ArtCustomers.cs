@@ -51,6 +51,14 @@ static partial class Art
     sealed class PoseState { public string Pose = "calm"; public double Since; }
     static readonly ConditionalWeakTable<Customer, PoseState> poseStates = new();
 
+    // A customer's pose state, noting when the pose changed (for the hop and the head's reactions).
+    static PoseState PoseStateOf(Customer c, string pose, double now)
+    {
+        var state = poseStates.GetOrCreateValue(c);
+        if (state.Pose != pose) { state.Pose = pose; state.Since = now; }
+        return state;
+    }
+
     // How old each character looks, in years (lowest, highest), so their ID's birth date fits them. Only someone who
     // could pass for under 21 (lowest age 20 or less) can hold an underage ID. Characters missing here get any age.
     static readonly Dictionary<string, (int Min, int Max)> Ages = new()
@@ -63,16 +71,18 @@ static partial class Art
 
     // How old a cast member looks (lowest, highest years), or null for placeholders and unlisted characters.
     public static (int Min, int Max)? AgeRange(int body) =>
-        body >= 0 && body < members.Length && Ages.TryGetValue(members[body].Name, out var a) ? a : null;
+        KitPersonOf(body) is { } kp ? kp.Ages
+        : body >= 0 && body < members.Length && Ages.TryGetValue(members[body].Name, out var a) ? a : null;
 
     // True when an underage ID is believable for this customer: they look young enough, or they are a placeholder.
     public static bool CouldBeUnder21(int body) => AgeRange(body) is not { } a || a.Min <= Ids.LegalAge - 1;
 
     // How many cast members have sprites (0 = placeholders only).
-    public static int CustomerBodyCount => members.Length;
+    public static int CustomerBodyCount => kit != null ? 1 : members.Length;
 
     // True when the cast member reads as a woman (for the name the customer gets).
-    public static bool BodyIsFeminine(int body) => body >= 0 && body < members.Length && members[body].Feminine;
+    public static bool BodyIsFeminine(int body) =>
+        KitPersonOf(body) is { } kp ? kp.Feminine : body >= 0 && body < members.Length && members[body].Feminine;
 
     // A random cast member who is not one of the people already there (nor them in other clothes); anyone when all
     // are there.
@@ -81,6 +91,8 @@ static partial class Art
 
     public static int PickBody(Random rng, IEnumerable<int> there)
     {
+        // With the owner's kit, every customer is a new person put together from its pieces.
+        if (kit != null) return NewKitPerson(rng);
         // Screenshot runs can ask for one cast member ("--body f-granny-teal"): every customer is them.
         int forced = ForceBody == null ? -1 : Array.FindIndex(members, m => m.Name.StartsWith(ForceBody + "@") || m.Name == ForceBody);
         if (forced >= 0) return forced;
@@ -93,6 +105,8 @@ static partial class Art
     // person in other clothes), of the same kind when there is one.
     public static int OtherBody(int body, Random rng)
     {
+        // With the kit, just another random person for now (subtle photo differences come with more pieces).
+        if (kit != null) return body >= 0 ? NewKitPerson(rng) : -1;
         if (body < 0 || body >= members.Length) return -1;
         var me = members[body];
         var others = Enumerable.Range(0, members.Length).Where(i => members[i].Person != me.Person).ToArray();
@@ -101,57 +115,69 @@ static partial class Art
         return pick.Length > 0 ? pick[rng.Next(pick.Length)] : -1;
     }
 
+    // Loads the cast: the owner's kit when there is one (ArtRig.cs; the roster people are then only the inspiration
+    // for the drawn ones, owner 2026-11-28), else the roster sprites.
     static void LoadCustomerSprites()
+    {
+        try { LoadKit(); }
+        catch (Exception) { UnloadKit(); }
+        if (kit != null) return;
+        var list = new List<CastMember>();
+        try { LoadRoster(list); }
+        catch (Exception) { list.Clear(); }
+        if (list.Count == 0) return;
+        // One scale for everyone (so tall people stay taller): the average cast member, head top to feet, is drawn as
+        // tall as a placeholder figure.
+        castRefHeight = (float)list.Average(m => m.Height);
+        // How far the average face sits ahead of the feet (calm pose, facing right), for lining faces up in the shots.
+        castFaceAhead = (float)list.Average(m => m.Calm.HeadX - m.Calm.FeetX);
+        members = list.ToArray();
+    }
+
+    // Reads the roster sheet into the list (nothing when its files are missing).
+    static void LoadRoster(List<CastMember> list)
     {
         string dir = Path.Combine(AppContext.BaseDirectory, "resources", "sprites");
         string png = Path.Combine(dir, "customer-roster.png"), json = Path.Combine(dir, "customer-roster.json");
         if (!File.Exists(png) || !File.Exists(json)) return;
-        try
+        using var doc = JsonDocument.Parse(File.ReadAllText(json));
+        var r = doc.RootElement;
+        int cellW = r.GetProperty("cellW").GetInt32(), cellH = r.GetProperty("cellH").GetInt32();
+        int cols = r.GetProperty("columns").GetInt32();
+        // Characters in the order they first appear; each gathers its poses.
+        var order = new List<string>();
+        var poses = new Dictionary<string, Dictionary<string, Pose>>();
+        int i = 0;
+        foreach (var m in r.GetProperty("characters").EnumerateArray())
         {
-            using var doc = JsonDocument.Parse(File.ReadAllText(json));
-            var r = doc.RootElement;
-            int cellW = r.GetProperty("cellW").GetInt32(), cellH = r.GetProperty("cellH").GetInt32();
-            int cols = r.GetProperty("columns").GetInt32();
-            // Characters in the order they first appear; each gathers its poses.
-            var order = new List<string>();
-            var poses = new Dictionary<string, Dictionary<string, Pose>>();
-            int i = 0;
-            foreach (var m in r.GetProperty("characters").EnumerateArray())
-            {
-                string full = m.GetProperty("name").GetString()!;
-                int at = full.IndexOf('@');
-                string who = at < 0 ? full : full[..at], pose = at < 0 ? "calm" : full[(at + 1)..];
-                if (!poses.ContainsKey(who)) { poses[who] = new(); order.Add(who); }
-                poses[who][pose] = new Pose(new Rectangle(i % cols * cellW, i / cols * cellH, cellW, cellH),
-                                            m.GetProperty("feetX").GetInt32(), m.GetProperty("feetY").GetInt32(),
-                                            m.GetProperty("headTop").GetInt32(), m.GetProperty("headX").GetInt32());
-                i++;
-            }
-            if (order.Count == 0) return;
-            cast = Raylib.LoadTexture(png);
-            if (cast.Id == 0) return;
-            // Mipmaps keep the art smooth at the small sizes in the shop; empty pixels carry the art's darkest
-            // colour at zero alpha, so the edges blend toward it, not black.
-            Raylib.GenTextureMipmaps(ref cast);
-            Raylib.SetTextureFilter(cast, TextureFilter.Trilinear);
-            var list = order.Select(w => new CastMember(w, poses[w])).ToList();
-            // One scale for everyone (so tall people stay taller): the average cast member, head top to feet, is
-            // drawn as tall as a placeholder figure.
-            castRefHeight = (float)list.Average(m => m.Height);
-            // How far the average face sits ahead of the feet (calm pose, facing right), for lining faces up in the shots.
-            castFaceAhead = (float)list.Average(m => m.Calm.HeadX - m.Calm.FeetX);
-            members = list.ToArray();
+            string full = m.GetProperty("name").GetString()!;
+            int at = full.IndexOf('@');
+            string who = at < 0 ? full : full[..at], pose = at < 0 ? "calm" : full[(at + 1)..];
+            if (!poses.ContainsKey(who)) { poses[who] = new(); order.Add(who); }
+            poses[who][pose] = new Pose(new Rectangle(i % cols * cellW, i / cols * cellH, cellW, cellH),
+                                        m.GetProperty("feetX").GetInt32(), m.GetProperty("feetY").GetInt32(),
+                                        m.GetProperty("headTop").GetInt32(), m.GetProperty("headX").GetInt32());
+            i++;
         }
-        catch (Exception) { members = Array.Empty<CastMember>(); }
+        if (order.Count == 0) return;
+        cast = Raylib.LoadTexture(png);
+        if (cast.Id == 0) return;
+        // Mipmaps keep the art smooth at the small sizes in the shop; empty pixels carry the art's darkest
+        // colour at zero alpha, so the edges blend toward it, not black.
+        Raylib.GenTextureMipmaps(ref cast);
+        Raylib.SetTextureFilter(cast, TextureFilter.Trilinear);
+        list.AddRange(order.Select(w => new CastMember(w, poses[w])));
     }
 
     static void UnloadCustomerSprites()
     {
         if (cast.Id != 0) Raylib.UnloadTexture(cast);
         cast = default;
+        UnloadKit();
         members = Array.Empty<CastMember>();
     }
 
+    // The cast member a customer is, when their art is loaded.
     static CastMember? MemberOf(int body) => body >= 0 && body < members.Length && cast.Id != 0 ? members[body] : null;
 
     // A steady per-customer number in [0, 1), so customers do not all bob, breathe and fidget in step.
@@ -159,14 +185,14 @@ static partial class Art
 
     // Which pose a customer shows: the bag check's "hmm", the hand-over reaction, happy or cross on the way out, cross
     // when patience runs low, now and then their action while they stand waiting, else calm.
-    static string PoseFor(CastMember m, Customer c, bool moving)
+    static string PoseFor(bool hasAction, Customer c, bool moving)
     {
         if (c.Inspecting) return "hmm";
         if (c.Mood is float mood) return mood > 0.5f ? "happy" : mood > 0.25f ? "calm" : "cross";
         if (c.Now == Customer.State.Leaving) return c.Served ? "happy" : "cross";
         if (c.Now == Customer.State.Ordering) return "calm";
         if (c.PatienceFraction < CrossBelow) return "cross";
-        if (!moving && m.Has("action"))
+        if (!moving && hasAction)
         {
             double t = Raylib.GetTime() + PhaseOf(c) * ActionEvery;
             if (t % ActionEvery < ActionFor) return "action";
@@ -182,6 +208,7 @@ static partial class Art
     // Returns the screen y of the top of their head (hair included), or null when they have no sprite.
     static float? DrawCustomerSprite(Customer c, Vector2 feet, float s, bool faceLeft, bool inShot = false)
     {
+        if (KitPersonOf(c.Body) is { } kp) return DrawKitCustomer(c, kp, feet, s, faceLeft, inShot);
         if (MemberOf(c.Body) is not { } m) return null;
         float k = FigureHeight * s / castRefHeight;
         if (inShot)
@@ -191,10 +218,9 @@ static partial class Art
         }
 
         bool moving = !inShot && Vector2.Distance(c.Pos, c.Goal) > 1f;
-        string name = PoseFor(m, c, moving);
-        var state = poseStates.GetOrCreateValue(c);
         double now = Raylib.GetTime();
-        if (state.Pose != name) { state.Pose = name; state.Since = now; }
+        string name = PoseFor(m.Has("action"), c, moving);
+        var state = PoseStateOf(c, name, now);
         var pose = m.PoseOr(name);
 
         float t = (float)now, ph = PhaseOf(c) * MathF.Tau;
@@ -223,6 +249,7 @@ static partial class Art
     // The screen y of the top of a sprite customer's head (hair included, calm pose), or null without a sprite.
     static float? SpriteTop(Customer c, Vector2 feet, float s)
     {
+        if (KitPersonOf(c.Body) is { } kp) return feet.Y - kp.Height * KitScale(kp, s);
         if (MemberOf(c.Body) is not { } m) return null;
         return feet.Y - m.Height * FigureHeight * s / castRefHeight;
     }
@@ -240,6 +267,7 @@ static partial class Art
     // sprite.
     static bool DrawIdPhotoSprite(Rectangle photo, int body)
     {
+        if (KitPersonOf(body) is { } kp) { DrawKitPhoto(kp, photo); return true; }
         if (MemberOf(body) is not { } m) return false;
         var p = m.Calm;
         // The crop: the top 40% of the figure, a little room above the head, the photo's shape, centred on the face

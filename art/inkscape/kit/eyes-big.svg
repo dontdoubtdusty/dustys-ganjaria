@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Ganjaria kit piece: eyes-dots. Same page as every piece (422 x 705, feet on y 692): draw it where it belongs on the
+     faint base person underneath. Slot colours get recoloured per customer (see GUIDE.md). -->
+
+<svg
+   width="422"
+   height="705"
+   viewBox="0 0 422 705"
+   version="1.1"
+   id="svg1"
+   sodipodi:docname="eyes-big.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <title
+     id="title1">eyes-dots</title>
+  <sodipodi:namedview
+     pagecolor="#5a5f61"
+     inkscape:pagecheckerboard="true"
+     inkscape:document-units="px"
+     id="namedview1"
+     showguides="true"
+     inkscape:zoom="1.212766"
+     inkscape:window-maximized="1"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:cx="210.67544"
+     inkscape:cy="352.5"
+     inkscape:window-width="1920"
+     inkscape:window-height="1057"
+     inkscape:window-x="-8"
+     inkscape:window-y="-8"
+     inkscape:current-layer="layer-15">
+    <sodipodi:guide
+       position="0,13"
+       orientation="0,1"
+       inkscape:label="ground line (feet)"
+       inkscape:color="rgb(194,86,40)"
+       id="guide1"
+       inkscape:locked="false" />
+  </sodipodi:namedview>
+  <defs
+     id="defs1" />
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="Reference"
+     id="layer-reference"
+     sodipodi:insensitive="true"
+     opacity="0.35">
+    <image
+       id="reference"
+       x="0"
+       y="0"
+       width="422"
+       height="705"
+       xlink:href="../preview/base.png"
+       preserveAspectRatio="none" />
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="Calm"
+     id="layer-12"
+     style="display:none">
+    <ellipse
+       style="opacity:1;fill:#2a2a25;stroke-width:1.28789"
+       id="path10"
+       cx="-208.91035"
+       cy="128.30222"
+       rx="4.2618937"
+       ry="5.4988384"
+       inkscape:label="eye-r"
+       transform="scale(-1,1)" />
+    <ellipse
+       style="opacity:1;fill:#2a2a25;stroke-width:1.28789"
+       id="path10-5"
+       cx="-186.31635"
+       cy="128.72195"
+       rx="4.2618937"
+       ry="5.4988384"
+       inkscape:label="eye-l"
+       transform="scale(-1,1)" />
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="Happy"
+     id="layer-13"
+     style="display:none">
+    <path
+       d="m 208.91016,122.80273 a 4.2618937,5.4988384 0 0 0 -4.26172,5.5 4.2618937,5.4988384 0 0 0 0.002,0.18164 h 8.51953 a 4.2618937,5.4988384 0 0 0 0.002,-0.18164 4.2618937,5.4988384 0 0 0 -4.26171,-5.5 z"
+       style="fill:#2a2a25;stroke-width:1.28789"
+       id="path3" />
+    <path
+       d="m 186.31641,123.22266 a 4.2618937,5.4988384 0 0 0 -4.26172,5.5 4.2618937,5.4988384 0 0 0 0,0.11523 h 8.52343 a 4.2618937,5.4988384 0 0 0 0,-0.11523 4.2618937,5.4988384 0 0 0 -4.26171,-5.5 z"
+       style="fill:#2a2a25;stroke-width:1.28789"
+       id="path4" />
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="Cross"
+     id="layer-14"
+     style="display:none">
+    <path
+       d="m 211.77344,124.22852 -6.48828,1.18359 a 4.2618937,5.4988384 0 0 0 -0.63672,2.89062 4.2618937,5.4988384 0 0 0 4.26172,5.49805 4.2618937,5.4988384 0 0 0 4.26171,-5.49805 4.2618937,5.4988384 0 0 0 -1.39843,-4.07421 z"
+       style="fill:#2a2a25;stroke-width:1.28789"
+       id="path5" />
+    <path
+       d="m 189.72656,125.42383 -5.97656,-1.0918 a 4.2618937,5.4988384 0 0 0 -1.69531,4.39063 4.2618937,5.4988384 0 0 0 4.26172,5.49804 4.2618937,5.4988384 0 0 0 4.26171,-5.49804 4.2618937,5.4988384 0 0 0 -0.85156,-3.29883 z"
+       style="fill:#2a2a25;stroke-width:1.28789"
+       id="path6" />
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="Hmm"
+     id="layer-15"
+     style="display:inline">
+    <ellipse
+       style="fill:#2a2a25;stroke-width:1.28789"
+       id="path10-4"
+       cx="-208.91035"
+       cy="128.30222"
+       rx="4.2618937"
+       ry="5.4988384"
+       inkscape:label="eye-r"
+       transform="scale(-1,1)" />
+    <ellipse
+       style="fill:#2a2a25;stroke-width:1.03341"
+       id="path10-5-3"
+       cx="-186.31635"
+       cy="128.41273"
+       rx="4.2618937"
+       ry="3.5405052"
+       inkscape:label="eye-l"
+       transform="scale(-1,1)" />
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="Guide"
+     id="layer-guide"
+     sodipodi:insensitive="true">
+    <rect
+       id="face-spot"
+       x="168"
+       y="104"
+       width="66"
+       height="70"
+       fill="none"
+       stroke="#c25628"
+       stroke-width="1"
+       stroke-dasharray="4,3" />
+  </g>
+</svg>

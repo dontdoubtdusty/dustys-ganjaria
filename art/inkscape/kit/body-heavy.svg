@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Ganjaria kit piece: body-average. Same page as every piece (422 x 705, feet on y 692): draw it where it belongs on the
+     faint base person underneath. Slot colours get recoloured per customer (see GUIDE.md). -->
+
+<svg
+   width="422"
+   height="705"
+   viewBox="0 0 422 705"
+   version="1.1"
+   id="svg1"
+   sodipodi:docname="body-heavy.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <title
+     id="title1">body-heavy</title>
+  <sodipodi:namedview
+     pagecolor="#5a5f61"
+     inkscape:pagecheckerboard="true"
+     inkscape:document-units="px"
+     id="namedview1"
+     showguides="true"
+     inkscape:zoom="1.212766"
+     inkscape:window-maximized="1"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:cx="327.76316"
+     inkscape:cy="438.25439"
+     inkscape:window-width="1920"
+     inkscape:window-height="1057"
+     inkscape:window-x="-8"
+     inkscape:window-y="-8"
+     inkscape:current-layer="layer-5">
+    <sodipodi:guide
+       position="0,13"
+       orientation="0,1"
+       inkscape:label="ground line (feet)"
+       inkscape:color="rgb(194,86,40)"
+       id="guide1"
+       inkscape:locked="false" />
+  </sodipodi:namedview>
+  <defs
+     id="defs1" />
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="Reference"
+     id="layer-reference"
+     sodipodi:insensitive="true"
+     opacity="0.35">
+    <image
+       id="reference"
+       x="0"
+       y="0"
+       width="422"
+       height="705"
+       xlink:href="../preview/base.png"
+       preserveAspectRatio="none" />
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="Far hand"
+     id="layer-1">
+    <path
+       id="path19-4"
+       style="fill:#e8c3a0;stroke-width:1.20323"
+       d="m 272.17972,447.76756 c 0,18.55725 -4.93586,35.24999 4.74123,35.24999 9.67709,0 17.52193,-15.04362 17.52193,-33.60087 0,-18.55725 -7.84483,-33.60088 -17.52193,-33.60088 -9.6771,0 -4.74123,13.3945 -4.74123,31.95176 z"
+       sodipodi:nodetypes="sssss"
+       inkscape:label="hand-l" />
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="Far foot"
+     id="layer-2">
+    <path
+       id="path4-1"
+       transform="matrix(-1,0,0,1,486,0)"
+       inkscape:transform-center-x="3.164655"
+       inkscape:transform-center-y="-1.0879593"
+       d="m 184.13101,689.81006 c -11.39695,-11.58585 33.65168,-19.85081 35.07829,-20.50861 9.3498,-4.31116 36.99432,-27.71522 38.83897,6.61849 0.0843,1.56896 -72.79056,15.03548 -73.91726,13.89012 z"
+       sodipodi:nodetypes="ssss"
+       style="display:inline;opacity:1;stroke-width:0.899494;fill:#2a2a25"
+       inkscape:label="foot-l" />
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="Legs"
+     id="layer-3">
+    <rect
+       style="fill:#9a948a;stroke-width:0.739366"
+       id="rect2"
+       width="42.327225"
+       height="102.69099"
+       x="113.45777"
+       y="558.48566"
+       transform="matrix(0.99318483,-0.11655,0.15401811,0.98806802,0,0)"
+       inkscape:label="calf-l" />
+    <rect
+       style="display:inline;fill:#9a948a;stroke-width:0.733747"
+       id="rect2-8"
+       width="41.829144"
+       height="103.57347"
+       x="46.700596"
+       y="547.40015"
+       transform="matrix(0.99371254,-0.11196158,0.16025419,0.98707578,0,0)"
+       inkscape:label="calf-r" />
+    <path
+       id="rect3"
+       style="fill:#9a948a;stroke-width:1.14047"
+       d="m 131.16506,418.55617 70.76417,-2.39508 -25.01758,123.28859 -42.80285,-4.37017 z"
+       sodipodi:nodetypes="ccccc"
+       inkscape:label="thigh-r" />
+    <path
+       id="rect4"
+       style="fill:#9a948a;stroke-width:1.10083"
+       d="m 201.71742,416.37911 63.45838,12.24786 -23.57931,112.28531 -42.8772,-1.64912 z"
+       sodipodi:nodetypes="ccccc"
+       inkscape:label="thigh-l" />
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="Near foot"
+     id="layer-4">
+    <path
+       id="path4"
+       transform="matrix(-1,0,0,1,340.3,0)"
+       inkscape:transform-center-x="3.878118"
+       inkscape:transform-center-y="-2.1273326"
+       d="m 110.01037,674.779 c -9.79942,-12.96509 35.9404,-15.32245 37.44023,-15.78983 9.82964,-3.06315 40.27401,-22.68737 37.65376,11.59587 -0.11974,1.56665 -74.12522,5.47568 -75.09399,4.19396 z"
+       sodipodi:nodetypes="ssss"
+       style="display:inline;opacity:1;stroke-width:0.899494;fill:#2a2a25"
+       inkscape:label="foot-r" />
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="Body"
+     id="layer-5">
+    <path
+       id="rect5"
+       style="display:inline;opacity:1;fill:#367e7a;stroke-width:0.997547"
+       d="m 155.08828,216.4787 c 35.08754,-15.72655 66.94874,-11.88562 98.94738,-8.87822 l 11.19712,221.12106 -134.06176,-10.18969 z"
+       sodipodi:nodetypes="ccccc"
+       inkscape:label="torso" />
+    <path
+       id="rect9"
+       style="display:none;opacity:1;fill:#383e40;stroke-width:1.0286"
+       transform="matrix(0.99586333,0.0908638,-0.20504744,0.97875204,0,0)"
+       d="m 237.25795,391.79397 91.03036,4.72162 0.91995,6.19808 -91.20538,-6.07437 z"
+       sodipodi:nodetypes="ccccc"
+       inkscape:label="belt" />
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="Arms"
+     id="layer-6">
+    <path
+       id="rect6"
+       style="display:inline;opacity:1;fill:#367e7a;stroke-width:1.01234"
+       inkscape:label="arm-l"
+       d="m 261.34732,205.71433 c -3.15231,-0.0358 -6.37128,0.57881 -9.63672,1.63672 l 14,113 0.36132,-0.0449 3.63868,80.04492 29,-4 -1.94746,-84.50593 -0.0604,-1.43157 -15.75586,-92.80859 c -6.0551,-8.58504 -12.66454,-11.81188 -19.5996,-11.89063 z"
+       sodipodi:nodetypes="sccccccccs" />
+    <path
+       id="rect6-2-8"
+       style="display:inline;fill:#367e7a;stroke-width:0.863698"
+       inkscape:label="arm-r"
+       d="m 142.6492,215.57664 c -7.26276,-0.47809 -14.49365,1.1009 -21.58648,11.72434 l -19.96674,83.79333 -0.62763,1.92949 -0.651543,3.44294 0.144568,2.18809 0.0079,3.02629 2.256615,77.25038 30.66942,-11.67405 -0.10355,-71.20929 -0.54077,-2.31129 0.36196,-1.7808 23.11996,-94.80726 c -4.35721,-0.25749 -8.72609,-1.28532 -13.08374,-1.57217 z"
+       sodipodi:nodetypes="sccccccccccccs" />
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="Near hand"
+     id="layer-7">
+    <path
+       id="path19"
+       style="opacity:1;fill:#e8c3a0;stroke-width:1.20323"
+       d="m 142.64913,449.17984 c 0,18.55725 4.93586,35.24999 -4.74123,35.24999 -9.67709,0 -17.52193,-15.04362 -17.52193,-33.60087 0,-18.55725 7.84483,-33.60088 17.52193,-33.60088 9.6771,0 4.74123,13.3945 4.74123,31.95176 z"
+       sodipodi:nodetypes="sssss"
+       inkscape:label="hand-r" />
+  </g>
+  <metadata
+     id="metadata1">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:title>body-heavy</dc:title>
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+</svg>
