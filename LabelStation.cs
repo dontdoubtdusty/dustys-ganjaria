@@ -40,7 +40,6 @@ sealed class LabelStation
 
     static readonly Color Paper = new(245, 240, 225, 255);
 
-    readonly Random rng;
     readonly Effects fx;
     Phase phase;
     Strain wantedStrain = Strains.All[0];
@@ -75,7 +74,6 @@ sealed class LabelStation
 
     public LabelStation(Random rng)
     {
-        this.rng = rng;
         fx = new Effects(rng);
         Clear();
     }
@@ -121,8 +119,8 @@ sealed class LabelStation
     static Vector2 TailTip(int i) => RollCenter(i) + new Vector2(-RollR - TailLen, RollR - TailH / 2);
 
     // Starts a ticket: the closed container from Pack on the mat, and a label roll for each strain on the menu. grams
-    // is what the bag weighed; the label prints it. bagFill is the nugs in the bag. rank is not used by this station.
-    public void Start(Customer c, Container used, Strain[] dayMenu, float grams, BagFill? bagFill, int rank)
+    // is what the bag weighed; the label prints it. bagFill is the nugs in the bag.
+    public void Start(Customer c, Container used, Strain[] dayMenu, float grams, BagFill? bagFill)
     {
         Reset();
         netText = $"{grams:0.00} g";

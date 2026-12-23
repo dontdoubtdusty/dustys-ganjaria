@@ -25,7 +25,7 @@ sealed class Physics
         {
             foreach (var b in buds)
             {
-                if (b == held || b.Sealed || b.Riding) continue;
+                if (b == held || b.Sealed) continue;
                 b.Vel.Y += Gravity * h;
                 if (b.Vel.LengthSquared() > MaxSpeed * MaxSpeed)
                     b.Vel = Vector2.Normalize(b.Vel) * MaxSpeed;
@@ -42,7 +42,7 @@ sealed class Physics
 
                 foreach (var b in buds)
                 {
-                    if (b == held || b.Sealed || b.Riding) continue;
+                    if (b == held || b.Sealed) continue;
                     foreach (var w in walls)
                         CollideWall(b, w);
                 }
@@ -112,7 +112,7 @@ sealed class Physics
     // Pushes two overlapping buds apart and bounces them off each other.
     static void Collide(Bud a, Bud b, Bud? held)
     {
-        if (a.Sealed || b.Sealed || a.Riding || b.Riding) return;
+        if (a.Sealed || b.Sealed) return;
         float ia = a == held ? 0f : a.InvMass;
         float ib = b == held ? 0f : b.InvMass;
         if (ia + ib == 0f) return;

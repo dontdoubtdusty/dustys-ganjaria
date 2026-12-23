@@ -566,7 +566,7 @@ sealed class PackStation
         Art.DrawTable(FloorY);
         Art.DrawTicket(TicketRect, customer, ticketNumber, dropGlow && phase == Phase.Idle);
 
-        Art.DrawShelf(PouchShelfX - 110, JarShelfX + 110, ShelfY, FloorY);
+        Art.DrawShelf(PouchShelfX - 110, JarShelfX + 110, ShelfY);
         bool picking = phase == Phase.Work && !carrying && bagState != BagState.Fall;
         foreach (var s in Stock)
         {

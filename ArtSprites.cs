@@ -49,10 +49,11 @@ void main() {
     finalColor = vec4(c, s.a) * colDiffuse * fragColor;
 }";
 
-    // Loads the customer sprites, the nug sheets and their shader. Call once after the window opens.
+    // Loads the customer sprites, the weigh lane (Lane.cs), the nug sheets and their shader. Call once after the window opens.
     public static void LoadSprites()
     {
         LoadCustomerSprites();
+        Lane.Load();
         nugsLarge = LoadSheet("resources/sprites/mc-nugs-large");
         nugsSmall = LoadSheet("resources/sprites/mc-nugs-small");
         shake = LoadSheet("resources/sprites/mc-shake");
@@ -69,6 +70,7 @@ void main() {
     public static void UnloadSprites()
     {
         UnloadCustomerSprites();
+        Lane.Unload();
         foreach (var s in new[] { nugsLarge, nugsSmall, shake })
             if (s != null) Raylib.UnloadTexture(s.Texture);
         if (nugShaderLoaded) Raylib.UnloadShader(nugShader);

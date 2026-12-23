@@ -1,18 +1,18 @@
 <title>Design page</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="mechanics-kit" content="1.1.0">
+<meta name="mechanics-kit" content="1.4.0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
 
-<!-- MECHANICS DATA START: everything between the START and END lines belongs to the project. The rest of the file is the shared kit page (claude/kit/mechanics in the GitHub root); replace it to upgrade, keep this block. -->
+<!-- MECHANICS DATA START: everything between the START and END lines belongs to the project (the mechanics and areas data, and the design answers). The rest of the file is the shared kit page (claude/kit/mechanics in the GitHub root); replace it to upgrade, keep this block. -->
 <script type="application/json" id="mechanics-data">
 {
   "project": "Dusty's Ganjaria",
   "eyebrow": "Dusty's Ganjaria design page",
   "accent": { "light": "#3f8a36", "dark": "#7fd672" },
-  "about": "A link means the player can SEE mechanic 'from' change mechanic 'to'; code links with no visible effect do not count. Direct effects only. Levels: 1 flavor (a cosmetic touch), 2 nudge (changes odds or choices), 3 drives (B depends on A). Ideas are proposed links, not built. Checked against ArtRig.cs (customers only look different; no mechanic links), Shop.cs, Day.cs, HandOver.cs, DayEnd.cs, Progress.cs, Customer.cs, TicketRail.cs, OrderShot.cs, Audio.cs, WeighStation.cs, PackStation.cs, LabelStation.cs, Strain.cs, Physics.cs, Bag.cs, IdCard.cs and Scoring.cs at 0.24.0: shop days, the counter (shop view, order shot with the ID check, hand-over shot), the ticket rail, strains and the day menu, the weigh, pack and label stations and the day end (results, tip jar, rank) exist so far.",
-  "updated": "2026-11-28",
-  "version": "0.24.0",
+  "about": "A link means the player can SEE mechanic 'from' change mechanic 'to'; code links with no visible effect do not count. Direct effects only. Levels: 1 flavor (a cosmetic touch), 2 nudge (changes odds or choices), 3 drives (B depends on A). Ideas are proposed links, not built. Checked against ArtRig.cs (customers only look different; no mechanic links), Shop.cs, Day.cs, HandOver.cs, DayEnd.cs, Progress.cs, Customer.cs, TicketRail.cs, OrderShot.cs, Audio.cs, WeighStation.cs, PackStation.cs, LabelStation.cs, Strain.cs, Physics.cs, Bag.cs, IdCard.cs, Scoring.cs, WeighLane.cs and Lane.cs at 0.25.0: shop days, the counter (shop view, order shot with the ID check, hand-over shot), the ticket rail, strains and the day menu, the weigh, pack and label stations and the day end (results, tip jar, rank) exist so far.",
+  "updated": "2026-12-05",
+  "version": "0.25.0",
   "levels": [
     { "level": 0, "name": "None", "percent": 0 },
     { "level": 1, "name": "Flavor", "percent": 33 },
@@ -39,12 +39,12 @@
     { "id": "request", "name": "Looks requests", "group": "order", "summary": "From day 3 about 1 in 5 customers asks for Big nugs (at least 70% of the bag's weight in the strain's large pieces) or No shake (no shake piece at all: shake is its own kind of piece, the flat leafy crumbs, fixed when the jar is filled, so a chipped small bud never becomes shake; the station ticket shows a crossed-out crumb). They say it last in the order shot; it is written on the notepad, the station ticket and the rail card. Scores do not change." },
     { "id": "order", "name": "Order ticket", "group": "order", "summary": "Each order asks for 1 g, 3.5 g or 7 g of one strain from the day's menu, in a pouch or a jar, with the customer's name and patience bar; the strain shows as a coloured tag. The customer only says the kind; the budtender writes the size that the grams need on the ticket (Jar L, Pouch S), in the shelf labels' words." },
     { "id": "strain", "name": "Strains and menu", "group": "order", "summary": "Five strains, each with its own bud colours, bud size mix and label colour: Prairie Haze, Midnight Kush and Copper Sun from day 1, Frost Mule at rank 3, Dust Devil at rank 5. Each day's menu holds up to 3 (the newest unlocked always on), shown on the day card with the next strain to unlock." },
-    { "id": "jar", "name": "Strain jars", "group": "station", "summary": "A jar per strain on the menu, side by side and tagged with its name, each a settled pile of that strain's buds plus small shake; a bud's size matches its weight. Every jar holds enough small buds and shake to make the order without its large buds, so a chunky strain never makes a small order impossible, and is checked that some set of its whole pieces lands in the green (nugs are never broken). Snipped pieces fly back into their own jar. Buds of the wrong strain weigh on the scale but do not count toward the order, and each costs 15 handling." },
-    { "id": "physics", "name": "Toss and physics", "group": "station", "summary": "Click a loose nug (in a jar or anywhere on the counter) and it is tossed onto the weigh tray in an arc, landing softly; several can be in the air at once. Loose nugs and the thrown sealed bag fall, roll and push each other; hard landings tick, squash and throw off leaf bits. Nothing chips any more." },
-    { "id": "snip", "name": "Scissors snip", "group": "station", "summary": "Hover a nug on the tray and scissors show a dashed cut line where the mouse is, the piece past it dimmed. Click to snip: that piece (by its share of the nug's area, at least 0.02 g) flies back to its jar and the nug shrinks. Near its left edge, or for shake, the whole nug goes back. This is how a heavy tray is trimmed to the weight." },
-    { "id": "tray", "name": "Weigh tray", "group": "station", "summary": "Nugs go on a tray on the scale. Grab it by the handle (only with nugs on it) and carry it: with its lip over the bag's mouth it tips toward 55 degrees and the nugs slide in one after another, keeping 80% of the tray's speed, so a fast swing throws them past. Let go and it glides back to the scale with whatever is left. It holds about 4 g, so 7 g takes two scoops or more." },
-    { "id": "bag", "name": "Bag", "group": "station", "summary": "An open bag, sized for the order, stands ready on the counter beside the scale; only buds inside it are sealed in." },
-    { "id": "scale", "name": "Scale dial", "group": "station", "summary": "A spring needle that overshoots and settles on a running total: what is already in the bag plus what is on the tray (only the bag while the tray is lifted), so an order can take several scoops; a blue arc and marker show the bag's part. The green band runs from the order weight up to the weigh-heavy cap, the order plus 6% or 0.15 g, whichever is more; a red arc marks under the weight. The band glows while the needle is in it and dings once the weight sits there. A gold sliver at the start of the band (the first 0.03 g over the order weight) marks an exact hit. No number readout." },
+    { "id": "jar", "name": "Strain jars", "group": "station", "summary": "A jar per strain on the menu, drawn small in the lane view's corner and tagged with its name, each a settled pile of that strain's buds plus small shake; a bud's size matches its weight. Click a nug and it hops onto the spoon (one already there goes back). Every jar holds enough small buds and shake to make the order without its large buds, and is checked that some set of its whole pieces lands in the green (nugs are never broken). Snipped pieces drop back into their own jar. Buds of the wrong strain weigh on the scale but do not count toward the order, and each costs 15 handling." },
+    { "id": "physics", "name": "Flick and flight", "group": "station", "summary": "The weigh station is a tabletop basketball lane seen from behind a flick spoon. Grab the tip (nug and all), pull it down up to 160 px and let go: the arm whips back on a spring (5 wobbles a second) and flings the nug at 52 degrees. Power comes from pull depth only, speed growing with its square root; heavier nugs fly shorter (a 1 g nug lands dead centre at 65%). The nug flies in 3D with a shadow on the lane: through the hoop it drops in the bag (Swish through the middle, Bank off the backboard); clipping the rim bounces it off; short or long it lands, says Short or Long, and lies on the lane to be clicked back onto the spoon (costs time only). A POWER meter beside the spoon shows the bend, with marks at a quarter, half and three quarters and a red notch at the last flick. The sealed bag on the bench is thrown with 2D physics." },
+    { "id": "snip", "name": "Scissors snip", "group": "station", "summary": "Hover the nug on the spoon and scissors show a dashed cut line where the mouse is, the piece past it dimmed. Click it (without pulling) to snip: that piece (by its share of the nug's area, at least 0.02 g) drops back into its jar and the nug shrinks. Near its left edge, or for shake, the whole nug goes back. This is how the last nug is dialled in before the flick." },
+    { "id": "tray", "name": "Cut to the bench", "group": "station", "summary": "Click the bag under the hoop when it is full: the view cuts to the bench, the bag standing on the scale with everything that went in. Until the zip starts, Back to the lane returns to fill more." },
+    { "id": "bag", "name": "Bag", "group": "station", "summary": "An open bag, sized for the order, hangs under the hoop at the end of the lane; only nugs that drop through the hoop go in. On the bench it stands on the scale to be zipped." },
+    { "id": "scale", "name": "Scale dial", "group": "station", "summary": "On a sign beside the backboard (and on the bench scale): a spring needle that overshoots and settles on the bag's weight, and a faint ghost needle showing where it would go if the nug on the spoon went in. The green band runs from the order weight up to the weigh-heavy cap, the order plus 6% or 0.15 g, whichever is more; a red arc marks under the weight. The band glows while the needle is in it and dings once the weight sits there. A gold sliver at the start of the band (the first 0.03 g over the order weight) marks an exact hit. No number readout." },
     { "id": "zip", "name": "Zip seal", "group": "station", "summary": "Drag the zip tab across the bag; each tooth clicks shut. Too fast or off the line and it slips open; the tab shakes and reddens just before. Sealing presses the bag to 60 percent size and pops up how the weight came out: EXACT (gold, with the streak count), In the green, short or over." },
     { "id": "bin", "name": "OUT bin", "group": "station", "summary": "Throw the sealed bag into the bin; it ships once it sits still inside, the bin wobbles, and a throw that lands straight in pops Clean throw (no points). A moment later its ticket flies back up to the rail, weighed." },
     { "id": "shelf", "name": "Container shelf", "group": "packg", "summary": "Small and large pouches and jars (small on the shelf for 1 g and 3.5 g, large on the table for 7 g). Drag one onto the mat; until the bag is in, dragging another one on replaces it." },
@@ -84,12 +84,12 @@
     { "from": "peel", "to": "swing", "level": 3, "why": "The label only hangs and swings once it has torn off the roll." },
     { "from": "rack", "to": "peel", "level": 2, "why": "The roll you pull from is the strain you get; a wrong one has to be dropped and another pulled." },
     { "from": "patience", "to": "press", "level": 3, "why": "If the customer walks out while their order is on the label station, it is cleared." },
-    { "from": "jar", "to": "scale", "level": 3, "why": "Each bud's weight, shown by its size, moves the needle when it lands on the tray." },
-    { "from": "physics", "to": "tray", "level": 3, "why": "Tossed nugs land on the tray and settle there; a badly piled heap can roll off." },
-    { "from": "tray", "to": "bag", "level": 3, "why": "Pouring the tray is how nugs get into the bag; a fast swing throws them past the mouth onto the counter." },
-    { "from": "tray", "to": "scale", "level": 3, "why": "What is on the tray adds to the needle's running total, until it is lifted." },
+    { "from": "jar", "to": "scale", "level": 3, "why": "Each bud's weight, shown by its size, moves the needle when it drops in the bag, and the ghost needle while it sits on the spoon." },
+    { "from": "physics", "to": "bag", "level": 3, "why": "A flick that goes through the hoop drops the nug in the bag; a miss lies on the lane." },
+    { "from": "tray", "to": "bag", "level": 3, "why": "Cutting to the bench brings the bag over to be zipped; going back to the lane keeps what is in it." },
+    { "from": "tray", "to": "scale", "level": 1, "why": "On the bench the bag stands on the scale and its dial shows the weight." },
     { "from": "bag", "to": "scale", "level": 3, "why": "What is already poured into the bag shows as the blue marker and counts in the running total, so earlier scoops are not lost." },
-    { "from": "physics", "to": "score", "level": 2, "why": "Nugs left on the counter cost handling." },
+    { "from": "physics", "to": "timer", "level": 2, "why": "A missed flick costs time: the nug has to be clicked back onto the spoon and flicked again." },
     { "from": "physics", "to": "bin", "level": 3, "why": "The sealed bag has to be thrown and land in the bin." },
     { "from": "bag", "to": "zip", "level": 3, "why": "The zip runs along the top of the bag and can't start on an empty one." },
     { "from": "zip", "to": "bin", "level": 3, "why": "Only a sealed bag can be thrown to the bin." },
@@ -103,7 +103,7 @@
     { "from": "request", "to": "handover", "level": 2, "why": "The customer's face and line answer their request, met or missed." },
     { "from": "request", "to": "tips", "level": 2, "why": "A met request adds $1 to the tip; a missed one halves it." },
     { "from": "ordershot", "to": "request", "level": 1, "why": "The request is said last and written at the bottom of the notepad." },
-    { "from": "tabs", "to": "tray", "level": 1, "why": "Switching screens mid-carry sends the tray back to the scale with its nugs." },
+    { "from": "tabs", "to": "physics", "level": 1, "why": "Switching screens mid-pull lets the spoon spring back without a shot." },
     { "from": "timer", "to": "score", "level": 3, "why": "Time against par sets the speed score." },
     { "from": "bin", "to": "rail", "level": 3, "why": "Landing the bag in the bin sends its ticket back up to the rail, stamped WEIGHED, ready for Pack." },
     { "from": "rail", "to": "packbag", "level": 3, "why": "Dropping a weighed ticket on a free pack station brings its bag to the IN tray." },
@@ -160,9 +160,9 @@
     { "from": "idcheck", "to": "rank", "level": 2, "why": "Each bad ID refused adds 15 rank points." },
     { "from": "idcheck", "to": "dayend", "level": 2, "why": "A good ID refused counts as a walkout, and the results list bad IDs caught and missed." },
     { "from": "score", "to": "tips", "level": 3, "why": "The order score sets the tip." },
-    { "from": "snip", "to": "scale", "level": 3, "why": "A snip takes weight off the tray, so the needle drops by the piece's weight." },
-    { "from": "snip", "to": "jar", "level": 2, "why": "Snipped pieces fly back into their jar, where they can be tossed again." },
-    { "from": "jar", "to": "physics", "level": 3, "why": "Clicking a nug in a jar tosses it onto the tray." },
+    { "from": "snip", "to": "scale", "level": 3, "why": "A snip takes weight off the nug on the spoon, so the ghost needle drops by the piece's weight." },
+    { "from": "snip", "to": "jar", "level": 2, "why": "Snipped pieces drop back into their jar, where they can be picked again." },
+    { "from": "jar", "to": "physics", "level": 3, "why": "Clicking a nug in a jar drops it on the spoon, ready to flick." },
     { "from": "scale", "to": "streak", "level": 3, "why": "Sealing a bag on the gold sliver is an exact hit and adds to the streak; any other weight ends it." },
     { "from": "streak", "to": "tips", "level": 3, "why": "An exact bag adds $0.25 times the streak (up to 4) to the tip." },
     { "from": "streak", "to": "zip", "level": 1, "why": "The seal pop-up says EXACT with the streak count, in gold." },
@@ -178,7 +178,7 @@
   "areasUpdated": "2026-11-29",
   "areasNote": "Weakest that matter now: the core loop and game feel, judged by the owner playing 0.24.x (toss and snip, the label roll); then the next kit pieces for the art.",
   "areas": [
-    { "area": "core-loop", "status": "rough", "source": "docs", "focus": true, "notes": "Per order (queue, ID, weigh, pack, label, hand-over), per day (rushes, day results, tip jar) and across days (ranks, more customers) all built. Weigh and label were redone in 0.24.0 and not played yet. Owner (0.21.1): the game needs life." },
+    { "area": "core-loop", "status": "rough", "source": "docs", "focus": true, "notes": "Per order (queue, ID, weigh, pack, label, hand-over), per day (rushes, day results, tip jar) and across days (ranks, more customers) all built. Weigh was redone as the flick lane in 0.25.0 and label in 0.24.0; neither played yet. Owner (0.21.1): the game needs life." },
     { "area": "game-feel", "status": "rough", "source": "docs", "focus": true, "notes": "Pillar 4, feel first: station shake, smack, puff, a placeholder sound per action, floating hands and head. Toss and snip and the label roll not yet judged by play; tuning questions open in vision.md." },
     { "area": "agency", "status": "rough", "source": "docs", "notes": "Choices inside the stations (big nugs then trim, container, which ticket next on the rail, accept or refuse an ID). Little to choose between orders until the tip shop exists." },
     { "area": "progression", "status": "rough", "source": "docs", "notes": "Ten ranks (Fresh Hire to Shop Legend) unlock strains; one more customer each day; progress saved. Tip shop, regulars and the Roll station are planned." },
@@ -194,6 +194,9 @@
     { "area": "identity", "status": "rough", "source": "docs", "notes": "The hook is clear: real budtender work as small skill games, with the owner's own cut-paper people. The art that carries it is half drawn." }
   ]
 }
+</script>
+<script type="application/json" id="design-answers">
+{}
 </script>
 <!-- MECHANICS DATA END -->
 
@@ -230,56 +233,56 @@
   --l1: color-mix(in srgb, var(--holo) 28%, var(--panel)); --l2: color-mix(in srgb, var(--holo) 58%, var(--panel));
   color-scheme: dark;
 }
-body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 14px; line-height: 1.5; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
 .wrap { max-width: 1320px; margin: 0 auto; padding-block: 28px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 20px; }
 h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; letter-spacing: 0.01em; }
-h1 { font-size: 28px; font-weight: 700; }
-h2 { font-size: 17px; font-weight: 600; }
-h3 { font-size: 15px; font-weight: 600; }
-.eyebrow { font-family: var(--font-display); font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--brass); }
+h1 { font-size: 32px; font-weight: 700; }
+h2 { font-size: 20px; font-weight: 600; }
+h3 { font-size: 17px; font-weight: 600; }
+.eyebrow { font-family: var(--font-display); font-size: 13px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--brass); }
 .sub { color: var(--muted); max-width: 70ch; margin: 6px 0 0; }
 header { display: grid; gap: 4px; }
 .stats { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 10px; font-variant-numeric: tabular-nums; }
 .stats div { display: grid; }
-.stats b { font-family: var(--font-display); font-size: 20px; font-weight: 600; }
-.stats span { font-size: 12px; color: var(--muted); }
+.stats b { font-family: var(--font-display); font-size: 22px; font-weight: 600; }
+.stats span { font-size: 13.5px; color: var(--muted); }
 .controls { display: grid; gap: 10px; }
 .crow { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
 .crow label { display: inline-flex; gap: 8px; align-items: center; cursor: pointer; }
-.clabel { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.clabel { font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
 .gchips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-.gchip { font: inherit; font-size: 12.5px; padding: 3px 10px 3px 8px; border-radius: 99px; border: 1px solid var(--holo); background: color-mix(in srgb, var(--holo) 14%, transparent); color: var(--ink); cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
+.gchip { font: inherit; font-size: 14px; padding: 3px 10px 3px 8px; border-radius: 99px; border: 1px solid var(--holo); background: color-mix(in srgb, var(--holo) 14%, transparent); color: var(--ink); cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
 .gchip svg { width: 12px; height: 12px; }
 .gchip[aria-pressed="false"] { border-color: var(--line); background: none; color: var(--muted); text-decoration: line-through; }
 .gchip[aria-pressed="false"] svg { visibility: hidden; }
-.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; color: var(--muted); font-size: 12px; align-items: center; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; color: var(--muted); font-size: 14px; align-items: center; }
 .sw { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -2px; margin-right: 5px; border: 1px solid var(--line); }
 .main { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; align-items: start; }
 @media (max-width: 900px) { .main { grid-template-columns: minmax(0, 1fr); } }
 .col { display: grid; gap: 20px; min-width: 0; }
-section.box { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; gap: 12px; min-width: 0; }
-.hint { color: var(--muted); font-size: 12.5px; margin: 0; }
+.box { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; gap: 12px; min-width: 0; }
+.hint { color: var(--muted); font-size: 14.5px; margin: 0; }
 
 /* ranked list */
 .rank { display: grid; gap: 2px; }
-.rrow { display: grid; grid-template-columns: 26px minmax(110px, 190px) minmax(0, 1fr) minmax(0, 1fr) 62px; gap: 10px; align-items: center; padding: 5px 6px; border-radius: 6px; cursor: pointer; border: 1px solid transparent; background: none; color: inherit; font: inherit; text-align: left; width: 100%; }
+.rrow { display: grid; grid-template-columns: 26px minmax(110px, 190px) minmax(0, 1fr) minmax(0, 1fr) 80px; gap: 10px; align-items: center; padding: 5px 6px; border-radius: 6px; cursor: pointer; border: 1px solid transparent; background: none; color: inherit; font: inherit; text-align: left; width: 100%; }
 .rrow:hover { background: color-mix(in srgb, var(--holo) 8%, transparent); }
 .rrow.sel { border-color: var(--holo); background: color-mix(in srgb, var(--holo) 12%, transparent); }
-.rrow.head { cursor: default; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.rrow.head { cursor: default; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
 .rrow.head:hover { background: none; }
 .rrow.dim { opacity: 0.45; }
-.num { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 12px; text-align: right; }
+.num { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 13.5px; text-align: right; }
 .nm { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bar { position: relative; height: 10px; background: color-mix(in srgb, var(--line) 60%, transparent); border-radius: 5px; overflow: hidden; }
 .bar i { position: absolute; inset: 0 auto 0 0; background: var(--holo); border-radius: 5px; }
 .bar i.plus { background: var(--idea); opacity: 0.75; }
-.pct { font-variant-numeric: tabular-nums; font-size: 12px; color: var(--muted); }
+.pct { font-variant-numeric: tabular-nums; font-size: 13.5px; color: var(--muted); }
 .barcell { display: grid; grid-template-columns: minmax(0, 1fr) 34px; gap: 6px; align-items: center; }
 @media (max-width: 560px) { .rrow { grid-template-columns: 22px minmax(0, 1fr) 70px 70px; } .rrow .tc { display: none; } }
 
 /* matrix */
 .mscroll { overflow-x: auto; }
-table.mx { border-collapse: separate; border-spacing: 2px; font-size: 12px; }
+table.mx { border-collapse: separate; border-spacing: 2px; font-size: 13.5px; }
 table.mx th { font-weight: 500; color: var(--muted); }
 table.mx thead th { vertical-align: bottom; height: 150px; padding: 0; }
 table.mx thead th div { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; padding: 4px 0; margin: 0 auto; }
@@ -302,13 +305,13 @@ aside { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); }
 .readout { display: grid; gap: 12px; }
 .readout p { margin: 0; }
 .lk { display: grid; gap: 2px; padding: 8px 10px; border-radius: 6px; background: color-mix(in srgb, var(--line) 30%, transparent); }
-.lk .t { font-weight: 600; font-size: 13px; }
-.lk .w { color: var(--muted); font-size: 12.5px; }
+.lk .t { font-weight: 600; font-size: 15px; }
+.lk .w { color: var(--muted); font-size: 14.5px; }
 .lk.idea { background: color-mix(in srgb, var(--idea) 12%, transparent); }
-.chip { display: inline-block; font-size: 11px; font-family: var(--font-display); letter-spacing: 0.04em; padding: 1px 7px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.chip { display: inline-block; font-size: 12.5px; font-family: var(--font-display); letter-spacing: 0.04em; padding: 1px 7px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
 .chip.lv1 { border-color: var(--l2); } .chip.lv2 { border-color: var(--l2); color: var(--ink); } .chip.lv3 { background: var(--l3); border-color: var(--l3); color: var(--panel); }
 .chip.fit { border-color: var(--idea); color: var(--idea); }
-.note { border-left: 3px solid var(--brass); padding: 4px 10px; color: var(--muted); font-size: 12.5px; }
+.note { border-left: 3px solid var(--brass); padding: 4px 10px; color: var(--muted); font-size: 14.5px; }
 .list { display: grid; gap: 6px; }
 .empty { color: var(--muted); font-style: italic; }
 .ideas { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
@@ -319,7 +322,7 @@ aside { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); }
 
 /* tabs */
 .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-top: 10px; }
-.tab { font: inherit; font-family: var(--font-display); font-size: 15px; font-weight: 600; letter-spacing: 0.02em; padding: 8px 16px 9px; border: 1px solid transparent; border-bottom: none; border-radius: 8px 8px 0 0; background: none; color: var(--muted); cursor: pointer; margin-bottom: -1px; display: inline-flex; gap: 8px; align-items: center; }
+.tab { font: inherit; font-family: var(--font-display); font-size: 18px; font-weight: 600; letter-spacing: 0.02em; padding: 9px 20px 10px; border: 1px solid transparent; border-bottom: none; border-radius: 8px 8px 0 0; background: none; color: var(--muted); cursor: pointer; margin-bottom: -1px; display: inline-flex; gap: 8px; align-items: center; }
 .tab:hover { color: var(--ink); }
 .tab[aria-selected="true"] { color: var(--ink); background: var(--panel); border-color: var(--line); border-bottom: 1px solid var(--panel); }
 .tab .pct { font-family: var(--font-body); font-weight: 500; }
@@ -348,7 +351,77 @@ aside { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); }
 .stats .tally { display: flex; height: 12px; max-width: 640px; border-radius: 6px; overflow: hidden; gap: 2px; }
 .tally i { display: block; min-width: 4px; }
 .kv { display: grid; gap: 2px; }
-.kv .k { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.kv .k { font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+
+/* design tab: the game kit's skeleton with this game's answers. Rounds keep fixed hues so they read the same in every game. */
+:root { --r1: #c9492f; --r2: #2f5fc4; --r3: #a8740a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --r1: #f0826b; --r2: #85a6f2; --r3: #e5b54a; } }
+:root[data-theme="dark"] { --r1: #f0826b; --r2: #85a6f2; --r3: #e5b54a; }
+.saver { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-size: 14.5px; color: var(--muted); }
+.saver .chip.on { border-color: var(--holo); color: var(--ink); }
+.rounds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+@media (max-width: 1150px) { .rounds { grid-template-columns: minmax(0, 1fr); } }
+.round { display: grid; gap: 10px; }
+.round > header { border-top: 4px solid var(--rc); padding-top: 8px; gap: 0; }
+.round > header h2 { color: var(--rc); }
+.round > header p { margin: 0; color: var(--muted); font-size: 14.5px; }
+.qc { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--rc); border-radius: 8px; padding: 12px 14px; display: grid; gap: 8px; }
+.qc h3 { font-family: var(--font-body); font-size: 17px; line-height: 1.4; }
+.qc .qid { font-family: var(--font-display); color: var(--rc); margin-right: 6px; }
+.gives { justify-self: start; font-size: 12.5px; font-weight: 600; color: var(--panel); background: var(--rc); border-radius: 4px; padding: 1px 8px; }
+.ans { background: color-mix(in srgb, var(--rc) 8%, var(--panel)); border-radius: 6px; padding: 8px 10px; display: grid; gap: 6px; }
+.ans .txt { white-space: pre-wrap; margin: 0; }
+.ans .txt.none { color: var(--muted); font-style: italic; }
+.ans .meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13.5px; color: var(--muted); }
+.chip.new { border-color: var(--r1); color: var(--r1); font-weight: 600; }
+.pen { margin-left: auto; width: 32px; height: 32px; display: inline-grid; place-items: center; border-radius: 6px; border: 1px solid var(--line); background: var(--panel); color: var(--muted); cursor: pointer; }
+.pen:hover { color: var(--ink); border-color: var(--holo); }
+.pen svg { width: 15px; height: 15px; }
+.ans textarea { font: inherit; font-size: 16px; width: 100%; min-height: 110px; resize: vertical; padding: 8px; border-radius: 6px; border: 1px solid var(--holo); background: var(--panel); color: var(--ink); }
+.btns { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.btn { font: inherit; font-weight: 600; padding: 6px 14px; min-height: 36px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+.btn.go { background: var(--holo); border-color: var(--holo); color: var(--panel); }
+.fu { margin: 0; padding-left: 20px; color: var(--muted); font-size: 15px; display: grid; gap: 4px; }
+.old { font-size: 15px; color: var(--muted); margin: 0; }
+.old b { color: var(--ink); font-weight: 600; }
+.src { justify-self: start; font-size: 12.5px; color: var(--muted); background: color-mix(in srgb, var(--muted) 12%, transparent); border-radius: 4px; padding: 1px 7px; }
+.after { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 1150px) { .after { grid-template-columns: minmax(0, 1fr); } }
+.after .qc { --rc: var(--brass); }
+.checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+.checks ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.flags { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; margin: 0; padding: 0; list-style: none; }
+@media (max-width: 700px) { .flags { grid-template-columns: minmax(0, 1fr); } }
+.flags li { display: flex; flex-wrap: wrap; gap: 4px 10px; padding: 7px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.flags b { font-family: var(--font-display); color: var(--r1); width: 3.2em; flex: none; }
+.flags span:first-of-type { flex: 1 1 14em; }
+.dsec { display: grid; gap: 12px; }
+.dsec h2 { font-size: 24px; }
+.dsec[hidden], .dsec > [hidden] { display: none; }
+.wrap { grid-template-columns: minmax(0, 1fr); }
+.panel, .dsec, .round, .qc, .after > *, .checks > * { min-width: 0; }
+.qc, .checks .box { align-content: start; }
+.qc > .src, .qc > .gives { align-self: start; }
+
+/* collapsible sections: a click on the heading opens or closes it; open or closed is remembered per project */
+.fold > summary { list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 4px 0; border-radius: 6px; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::before { content: ""; flex: none; width: 9px; height: 9px; margin: 0 4px 0 2px; border-right: 2.5px solid var(--muted); border-bottom: 2.5px solid var(--muted); transform: rotate(-45deg); }
+.fold[open] > summary::before { transform: rotate(45deg); margin-top: -4px; }
+.fold > summary:hover::before { border-color: var(--ink); }
+.fold > summary:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+.fold > summary .hint { flex: 1 1 18em; }
+.fold > summary[hidden] { display: none; }
+.fold[open] > summary { margin-bottom: 12px; }
+.box.fold[open] > summary { margin-bottom: 0; }
+.dsec > .fold { border-top: 1px solid var(--line); padding-top: 12px; }
+.dsec > .fold:has(> summary[hidden]) { border-top: none; padding-top: 0; }
+.dsec { gap: 20px; }
+.more > summary { cursor: pointer; color: var(--muted); font-size: 14px; font-weight: 500; justify-self: start; }
+.more > summary:hover { color: var(--ink); }
+.more[open] > summary { margin-bottom: 8px; }
+.more > div { display: grid; gap: 8px; }
+@media (prefers-reduced-motion: no-preference) { .fold > summary::before { transition: transform 0.15s; } }
 </style>
 
 <div class="wrap">
@@ -356,8 +429,8 @@ aside { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); }
     <div class="eyebrow" id="eyebrow">Design page</div>
     <h1 id="pageTitle">Design page</h1>
     <div class="tabs" role="tablist" aria-label="Views">
+      <button class="tab" type="button" role="tab" id="tab-design" aria-controls="panel-design" data-tab="design"><span id="designTabName">Design</span> <span class="pct" id="areasCount" title="Areas at good, done or minimal on purpose"></span></button>
       <button class="tab" type="button" role="tab" id="tab-mechanics" aria-controls="panel-mechanics" data-tab="mechanics">Mechanics</button>
-      <button class="tab" type="button" role="tab" id="tab-areas" aria-controls="panel-areas" data-tab="areas">Areas <span class="pct" id="areasCount"></span></button>
     </div>
   </header>
 
@@ -380,29 +453,23 @@ aside { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); }
 
   <div class="main">
     <div class="col">
-      <section class="box">
-        <div>
-          <h2>Most isolated first</h2>
-          <p class="hint">Out: how much it changes others. In: how much others change it. Pick a row to see its links and ideas.</p>
-        </div>
+      <details class="box fold" data-fold="rank" open>
+        <summary><h2>Most isolated first</h2></summary>
+        <p class="hint">Out: how much it changes others. In: how much others change it. Pick a row to see its links and ideas.</p>
         <div class="rank" id="rank"></div>
-      </section>
+      </details>
 
-      <section class="box">
-        <div>
-          <h2>Matrix</h2>
-          <p class="hint">Row changes column. Pick a cell for the reason.</p>
-        </div>
+      <details class="box fold" data-fold="matrix" open>
+        <summary><h2>Matrix</h2></summary>
+        <p class="hint">Row changes column. Pick a cell for the reason.</p>
         <div class="mscroll"><table class="mx" id="mx"></table></div>
-      </section>
+      </details>
 
-      <section class="box">
-        <div>
-          <h2 id="ideasTitle">Ideas</h2>
-          <p class="hint" id="ideasHint">Proposed links, not built. Each names the step it fits.</p>
-        </div>
+      <details class="box fold" data-fold="ideas" open>
+        <summary><h2 id="ideasTitle">Ideas</h2></summary>
+        <p class="hint" id="ideasHint">Proposed links, not built. Each names the step it fits.</p>
         <div class="ideas" id="ideas"></div>
-      </section>
+      </details>
     </div>
 
     <aside>
@@ -411,9 +478,38 @@ aside { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); }
   </div>
   </div>
 
-  <div class="panel" id="panel-areas" role="tabpanel" aria-labelledby="tab-areas" hidden>
+  <div class="panel" id="panel-design" role="tabpanel" aria-labelledby="tab-design" hidden>
+    <div class="dsec" id="designTop">
+      <div class="intro">
+        <p class="sub">The game kit's design skeleton with this game's answers. Claude asks the questions in three rounds and writes the answers here; you can change any answer with its pencil. A change you make is flagged until Claude has read it, so the page always shows what both of us work from.</p>
+        <div class="saver" id="saver"></div>
+      </div>
+      <details class="fold" data-fold="interview" open>
+        <summary><h2>The interview</h2><span class="hint">Nine questions in three rounds. Each card's follow-ups and sources open under it.</span></summary>
+        <div class="rounds" id="rounds"></div>
+      </details>
+      <details class="fold" data-fold="after" open>
+        <summary><h2>After the interview</h2><span class="hint">What you make yourself, the order of priorities, and what every system must support.</span></summary>
+        <div class="after" id="after"></div>
+      </details>
+    </div>
+
+    <div class="dsec" id="designChecks">
+      <details class="fold" data-fold="checks">
+        <summary><h2>Checks along the way</h2><span class="hint">The risky-part prototype, every phase, and stop-and-play points.</span></summary>
+        <div class="checks" id="checks"></div>
+      </details>
+      <details class="fold" data-fold="flags">
+        <summary><h2>Red flags</h2><span class="hint">Claude names one as soon as it sees it, and goes through the whole list at every stop-and-play point.</span></summary>
+        <section class="box"><ul class="flags" id="flags"></ul></section>
+      </details>
+    </div>
+
+    <div class="dsec" id="areas">
+    <details class="fold" data-fold="areas" id="areasFold" open>
+    <summary id="areasSum"><h2 id="areasHead">The 14 areas</h2><span class="hint">Mechanics are not the game: how far each of the other parts has come.</span></summary>
     <div class="intro">
-      <p class="sub">Working mechanics are a small part of a finished game. Each area below is judged on its own: not started, rough, good or done, or kept minimal on purpose. A status from docs is Claude's reading of the docs and code; only the owner's play makes it certain.</p>
+      <p class="sub" id="areaIntro">Working mechanics are a small part of a finished game. Each area below is judged on its own: not started, rough, good or done, or kept minimal on purpose. A status from docs is Claude's reading of the docs and code; only the owner's play makes it certain.</p>
       <div class="stats" id="areaStats"></div>
     </div>
     <div class="main">
@@ -429,6 +525,8 @@ aside { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); }
       <aside>
         <section class="box readout" id="areaReadout"></section>
       </aside>
+    </div>
+    </details>
     </div>
   </div>
 </div>
@@ -507,7 +605,7 @@ aside { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); }
     const mean = sc.length ? Math.round(sc.reduce((a, s) => a + (state.withIdeas ? s.totalI : s.total), 0) / sc.length) : 0;
     $("stats").innerHTML = [
       [ms.length, "mechanics"], [links + " of " + pairs, "pairs linked"], [mean + "%", "average connection"],
-      [lonely, "nearly isolated (under 8%)"], [ideas, "ideas proposed"], ["v" + esc(state.data.version), "checked " + esc(state.data.updated)]
+      [lonely, "nearly isolated (under 8%)"], [ideas, "ideas proposed"], [(/^d/.test(state.data.version) ? "v" : "") + esc(state.data.version), "checked " + esc(state.data.updated)]
     ].map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join("");
   }
 
@@ -627,10 +725,10 @@ aside { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); }
     render();
   }
 
-  // ---- Areas tab: the game kit's section 6 areas, one status each. ----
+  // ---- Areas tab: the game kit's section 6 areas (or the app kit's, with "areaSet": "app"), one status each. ----
 
-  // The fourteen areas and their questions, in the game kit's order (claude/kit/game/README.md, section 6).
-  const AREAS = [
+  // The fourteen game areas and their questions, in the game kit's order (claude/kit/game/README.md, section 6).
+  const GAME_AREAS = [
     ["core-loop", "Core loop", "What does the player repeat every half minute, and what pulls them into the next round?"],
     ["game-feel", "Game feel", "Does every action answer at once with sound, motion and impact?"],
     ["agency", "Player agency", "Do the player's choices change what happens, or only the order it happens in?"],
@@ -647,13 +745,38 @@ aside { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); }
     ["identity", "Originality and identity", "What would someone remember and tell a friend?"]
   ].map(([id, name, question], order) => ({ id, name, question, order }));
 
+  // The fourteen app areas, in the app kit's order (claude/kit/mobile/README.md, section 6). Used when the data says "areaSet": "app".
+  const APP_AREAS = [
+    ["core-job", "Core job", "What does someone open this for, and can they do it in under ten seconds?"],
+    ["first-run", "First run and empty states", "Does a new person know what to do on every empty screen?"],
+    ["daily-loop", "Daily loop", "What brings them back tomorrow without nagging?"],
+    ["data-safety", "Data safety", "Can saved data be lost by eviction, a bad update, a full disk or a corrupt save, and is there a backup they can restore?"],
+    ["sync", "Sync", "When two devices disagree, what wins, and is the loser recoverable?"],
+    ["notifications", "Notifications", "Are they wanted, timed by the person, and do we know when one did not arrive?"],
+    ["offline-errors", "Offline and errors", "Does every failure say what happened and what to do, in plain words?"],
+    ["touch", "Touch and reach", "Are targets big enough and frequent actions easy to reach one-handed?"],
+    ["accessibility", "Accessibility", "Does it work at the largest font size, with TalkBack, and without colour alone?"],
+    ["speed", "Speed on the real phone", "Do start-up and every tap feel instant on the owner's phone, not just the PC?"],
+    ["privacy", "Privacy and security", "Who can read this data, are the rules tested, and is nothing sensitive in logs?"],
+    ["platform", "Platform fit", "Install, Back button, share sheet, badges, dark mode, keyboard not covering inputs?"],
+    ["release", "Release and rollback", "Is every publish checked first, and is there a known way back?"],
+    ["seeing-problems", "Seeing problems", "Will we learn about an error on the phone without the owner noticing it first?"]
+  ].map(([id, name, question], order) => ({ id, name, question, order }));
+
+  // Words that differ between a game page and an app page.
+  const GAME_WORDS = { owner: "Owner played", ownerTitle: "The owner played it and judged it", ownerKey: "Owner played: judged by playing.", whole: "the game",
+    docsNote: "Read from the docs and code, not from play. Worth checking by playing before trusting it." };
+  const APP_WORDS = { owner: "Owner used", ownerTitle: "The owner used it on the phone and judged it", ownerKey: "Owner used: judged by using it on the phone.", whole: "the app",
+    docsNote: "Read from the docs, code and check tools, not from use. Worth checking on the phone before trusting it.",
+    intro: "Working features are a small part of a finished app. Each area below is judged on its own: not started, rough, good or done, or kept minimal on purpose. A status from docs is Claude's reading of the docs, code and check tools; only the owner's use on the phone makes it certain." };
+  let AREAS = GAME_AREAS, WORDS = GAME_WORDS, APP = false;
+
   // Status words: rank 0-3 for real statuses, "apart" for areas kept small on purpose.
   const STATUS = {
     "not started": { rank: 0, label: "Not started" }, "rough": { rank: 1, label: "Rough" },
     "good": { rank: 2, label: "Good" }, "done": { rank: 3, label: "Done" },
     "deliberately minimal": { apart: true, label: "Minimal on purpose" }, "frozen": { apart: true, label: "Frozen" }
   };
-  const SOURCE = { docs: "From docs", owner: "Owner played" };
 
   // Joins the kit's area list with the project's entries; areas missing from the data come back as "not filled in".
   function areaRows() {
@@ -674,7 +797,7 @@ aside { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); }
 
   const meter = st => `<span class="meter ${st.apart ? "apart" : "s" + Math.max(0, st.rank)}" aria-hidden="true"><i></i><i></i><i></i></span>`;
   const statusChip = st => `<span class="chip ${st.apart ? "" : "st" + Math.max(0, st.rank)}">${esc(st.label)}</span>`;
-  const sourceChip = a => a.source ? `<span class="chip${a.source === "docs" ? " docs" : ""}" title="${a.source === "docs" ? "Claude's reading of the docs and code, not checked by play" : "The owner played it and judged it"}">${esc(SOURCE[a.source] || a.source)}</span>` : "";
+  const sourceChip = a => a.source ? `<span class="chip${a.source === "docs" ? " docs" : ""}" title="${a.source === "docs" ? "Claude's reading of the docs and code, not checked by " + (APP ? "use" : "play") : WORDS.ownerTitle}">${esc(a.source === "docs" ? "From docs" : a.source === "owner" ? WORDS.owner : a.source)}</span>` : "";
 
   // Header numbers and a bar of how many areas sit at each status.
   function drawAreaStats(rows) {
@@ -686,7 +809,7 @@ aside { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); }
     ];
     const docs = count(r => r.a.source === "docs");
     $("areaStats").innerHTML = nums.filter(([n], i) => n || i > 1).map(([n, s]) => `<div><b>${n}</b><span>${s}</span></div>`).join("") +
-      `<div><b>${docs}</b><span>from docs, not play</span></div>` +
+      `<div><b>${docs}</b><span>from docs, not ${APP ? "use" : "play"}</span></div>` +
       (state.data.areasUpdated ? `<div><b>${esc(state.data.areasUpdated)}</b><span>last checked</span></div>` : "") +
       `<div style="flex-basis:100%"><div class="tally" role="img" aria-label="${esc(nums.filter(([n]) => n).map(([n, s]) => n + " " + s).join(", "))}">${nums.filter(([n]) => n).map(([n, , c]) => `<i style="flex:${n};background:${c}"></i>`).join("")}</div></div>`;
     $("areasCount").textContent = rows.filter(r => r.st.rank >= 2 || r.st.apart).length + "/" + rows.length;
@@ -715,43 +838,154 @@ aside { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); }
         ${r.st.unknown ? `<p class="err">Unknown status "${esc(r.a.status)}". Use not started, rough, good, done, deliberately minimal or frozen.</p>` : ""}
         ${r.a.notes ? `<div class="kv"><span class="k">Where it stands</span><p>${esc(r.a.notes)}</p></div>` : ""}
         ${r.a.next ? `<div class="kv"><span class="k">Next</span><p>${esc(r.a.next)}</p></div>` : ""}
-        ${r.a.source === "docs" ? `<p class="note">Read from the docs and code, not from play. Worth checking by playing before trusting it.</p>` : ""}
+        ${r.a.source === "docs" ? `<p class="note">${WORDS.docsNote}</p>` : ""}
         ${warn}`;
     } else {
       box.innerHTML = `<div class="eyebrow">Readout</div><h2>${d.areas && d.areas.length ? "Pick an area" : "No areas yet"}</h2>
         ${d.areasNote ? `<div class="kv"><span class="k">Matters now</span><p>${esc(d.areasNote)}</p></div>` : ""}
         ${d.areas && d.areas.length ? "" : `<p class="hint">Add an "areas" list to the data block (see the kit README).</p>`}
-        <div class="kv"><span class="k">Status</span><p class="hint">Not started, rough, good, done. Minimal on purpose and frozen are kept small by choice and do not count against the game.</p></div>
-        <div class="kv"><span class="k">Source</span><p class="hint">From docs: Claude's reading, dashed outline. Owner played: judged by playing.</p></div>
-        <p class="note">Progress is reported against this list, not against working mechanics. When asking "what next?", start at the top.</p>
+        <div class="kv"><span class="k">Status</span><p class="hint">Not started, rough, good, done. Minimal on purpose and frozen are kept small by choice and do not count against ${WORDS.whole}.</p></div>
+        <div class="kv"><span class="k">Source</span><p class="hint">From docs: Claude's reading, dashed outline. ${WORDS.ownerKey}</p></div>
+        <p class="note">Progress is reported against this list, not against working ${APP ? "features" : "mechanics"}. When asking "what next?", start at the top.</p>
         ${warn}`;
     }
   }
 
   function renderAreas() { const sorted = areaSorted(); drawAreaStats(sorted); drawAreaRank(sorted); drawAreaReadout(sorted); }
 
-  // Shows one tab and remembers it; the address bar hash (#areas, #mechanics) also picks a tab.
+  // ---- Design tab: the game kit's skeleton (claude/kit/game/README.md sections 1 to 3, red flags from design-extras.md) with this game's answers. ----
+  // The questions, checks and red flags are copied from the game kit; change both together.
+
+  const ROUNDS = [
+    { id: 1, name: "Round 1: Intent", sub: "Why it exists and for whom" },
+    { id: 2, name: "Round 2: Design", sub: "What the player does and decides" },
+    { id: 3, name: "Round 3: Reality", sub: "Players, time, and whether it can be built" }
+  ];
+  const QUESTIONS = [
+    { id: "c1", round: 1, q: "Why should this game exist, and what is it about beneath its genre?", fu: ["Does the play itself say it, not only the story?", "What counts as success: fun for me, practice, a statement, a release?", "Would I play it if someone else had made it?"], old: "why did it exist in its year, and did its play say what it was about?", src: "Reddit thread, Schell, Sylvester" },
+    { id: "c2", round: 1, q: "Which two to four feelings should the player have, and what in the game produces each one?", fu: ["Name them instead of \"fun\" (MDA: sensation, fantasy, narrative, challenge, fellowship, discovery, expression, submission).", "Where will the player first get bored?"], old: "what does it actually make players feel, and where do they get bored?", src: "Schell, MDA, Sylvester" },
+    { id: "c3", round: 1, q: "Who is it for, and why would they put down what they already play?", fu: ["Often \"me\": then what am I playing now, and what is missing from it?", "Anchor (familiar) and hook (new) in one sentence.", "How long is a session, and when in the day?"], old: "whom did it serve, and what were its anchor and hook in its year?", src: "Quantic Foundry, Meier, Zukowski" },
+    { id: "c4", round: 2, gives: "Gives the pitch", q: "What does the player do most of the time, and is it fun in an ugly prototype?", fu: ["Minute to minute, over an hour, over many hours, and what makes it different.", "Does every input answer at once?", "What brings the player back next session?"], old: "is the minute-to-minute play still fun with the novelty and the looks stripped away?", src: "Nintendo, Reddit thread" },
+    { id: "c5", round: 2, q: "Are the player's decisions interesting, readable, and still interesting when the player optimises?", fu: ["Is there one best strategy, and is doing it fun?", "Can the player see what they need before they commit?", "Do the rules react to each other, or only add up?"], old: "which strategies turned out to dominate, and did it need a guide to be playable?", src: "Meier, Sylvester" },
+    { id: "c6", round: 2, gives: "Gives the pillars", q: "Does every part serve one vision, and what should be cut?", fu: ["Three to five one-line rules, ranked, each with what it rules out.", "Does the fiction explain each mechanic?", "Which pillar wins when two clash?"], old: "what were its real pillars, and which parts feel left over?", src: "Schell, Sylvester, God of War" },
+    { id: "c7", round: 3, q: "Can a newcomer understand and enjoy it fast, and who is shut out?", fu: ["What happens in the first 5, 30 and 120 minutes?", "Is failing cheap to retry?", "Remappable keys, readable text, never colour alone."], old: "does it teach a player today who lacks the context of its time?", src: "Reddit thread, Game Accessibility Guidelines, Celeste" },
+    { id: "c8", round: 3, q: "Does it respect the player's time and attention, so they look back on it as time well spent?", fu: ["What friction does not earn its place (grind, long walks back, waiting)?", "Are rewards only given for things the player already wants to do?"], old: "which systems kept players playing without giving anything back?", src: "Sylvester, Oxford Internet Institute" },
+    { id: "c9", round: 3, gives: "Gives the stop rule", q: "How will I know it works, and can I build it well at a pace I can keep?", fu: ["What result means rework, shelve or stop, written now?", "What is the smallest version that delivers the core?"], old: "only visible through symptoms: launch state, cut content, promises against the shipped game.", src: "Schell, Sylvester, Supercell" }
+  ];
+  const AFTER = [
+    { id: "made", q: "Made by me", fu: ["Three or four areas the owner makes by hand: art (sprites up to 16-bit, basic 3D), sound and music, writing, feel and tuning, levels. Code stays with Claude.", "The owner makes the first of each kind of content; Claude makes the rest in that style."], src: "Owner's rule, kit 1.3.1" },
+    { id: "priorities", q: "Priorities, in order", fu: ["For example features, then looks, then performance, balance last."], src: "r/aigamedev guide" },
+    { id: "requirements", q: "Hard requirements from line one", fu: ["Anything every system must support: saving, a multiplayer host, a switch to turn it off."], src: "r/aigamedev guide" }
+  ];
+  const CHECKS = [
+    { name: "Prototype the risky part", items: [["Tofu test: the core action is fun with placeholder art, no goals, no content.", "Nintendo"], ["Prototype how systems act on each other, not only single actions.", "Breath of the Wild"], ["Does the theme fit the mechanic?", "Splatoon"]] },
+    { name: "Every phase", items: [["Its own version, commit and short report with pictures; an exit test the owner checks; an out-of-scope list.", "r/aigamedev guide"], ["New ideas wait in ideas.md until the next phase is planned, and get in only if they serve a pillar.", "Dotburg's scope-creep decision"], ["Deepen before adding: many shallow systems is the failure to fear most. Feel and sound start in the first ring.", "r/aigamedev guide"]] },
+    { name: "Stop-and-play points", items: [["Play after a few days away; note where you got stuck or bored, then fix.", "Into the Breach, Fortnite"], ["Replay the first prototype: has the feel drifted?", "Miyamoto"], ["Go through the red flags. Does each feature serve a pillar? Expect to cut a third.", "Meier"], ["Stop adding content in time to polish.", ""]] }
+  ];
+  const FLAGS = [
+    ["RF1", "No one-sentence identity.", "Concord, Highguard"], ["RF3", "\"It'll all come together at the end\", with nothing to show it.", "Suicide Squad, Anthem"],
+    ["RF4", "The game I describe keeps changing.", "Redfall, Skull and Bones, Anthem"], ["RF8", "The core action feels bad, or the loop is unclear.", "Balan Wonderworld, Superman 64"],
+    ["RF9", "Ambition bigger than one person, the time or the engine.", "Gollum, MindsEye, Anthem"], ["RF10", "Grind there to keep you playing, not because it is fun.", "Battlefront II, Dungeon Keeper"],
+    ["RF11", "The player cannot stop but feels nothing afterwards.", "Sylvester, Cow Clicker"], ["RF12", "A guide or wiki is needed to play.", "Sylvester"],
+    ["RF13", "One best strategy crowds out the rest.", "Ultima Online"], ["RF14", "A mechanic the interface cannot explain.", "Into the Breach"],
+    ["RF18", "Warnings or signals that lie or leave things out.", "enemy-telegraph commentary"], ["RF19", "Holding the player past where they would stop.", "Reddit thread, Oxford Internet Institute"],
+    ["RF20", "No stop rule.", "Duke Nukem Forever"], ["RF21", "Features added mid-phase, or a plan that grows while the core is unfinished.", "Dotburg's scope-creep decision"]
+  ];
+  const PEN = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11.5 2.5l2 2L5 13H3v-2z M10 4l2 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
+  const srcTag = s => s ? `<span class="src">${s.includes(",") ? "Sources" : "Source"}: ${esc(s)}</span>` : "";
+  const design = { answers: {}, token: null, editing: null, error: null, loadError: null };
+  let openMore = new Set();
+
+  // One question card: the question, what it gives, this game's answer (read-only, or a text box while editing), follow-ups, old-game line and sources.
+  function qCard(x, rc) {
+    const a = design.answers[x.id] || {}, has = a.text && a.text.trim();
+    let ans;
+    if (design.editing === x.id) {
+      ans = `<div class="ans"><label class="clabel" for="ed-${x.id}">Your answer</label><textarea id="ed-${x.id}">${esc(a.text || "")}</textarea>
+        <div class="btns"><button class="btn go" type="button" data-save="${x.id}">Save</button><button class="btn" type="button" data-cancel>Cancel</button>${design.error ? `<span class="err">${esc(design.error)}</span>` : ""}</div></div>`;
+    } else {
+      const who = a.by === "owner" ? "Edited by you" : a.by ? "From the interview" : "";
+      ans = `<div class="ans"><p class="txt${has ? "" : " none"}">${has ? esc(a.text) : "Not answered yet."}</p>
+        <div class="meta">${a.changed ? `<span class="chip new" title="Claude has not read this change yet">Changed, not yet read by Claude</span>` : ""}${who ? `<span>${who}${a.date ? ", " + esc(a.date) : ""}</span>` : ""}
+        ${design.token ? `<button class="pen" type="button" data-edit="${x.id}" aria-label="Edit this answer" title="Edit this answer">${PEN}</button>` : ""}</div></div>`;
+    }
+    return `<article class="qc" style="--rc:${rc}">${x.gives ? `<span class="gives">${x.gives}</span>` : ""}<h3>${/^c\d$/.test(x.id) ? `<span class="qid">${x.id.toUpperCase()}</span>` : ""}${esc(x.q)}</h3>
+      ${ans}<details class="more" data-q="${x.id}"${openMore.has(x.id) ? " open" : ""}><summary>Follow-ups${x.old ? ", old game" : ""} and sources</summary><div><ul class="fu">${x.fu.map(f => `<li>${esc(f)}</li>`).join("")}</ul>${x.old ? `<p class="old"><b>Old game:</b> ${esc(x.old)}</p>` : ""}${srcTag(x.src)}</div></details></article>`;
+  }
+
+  // Draws the interview, the after-interview answers, the checks, the red flags and the saver status.
+  function renderDesign() {
+    const hues = { 1: "var(--r1)", 2: "var(--r2)", 3: "var(--r3)" };
+    openMore = new Set([...document.querySelectorAll("details.more[open]")].map(d => d.dataset.q));
+    $("rounds").innerHTML = ROUNDS.map(r => `<div class="round" style="--rc:${hues[r.id]}"><header><h2>${r.name}</h2><p>${r.sub}</p></header>${QUESTIONS.filter(q => q.round === r.id).map(q => qCard(q, hues[r.id])).join("")}</div>`).join("");
+    $("after").innerHTML = AFTER.map(x => qCard(x, "var(--brass)")).join("");
+    $("checks").innerHTML = CHECKS.map(c => `<section class="box"><h3>${c.name}</h3><ul>${c.items.map(([t, s]) => `<li>${esc(t)} ${srcTag(s)}</li>`).join("")}</ul></section>`).join("");
+    $("flags").innerHTML = FLAGS.map(([id, t, s]) => `<li><b>${id}</b><span>${esc(t)}</span>${srcTag(s)}</li>`).join("");
+    const all = [...QUESTIONS, ...AFTER], done = all.filter(x => (design.answers[x.id] || {}).text).length, fresh = all.filter(x => (design.answers[x.id] || {}).changed).length;
+    $("saver").innerHTML = `<span class="chip">${done} of ${all.length} answered</span>${fresh ? `<span class="chip new">${fresh} changed, not yet read by Claude</span>` : ""}` +
+      (design.token ? `<span class="chip on">Saver on: use a pencil to edit</span>` : `<span>Read-only here. Open the game's Design.bat to edit answers.</span>`) +
+      (design.loadError ? `<span class="err">The answers block could not be read (${esc(design.loadError)}). Check it is valid JSON.</span>` : "");
+    document.querySelectorAll("[data-edit]").forEach(b => b.onclick = () => { design.editing = b.dataset.edit; design.error = null; renderDesign(); const t = $("ed-" + b.dataset.edit); if (t) t.focus(); });
+    document.querySelectorAll("[data-cancel]").forEach(b => b.onclick = () => { design.editing = null; design.error = null; renderDesign(); });
+    document.querySelectorAll("[data-save]").forEach(b => b.onclick = () => saveAnswer(b.dataset.save));
+  }
+
+  // Sends one answer to the local saver (serve.js), which writes it into this file's answers block, flagged as changed by the owner.
+  async function saveAnswer(id) {
+    const text = $("ed-" + id).value;
+    try {
+      const r = await fetch("save", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ token: design.token, key: id, text }) });
+      const out = await r.json();
+      if (!r.ok) throw new Error(out.error || "save failed");
+      design.answers[id] = out.entry; design.editing = null; design.error = null;
+    } catch (e) { design.error = "Not saved: " + e.message + ". Is the Design.bat window still open?"; }
+    renderDesign();
+  }
+
+  // Shows one tab and remembers it; the address bar hash (#design, #mechanics; old #areas links open Design) also picks a tab. An app page has only its Areas.
   function showTab(name) {
-    if (name !== "areas") name = "mechanics";
+    const toAreas = name === "areas";
+    if (name !== "mechanics" || APP) name = "design";
     document.querySelectorAll(".tab").forEach(t => { const on = t.dataset.tab === name; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; });
     $("panel-mechanics").hidden = name !== "mechanics";
-    $("panel-areas").hidden = name !== "areas";
+    $("panel-design").hidden = name !== "design";
     remember(state.key + "-tab", name);
-    try { if (location.hash.slice(1) !== name) history.replaceState(null, "", "#" + name); } catch (e) {}
+    try { if (!toAreas && location.hash.slice(1) !== name) history.replaceState(null, "", "#" + name); } catch (e) {}
+    if (toAreas) { $("areasFold").open = true; requestAnimationFrame(() => $("areas").scrollIntoView()); }
   }
   document.querySelectorAll(".tab").forEach(t => {
     t.onclick = () => showTab(t.dataset.tab);
-    t.onkeydown = e => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { const other = t.dataset.tab === "areas" ? "mechanics" : "areas"; showTab(other); $("tab-" + other).focus(); } };
+    t.onkeydown = e => { if (APP) return; if (e.key === "ArrowRight" || e.key === "ArrowLeft") { const other = t.dataset.tab === "design" ? "mechanics" : "design"; showTab(other); $("tab-" + other).focus(); } };
   });
   window.addEventListener("hashchange", () => showTab(location.hash.slice(1)));
 
   // Parses the data block, restores this project's toggles and draws the page.
   try {
     const d = JSON.parse($("mechanics-data").textContent);
-    state.data = d; index(d); brand(d);
+    state.data = d; brand(d);
     state.key = "mit-" + String(d.project || "project").toLowerCase().replace(/[^a-z0-9]+/g, "-");
-    showTab(location.hash.slice(1) || recall(state.key + "-tab", "mechanics"));
+    // Each collapsible section opens as it was last left in this browser.
+    document.querySelectorAll("details.fold[data-fold]").forEach(f => {
+      const v = recall(state.key + "-fold-" + f.dataset.fold, null);
+      if (v !== null) f.open = v === "1";
+      f.addEventListener("toggle", () => remember(state.key + "-fold-" + f.dataset.fold, f.open ? "1" : "0"));
+    });
+    // An app page ("areaSet": "app") shows only the Areas tab, with the app kit's areas; it needs no mechanics data.
+    if (d.areaSet === "app") {
+      APP = true; AREAS = APP_AREAS; WORDS = APP_WORDS;
+      $("tab-mechanics").style.display = "none"; $("panel-mechanics").hidden = true; $("areaIntro").textContent = APP_WORDS.intro;
+      $("designTop").hidden = true; $("designChecks").hidden = true; $("areasSum").hidden = true; $("areasFold").open = true; $("designTabName").textContent = "Areas";
+      showTab("design"); renderAreas();
+      return;
+    }
+    // The answers block sits next to the data block; the saver (serve.js) adds a meta tag with its token when it serves the page.
+    try { const el = $("design-answers"); design.answers = el ? JSON.parse(el.textContent) || {} : {}; } catch (e) { design.answers = {}; design.loadError = e.message; }
+    const tok = document.querySelector('meta[name="design-saver"]');
+    design.token = tok && location.protocol.startsWith("http") ? tok.content : null;
+    renderDesign();
+    index(d);
     renderAreas();
+    showTab(location.hash.slice(1) || recall(state.key + "-tab", "design"));
     const ids = new Set(d.groups.map(g => g.id));
     state.offGroups = new Set(recall(state.key + "-off", "").split(",").filter(g => ids.has(g)));
     state.withIdeas = recall(state.key + "-ideas", "0") === "1";

@@ -172,7 +172,7 @@ sealed class Shop
     // Sets up a scene for the --shot flags. All but the day-end ones have one order already taken.
     // --shot-counter: two in line and one waiting, shop view. --shot-order: the order shot mid-way. --shot-id: the
     // order shot on its ID check, with an under-21 card. --shot-handover and --shot-results include an ID fine.
-    // --shot, --shot-throw and --shot-pour: one ticket on the weigh station and another on the rail. The first customer
+    // --shot, --shot-throw, --shot-flick and --shot-snip: one ticket on the weigh station and another on the rail. The first customer
     // asks for big nugs, so tickets, the order shot and the hand-over show a looks request. --shot-pack (a pouch) and
     // --shot-pack-jar: one weighed order half closed on the pack station and another ticket on the rail.
     // --shot-handover: the end of a hand-over (a jar, so its nugs show); --shot-check: its bag check. --shot-results and --shot-tipjar: the two
@@ -297,7 +297,7 @@ sealed class Shop
 
         screen = Screen.Weigh;
         PutOnWeigh(rail.For(first)!);
-        if (mode == "--shot-pour") weigh.StagePour();
+        if (mode == "--shot-flick") weigh.StageFlick();
         else if (mode == "--shot-snip") weigh.StageSnip();
         else weigh.StageForScreenshot(mode == "--shot-throw");
     }
@@ -464,7 +464,7 @@ sealed class Shop
     {
         rail.Remove(t);
         onLabel = t;
-        label.Start(t.Customer, t.Packed!.Value.Used, day.Menu, t.Weighed!.Value.Weight, t.Fill, Progress.RankOf(progress.RankPoints));
+        label.Start(t.Customer, t.Packed!.Value.Used, day.Menu, t.Weighed!.Value.Weight, t.Fill);
         Learn("label");
     }
 

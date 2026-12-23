@@ -19,8 +19,12 @@
     <None Include="resources\icon.png" CopyToOutputDirectory="PreserveNewest" />
     <!-- Optional sounds: resources\sounds\doorbell.wav replaces the chime made in code (see Audio.cs) -->
     <None Include="resources\sounds\*.*" CopyToOutputDirectory="PreserveNewest" />
-    <!-- Sprite sheets cut by tools/gen-sprites.js and tools/Cutter (png plus its json); a missing one leaves the placeholder -->
-    <None Include="resources\sprites\*.*" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Sprite sheets cut by tools/gen-sprites.js and tools/Cutter (png plus its json); a missing one leaves the placeholder.
+         Left out of the build (kept in the repo): sheets the game no longer loads, and the AI cast roster, which is only
+         a fallback for a missing kit (the kit always ships). -->
+    <None Include="resources\sprites\*.*"
+          Exclude="resources\sprites\customer-roster.*;resources\sprites\customer-base.*;resources\sprites\customer-bases.*;resources\sprites\budtender.*;resources\sprites\nugs-large.*;resources\sprites\nugs-small.*;resources\sprites\shake.*"
+          CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>
@@ -28,10 +32,13 @@
     <Compile Remove="tools/**" />
   </ItemGroup>
 
-  <!-- Raykit (sibling folder GitHub\raykit): window, fullscreen, screenshots, crash net, settings files.
+  <!-- Birb Engine (sibling folder GitHub\birb-engine): window, fullscreen, screenshots, crash net, settings files.
        It brings Raylib-cs with it, so the Raylib version lives there. -->
   <ItemGroup>
-    <ProjectReference Include="..\raykit\Raykit.csproj" />
+    <ProjectReference Include="..\birb-engine\BirbEngine.csproj" />
   </ItemGroup>
+
+  <!-- The game never uses ImGui: keep ImGui.NET, rlImGui and cimgui out of the install -->
+  <Import Project="..\birb-engine\NoImGui.props" />
 
 </Project>

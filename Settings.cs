@@ -1,9 +1,9 @@
-using Raykit;
+using BirbEngine;
 
 namespace DustysGanjaria;
 
 // Player settings, kept apart from the save so starting over (deleting save.json) keeps them. Saved as JSON in
-// %APPDATA%\DustysGanjaria\settings.json whenever the pause menu changes one (Raykit's JsonStore: safe write,
+// %APPDATA%\DustysGanjaria\settings.json whenever the pause menu changes one (Birb Engine's JsonStore: safe write,
 // a broken file is kept as settings.json.bad and the defaults are used).
 sealed class Settings
 {

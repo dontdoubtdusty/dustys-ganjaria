@@ -23,8 +23,6 @@ sealed class Bud
     // Seconds before this bud can tick again, so a rolling bud does not buzz.
     public float TickCooldown;
 
-    // Riding buds sit on the carried weigh tray: no physics, they move with the tray at LocalOffset.
-    public bool Riding;
 
     // Sealed buds are inside a closed bag: no physics, they ride along with the bag at LocalOffset.
     public bool Sealed;

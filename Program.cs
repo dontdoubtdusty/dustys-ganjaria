@@ -1,20 +1,20 @@
 using Raylib_cs;
-using Raykit;
+using BirbEngine;
 
 namespace DustysGanjaria;
 
 // Opens the window and runs the game loop around the shop.
 static class Program
 {
-    public const string Version = "0.24.3";
+    public const string Version = "0.25.0";
     public const int Width = 1280;
     public const int Height = 720;
 
-    // Runs the game inside Raykit's crash net: a crash is saved to crash.txt next to the exe and shown in a message box.
+    // Runs the game inside Birb Engine's crash net: a crash is saved to crash.txt next to the exe and shown in a message box.
     static void Main(string[] args) => App.Run("Dusty's Ganjaria", Version, () => RunGame(args));
 
     // Normal start opens the game on the saved day. Screenshot flags set up a scene, save one frame and quit (for
-    // checking the layout): "--shot <file.png>" a mid-order weigh station (half the order in the bag, half on the tray), "--shot-pour" the tray tipping into the bag, "--shot-snip" the scissors over a tray nug showing a cut and a nug in the air,
+    // checking the layout): "--shot <file.png>" the weigh lane mid-order (half the order in the bag, a nug on the spoon pulled half way), "--shot-flick" a nug in the air on its way to the hoop, "--shot-snip" the scissors over the nug on the spoon showing a cut,
     // "--shot-throw <file.png>" a bag sealed and
     // thrown at the bin (ends as the hand-over's bag slides over), "--shot-counter <file.png>" the shop view with
     // a line and a waiting customer, "--shot-order <file.png>" the order shot at its last line (a no-shake request), "--shot-handover"
@@ -32,12 +32,15 @@ static class Program
         {
             "--shot", "--shot-throw", "--shot-counter", "--shot-order", "--shot-handover", "--shot-check", "--shot-results",
             "--shot-tipjar", "--shot-pack", "--shot-pack-jar", "--shot-label", "--shot-intro", "--shot-pause", "--shot-id",
-            "--shot-pour", "--shot-snip", "--shot-drop", "--shot-peel", "--shot-slap",
+            "--shot-flick", "--shot-snip", "--shot-drop", "--shot-peel", "--shot-slap",
         };
         string? mode = args.Length >= 2 && shotModes.Contains(args[0]) ? args[0] : null;
         string? shotPath = mode != null ? args[1] : null;
+        // "--bench": the checkup speed run (Bench.cs). Like a shot run it is muted and leaves the save and settings alone.
+        bool bench = args.Length >= 1 && args[0] == "--bench";
+        bool testing = mode != null || bench;
 
-        // A fixed 1280 x 720 window (F11 for full screen) with the game icon. Raykit leaves Esc to the pause menu.
+        // A fixed 1280 x 720 window (F11 for full screen) with the game icon. Birb Engine leaves Esc to the pause menu.
         AppWindow.Open(new WindowOptions
         {
             Title = "Dusty's Ganjaria", Width = Width, Height = Height, Resizable = false, IconPath = Paths.Resource("icon.png"),
@@ -46,9 +49,18 @@ static class Program
         Art.LoadSprites();
         // Screenshot runs load the sounds too (so a broken one shows up) but play them muted.
         Audio.Load();
-        var settings = mode == null ? Settings.Load() : new Settings();
-        Raylib.SetMasterVolume(mode == null ? settings.Volume : 0f);
-        PlayLog.Enabled = mode == null;
+        var settings = !testing ? Settings.Load() : new Settings();
+        Raylib.SetMasterVolume(!testing ? settings.Volume : 0f);
+        PlayLog.Enabled = !testing;
+        if (bench)
+        {
+            Bench.Run();
+            Art.UnloadFont();
+            Art.UnloadSprites();
+            Audio.Unload();
+            Raylib.CloseWindow();
+            return;
+        }
         if (mode == null && settings.Fullscreen) AppWindow.SetFullscreen(true);
         var pause = new PauseMenu(settings);
 

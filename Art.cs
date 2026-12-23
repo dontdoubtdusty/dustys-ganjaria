@@ -25,12 +25,16 @@ static partial class Art
     static Font font;
     static bool fontLoaded;
 
+    // The letters baked into the font: printable ASCII without '|', whose glyph is taller than the bake size (Raylib
+    // warned on every start and cut a pixel off it). No game text uses '|'; if one ever does it shows as '?'.
+    static readonly int[] FontChars = Enumerable.Range(32, 95).Where(c => c != '|').ToArray();
+
     // Loads the game font; falls back to the Raylib default if the file is missing.
     public static void LoadFont()
     {
         string path = Path.Combine(AppContext.BaseDirectory, FontPath);
         if (!File.Exists(path)) { font = Raylib.GetFontDefault(); return; }
-        font = Raylib.LoadFontEx(path, FontBakeSize, null, 0);
+        font = Raylib.LoadFontEx(path, FontBakeSize, FontChars, FontChars.Length);
         // Bilinear filtering: smooth edges when the baked glyphs are scaled.
         Raylib.SetTextureFilter(font.Texture, TextureFilter.Bilinear);
         fontLoaded = true;
@@ -129,14 +133,15 @@ static partial class Art
     public static void DrawJarBack(Rectangle rect) =>
         Raylib.DrawRectangleRec(rect, new Color(150, 190, 210, 35));
 
-    // Draws the jar's walls in front of its contents, with its strain's name on a tag above it.
-    public static void DrawJarFront(Rectangle rect, Strain strain)
+    // Draws the jar's walls in front of its contents, with its strain's name on a tag above it (tag = false leaves the
+    // tag to the caller, as the weigh lane does when it draws the jars shrunk).
+    public static void DrawJarFront(Rectangle rect, Strain strain, bool tag = true)
     {
         float l = rect.X, r = rect.X + rect.Width, t = rect.Y, b = rect.Y + rect.Height;
         Raylib.DrawLineEx(new(l, t), new(l, b), 5, Glass);
         Raylib.DrawLineEx(new(l - 2, b), new(r + 2, b), 5, Glass);
         Raylib.DrawLineEx(new(r, t), new(r, b), 5, Glass);
-        DrawStrainTag(strain, l + rect.Width / 2, t - 36, 20);
+        if (tag) DrawStrainTag(strain, l + rect.Width / 2, t - 36, 20);
     }
 
     // Draws a strain's name on a pill in its label colour, centred on x with its top at y.
@@ -158,7 +163,14 @@ static partial class Art
     {
         Raylib.DrawRectangleRounded(body, 0.06f, 8, new Color(200, 200, 205, 255));
         Raylib.DrawRectangleRec(plate, new Color(150, 152, 160, 255));
+        DrawDial(dial, radius, grams, target, room, max, glow, poured, exact);
+    }
 
+    // Draws the scale's dial alone (DrawScale explains the parts). ghost, when above zero, is a faint second needle:
+    // where the needle would go if the nug on the spoon went in (the weigh lane's preview).
+    public static void DrawDial(Vector2 dial, float radius, float grams, float target, float room, float max, float glow,
+                                float poured = 0, float exact = 0, float ghost = -1, int labelSize = 26)
+    {
         if (glow > 0.01f)
             Raylib.DrawCircleSector(dial, radius + 22, 180, 360, 40, new Color(120, 220, 110, (int)(110 * glow)));
         // Dial face: the top half of a circle, left = empty, right = full scale.
@@ -197,35 +209,24 @@ static partial class Art
             Raylib.DrawTriangle(point, back - side, back + side, bagBlue);
         }
 
+        if (ghost > 0)
+        {
+            float gAngle = Deg(ghost) * MathF.PI / 180f;
+            var gTip = dial + new Vector2(MathF.Cos(gAngle), MathF.Sin(gAngle)) * (radius - 4);
+            Raylib.DrawLineEx(dial, gTip, 4, new Color(60, 60, 65, 90));
+        }
+
         float n = Deg(grams) * MathF.PI / 180f;
         var tip = dial + new Vector2(MathF.Cos(n), MathF.Sin(n)) * (radius - 4);
         Raylib.DrawLineEx(dial, tip, 4, new Color(200, 50, 50, 255));
         Raylib.DrawCircleV(dial, 7, new Color(60, 60, 65, 255));
 
         if (target > 0)
-            LabelCentered($"{target:0.0#} g", dial.X, dial.Y - radius - 42, 26, new Color(60, 60, 65, 255));
+            LabelCentered($"{target:0.0#} g", dial.X, dial.Y - radius - labelSize - 16, labelSize, new Color(60, 60, 65, 255));
     }
 
     static readonly Color Steel = new(196, 200, 208, 255);
     static readonly Color SteelDark = new(120, 124, 134, 255);
-
-    // Draws the inside of the weigh tray behind its nugs. dish is rim left, bottom left, bottom right, rim right.
-    public static void DrawTrayBack(Vector2[] dish)
-    {
-        var fill = new Color(225, 228, 234, 90);
-        Raylib.DrawTriangle(dish[0], dish[1], dish[2], fill);
-        Raylib.DrawTriangle(dish[0], dish[2], dish[3], fill);
-    }
-
-    // Draws the weigh tray's sides, bottom and handle in front of its nugs; glow outlines it when it is ready to pour.
-    public static void DrawTrayFront(Vector2[] dish, Vector2[] handle, bool glow)
-    {
-        if (glow)
-            for (int i = 0; i < 3; i++) Raylib.DrawLineEx(dish[i], dish[i + 1], 10, new Color(120, 200, 110, 110));
-        Raylib.DrawTriangle(handle[0], handle[1], handle[2], SteelDark);
-        Raylib.DrawTriangle(handle[0], handle[2], handle[3], SteelDark);
-        for (int i = 0; i < 3; i++) Raylib.DrawLineEx(dish[i], dish[i + 1], 4, Steel);
-    }
 
     // The gold of an exact hit (the dial's sliver and the EXACT pop-up).
     public static readonly Color ExactGold = new(240, 196, 60, 255);
@@ -558,28 +559,37 @@ static partial class Art
 
     // ---------- Order shot ----------
 
+    // Top of the counter in the close-up shots (order and hand-over).
+    const float ShotCounterY = 540;
+
+    // Draws the close-up behind both the order shot and the hand-over: the back wall with its shelf of jars (out of
+    // focus), the customer big at x with the counter hiding everything below the chest, and their name on the
+    // counter. Returns the top of the customer's head.
+    static Vector2 DrawCounterShot(Customer c, float x)
+    {
+        Raylib.DrawRectangle(0, 0, Program.Width, Program.Height, new Color(66, 58, 76, 255));
+        Raylib.DrawRectangle(960, 420, 280, 10, WoodLight);
+        for (int i = 0; i < 5; i++)
+            Raylib.DrawRectangleRounded(new Rectangle(975 + i * 52, 366, 38, 54), 0.3f, 6, new Color(150, 190, 210, 70));
+
+        var feet = new Vector2(x, ShotCounterY + 300);
+        const float s = 2.3f;
+        DrawCustomer(c, feet, s, false, faceLeft: true, inShot: true);
+        var head = HeadOf(feet, s);
+
+        Raylib.DrawRectangle(0, (int)ShotCounterY, Program.Width, Program.Height - (int)ShotCounterY, Wood);
+        Raylib.DrawRectangle(0, (int)ShotCounterY, Program.Width, 14, WoodLight);
+        LabelCentered(c.Name, head.X, ShotCounterY + 26, 28, Text);
+        return head;
+    }
+
     // Draws the over-the-shoulder order shot: the customer across the counter facing the camera, what they are
     // saying in a bubble, and in the foreground the budtender from behind, writing the ticket in a notepad.
     // written is what is on the ticket so far, out of itemCount lines. skipHint shows "click to hurry them along"
     // (off while the ID check waits for a decision).
     public static void DrawOrderShot(Customer c, Ticket t, string? said, string[] written, int itemCount, bool skipHint = true)
     {
-        const float counterY = 540;
-        Raylib.DrawRectangle(0, 0, Program.Width, Program.Height, new Color(66, 58, 76, 255));
-        // A shelf of jars on the back wall, out of focus.
-        Raylib.DrawRectangle(960, 420, 280, 10, WoodLight);
-        for (int i = 0; i < 5; i++)
-            Raylib.DrawRectangleRounded(new Rectangle(975 + i * 52, 366, 38, 54), 0.3f, 6, new Color(150, 190, 210, 70));
-
-        // The customer, big; the counter hides everything below the chest.
-        var feet = new Vector2(815, counterY + 300);
-        float s = 2.3f;
-        DrawCustomer(c, feet, s, false, faceLeft: true, inShot: true);
-        var head = HeadOf(feet, s);
-
-        Raylib.DrawRectangle(0, (int)counterY, Program.Width, Program.Height - (int)counterY, Wood);
-        Raylib.DrawRectangle(0, (int)counterY, Program.Width, 14, WoodLight);
-        LabelCentered(c.Name, head.X, counterY + 26, 28, Text);
+        var head = DrawCounterShot(c, 815);
 
         if (said != null)
         {

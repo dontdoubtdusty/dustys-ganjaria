@@ -151,20 +151,8 @@ static partial class Art
     public static void DrawHandOverShot(Customer c, Ticket t, OrderResult r, float slide, float check,
                                         float[] shown, bool showTotal, string? said, float coin)
     {
-        const float counterY = 540;
-        Raylib.DrawRectangle(0, 0, Program.Width, Program.Height, new Color(66, 58, 76, 255));
-        Raylib.DrawRectangle(960, 420, 280, 10, WoodLight);
-        for (int i = 0; i < 5; i++)
-            Raylib.DrawRectangleRounded(new Rectangle(975 + i * 52, 366, 38, 54), 0.3f, 6, new Color(150, 190, 210, 70));
-
-        var feet = new Vector2(900, counterY + 300);
-        float s = 2.3f;
-        DrawCustomer(c, feet, s, false, faceLeft: true, inShot: true);
-        var head = HeadOf(feet, s);
-
-        Raylib.DrawRectangle(0, (int)counterY, Program.Width, Program.Height - (int)counterY, Wood);
-        Raylib.DrawRectangle(0, (int)counterY, Program.Width, 14, WoodLight);
-        LabelCentered(c.Name, head.X, counterY + 26, 28, Text);
+        const float counterY = ShotCounterY;
+        var head = DrawCounterShot(c, 900);
 
         // The tip jar on the counter, and the bag sliding across to the customer.
         var jar = new Rectangle(1130, 452, 80, 90);

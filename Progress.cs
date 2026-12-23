@@ -1,4 +1,4 @@
-using System.Text.Json;
+using BirbEngine;
 
 namespace DustysGanjaria;
 
@@ -34,29 +34,13 @@ sealed class Progress
     public static string RankName(int rank) =>
         rank <= RankNames.Length ? RankNames[rank - 1] : $"{RankNames[^1]} {rank - RankNames.Length + 1}";
 
-    static string FilePath => Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "DustysGanjaria", "save.json");
+    static string FilePath => Path.Combine(Paths.AppData("DustysGanjaria"), "save.json");
 
-    // Loads the save, or a fresh start if there is none or it cannot be read.
-    public static Progress Load()
-    {
-        try
-        {
-            if (File.Exists(FilePath))
-                return JsonSerializer.Deserialize<Progress>(File.ReadAllText(FilePath)) ?? new Progress();
-        }
-        catch (Exception) { }
-        return new Progress();
-    }
+    // Loads the save, or a fresh start if there is none. A save that cannot be read is kept as save.json.bad
+    // (Birb Engine's JsonStore), so the next save never destroys the only copy.
+    public static Progress Load() => JsonStore.Load<Progress>(FilePath);
 
-    // Writes the save. A failure is ignored: the game goes on, it just will not remember this day.
-    public void Save()
-    {
-        try
-        {
-            Directory.CreateDirectory(Path.GetDirectoryName(FilePath)!);
-            File.WriteAllText(FilePath, JsonSerializer.Serialize(this, new JsonSerializerOptions { WriteIndented = true }));
-        }
-        catch (Exception) { }
-    }
+    // Writes the save through a temp file and a rename, so a crash mid-write leaves the old save whole. A failure
+    // is ignored: the game goes on, it just will not remember this day.
+    public void Save() => JsonStore.Save(FilePath, this);
 }

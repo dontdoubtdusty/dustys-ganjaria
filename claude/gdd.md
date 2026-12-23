@@ -1,6 +1,6 @@
 # Dusty's Ganjaria: game design document
 
-How the game plays and what it is meant to become. This is the current picture, kept short. The reasons behind each call, and what was tried and dropped, are in `vision.md` (the decision log); exact tuning numbers live in the code (`Scoring.cs`, `Day.cs`, the station files) and on the mechanics page (`mechanics-page.html`). When a design call changes, update the section here in the same change as the log entry.
+How the game plays and what it is meant to become. This is the current picture, kept short. The reasons behind each call, and what was tried and dropped, are in `vision.md` (the decision log); exact tuning numbers live in the code (`Scoring.cs`, `Day.cs`, the station files) and on the mechanics page (`design-doc.html`). When a design call changes, update the section here in the same change as the log entry.
 
 Status marks: **built** (in the game, version noted), **planned** (designed, not built), **idea** (not designed yet).
 
@@ -48,12 +48,13 @@ Several orders can be open at once, each at a different station. The ticket rail
 The customer holds out an ID: name, photo, birth date, expiry. A counter sign shows today's date and the last birth date that is 21, so the check is a glance, not arithmetic. A bad card has exactly one flaw: under 21, expired, or a photo of a different person. Accept a bad one: a fine at the hand-over. Refuse a good one: they walk out. Refuse a bad one: rank points. Bad IDs from day 2, never two in a row. No timer.
 On hold (owner): not worked on until there are three bodies and a visible young/old divide; until then a wrong photo is just another random person. **Planned:** subtle wrong photos (same person, one piece changed), harder with rank.
 
-### 6.2 Weigh: toss and snip (built 0.24.0, not played yet)
-- Click a nug in the right strain's jar and it is tossed onto the weigh tray in an arc; several can fly at once.
-- Click a nug on the tray to snip it with scissors at the line under the mouse; the cut piece flies back to its jar.
-- The dial has no number. Below the order weight is red (fails), from the weight up to the weigh-heavy cap is green, and a gold sliver at the start of the green is EXACT. Exact bags in a row build a streak that adds to the tip.
-- Grab the tray and tip it over the open bag (as many scoops as needed; a blue marker shows what is already in), zip the bag (too fast and the zip slips), throw it into the OUT bin.
-- The decision: get close fast with big nugs, then trim. Grams over the order weight are given away and cost the shop at day end; a generous bag earns a small tip bump, smaller than its cost.
+### 6.2 Weigh: tabletop basketball (built 0.25.0, played 2026-12-10: workable, but a bag takes too many nugs; see vision.md, Open questions)
+- Seen from behind a flick spoon at the end of a little lane; the bag hangs under the hoop on the backboard, and the dial is on a sign beside it.
+- Click a nug in the right strain's jar (drawn small in the corner) and it drops onto the spoon's tip. Click it there to snip it with scissors at the line under the mouse; the cut piece goes back to its jar.
+- Pull the tip down and let go: the spoon whips up and flings the nug. Pull depth sets the power (a meter shows it, with a notch at the last flick); heavier nugs fly shorter, so each nug needs its own pull. In the hoop it drops in the bag; a miss lands on the lane and is clicked back onto the spoon (costs time only).
+- The dial has no number. Below the order weight is red (fails), from the weight up to the weigh-heavy cap is green, and a gold sliver at the start of the green is EXACT. A faint ghost needle shows where the needle would go if the nug on the spoon went in. Exact bags in a row build a streak that adds to the tip.
+- Click the bag when it is full: the view cuts to the bench with the bag on the scale (Back to the lane until the zip starts); zip it (too fast and the zip slips) and throw it into the OUT bin.
+- The decision: get close fast with big nugs, then snip the last one to dial it in. Grams over the order weight are given away and cost the shop at day end; a generous bag earns a small tip bump, smaller than its cost.
 - Wrong-strain nugs weigh but do not count, and cost handling.
 
 ### 6.3 Pack (built 0.20.0)

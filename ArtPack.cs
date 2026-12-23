@@ -12,7 +12,7 @@ static partial class Art
     static readonly Color Rubber = new(52, 58, 56, 255);
 
     // Draws the container shelf: a board for the small ones, the table for the large ones, and size labels.
-    public static void DrawShelf(float left, float right, float shelfY, float floorY)
+    public static void DrawShelf(float left, float right, float shelfY)
     {
         Raylib.DrawRectangleRec(new Rectangle(left, shelfY, right - left, 14), WoodLight);
         Raylib.DrawRectangleRec(new Rectangle(left + 8, shelfY + 14, 10, 30), Wood);
