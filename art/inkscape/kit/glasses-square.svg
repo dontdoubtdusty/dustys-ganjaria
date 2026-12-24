@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Ganjaria kit piece: glasses-square. Drawn by make_people.py on the kit's page (422 x 705, feet on y 692). -->
+<svg width="422" height="705" viewBox="0 0 422 705" version="1.1" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns="http://www.w3.org/2000/svg">
+  <g inkscape:groupmode="layer" inkscape:label="Glasses" id="layer-1">
+    <path style="fill:#2a2a25" d="M175.54 105.93 L199.10 105.93 L199.10 101.71 L175.54 101.71 Z" />
+    <path style="fill:#2a2a25" d="M196.99 103.82 L196.99 127.38 L201.21 127.38 L201.21 103.82 Z" />
+    <path style="fill:#2a2a25" d="M199.10 125.27 L175.54 125.27 L175.54 129.49 L199.10 129.49 Z" />
+    <path style="fill:#2a2a25" d="M177.65 127.38 L177.65 103.82 L173.43 103.82 L173.43 127.38 Z" />
+    <path style="fill:#2a2a25" d="M206.54 105.93 L230.10 105.93 L230.10 101.71 L206.54 101.71 Z" />
+    <path style="fill:#2a2a25" d="M227.99 103.82 L227.99 127.38 L232.21 127.38 L232.21 103.82 Z" />
+    <path style="fill:#2a2a25" d="M230.10 125.27 L206.54 125.27 L206.54 129.49 L230.10 129.49 Z" />
+    <path style="fill:#2a2a25" d="M208.65 127.38 L208.65 103.82 L204.43 103.82 L204.43 127.38 Z" />
+    <path style="fill:#2a2a25" d="M199.12 114.08 L202.35 113.07 L206.64 114.16 L207.68 112.08 L202.05 108.21 L197.84 112.16 Z" />
+    <path style="fill:#2a2a25" d="M175.33 111.05 L156.73 107.33 L155.91 111.47 L174.51 115.19 Z" />
+  </g>
+</svg>

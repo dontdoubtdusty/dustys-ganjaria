@@ -1,42 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!-- Ganjaria kit piece: nose-wedge. Same page as every piece (422 x 705, feet on y 692): draw it where it belongs on the
-     faint base person underneath. Slot colours get recoloured per customer (see GUIDE.md). -->
-<svg width="422" height="705" viewBox="0 0 422 705" version="1.1" id="svg1"
-   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
-   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
-   xmlns:xlink="http://www.w3.org/1999/xlink"
-   xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg">
-  <title id="title1">nose-wedge</title>
-  <sodipodi:namedview pagecolor="#5a5f61" inkscape:pagecheckerboard="true" inkscape:document-units="px" id="namedview1"
-     showguides="true" inkscape:zoom="1.2" inkscape:window-maximized="1">
-    <sodipodi:guide position="0,13" orientation="0,1" inkscape:label="ground line (feet)" inkscape:color="rgb(194,86,40)" id="guide1" />
-  </sodipodi:namedview>
-  <defs id="defs1" />
-  <g inkscape:groupmode="layer" inkscape:label="Reference" id="layer-reference" sodipodi:insensitive="true" opacity="0.35">
-    <image id="reference" x="0" y="0" width="422" height="705" xlink:href="../preview/base.png" preserveAspectRatio="none" />
-  </g>
-  <g inkscape:groupmode="layer" inkscape:label="Nose" id="layer-20">
-    <path
-       sodipodi:type="star"
-       style="opacity:1;fill:#a86b3c"
-       id="path11"
-       inkscape:flatsided="true"
-       sodipodi:sides="3"
-       sodipodi:cx="154.50903"
-       sodipodi:cy="128.85471"
-       sodipodi:r1="9.5494394"
-       sodipodi:r2="4.7747197"
-       sodipodi:arg1="2.926235"
-       sodipodi:arg2="3.9734325"
-       inkscape:rounded="0.04"
-       inkscape:randomized="0"
-       d="m 145.18019,130.89539 c -0.14139,-0.64632 11.59556,-11.34077 12.22598,-11.14005 0.63042,0.20072 4.02361,15.71244 3.53457,16.15804 -0.48904,0.4456 -15.61917,-4.37167 -15.76055,-5.01799 z"
-       inkscape:transform-center-x="1.9537298"
-       inkscape:transform-center-y="-1.0616088"
-       transform="matrix(-1.3708511,0,0,1.0540202,426.74282,9.8564362)"
-       inkscape:label="nose" />
-  </g>
-  <g inkscape:groupmode="layer" inkscape:label="Guide" id="layer-guide" sodipodi:insensitive="true">
-    <rect id="face-spot" x="168" y="104" width="66" height="70" fill="none" stroke="#c25628" stroke-width="1" stroke-dasharray="4,3" />
+<!-- Ganjaria kit piece: nose-wedge. Drawn by make_people.py on the kit's page (422 x 705, feet on y 692). -->
+<svg width="422" height="705" viewBox="0 0 422 705" version="1.1" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns="http://www.w3.org/2000/svg">
+  <g inkscape:groupmode="layer" inkscape:label="Nose" id="layer-1">
+    <path style="fill:#a86b3c" d="M215.84 120.56 L244.97 139.60 Q248.08 141.64 244.42 142.32 L217.04 147.39 Q214.60 147.84 214.71 145.36 Z" />
   </g>
 </svg>

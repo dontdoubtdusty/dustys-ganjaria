@@ -1,45 +1,286 @@
 {
-  "about": "Settings for the customer kit (read by tools/Cutter kit, which copies them into resources/sprites/customer-kit.json). Slot colours: shapes filled with exactly one of these are recoloured per customer from the lists below. looks: the three age looks and the ages (years) each can pass for. pieces: per piece file (the base person prefers pieces not limited here) (no .svg), lean m or f (only for that kind of customer, else anyone) and looks (only for those). chances: how often a customer has an optional piece. shades: a slot that is always a shade of another, by the ratio of their two slot colours (skinshade: the nose shade, darker than any skin).",
-  "slots": {
-    "skin": "#E8C3A0",
-    "shirt": "#367E7A",
-    "trousers": "#9A948A",
-    "hair": "#4D2C17",
-    "accent": "#CF9F25",
-    "skinshade": "#A86B3C"
+ "slots": {
+  "skin": "#E8C3A0",
+  "shirt": "#367E7A",
+  "trousers": "#9A948A",
+  "hair": "#4D2C17",
+  "accent": "#CF9F25",
+  "skinshade": "#A86B3C",
+  "shirtshade": "#2A625F",
+  "trousersshade": "#78736B",
+  "hairshade": "#3A2111",
+  "accentshade": "#A17C1D"
+ },
+ "shades": {
+  "skinshade": "skin",
+  "shirtshade": "shirt",
+  "trousersshade": "trousers",
+  "hairshade": "hair",
+  "accentshade": "accent"
+ },
+ "colours": {
+  "skin": [
+   "#E8C3A0",
+   "#D1995C",
+   "#A86B3C",
+   "#6B3F22"
+  ],
+  "shirt": [
+   "#367E7A",
+   "#C25628",
+   "#CF9F25",
+   "#C48075",
+   "#4F6D8F",
+   "#6E3B55",
+   "#9E3B2E",
+   "#A8923B",
+   "#EDEBE0"
+  ],
+  "trousers": [
+   "#9A948A",
+   "#383E40",
+   "#4F6D8F",
+   "#A8923B",
+   "#2A2A25",
+   "#E9E2B6"
+  ],
+  "accent": [
+   "#CF9F25",
+   "#C25628",
+   "#367E7A",
+   "#4F6D8F",
+   "#9E3B2E",
+   "#6E3B55"
+  ]
+ },
+ "hair": {
+  "young": [
+   "#4D2C17",
+   "#86582C",
+   "#2A2A25",
+   "#CF9F25",
+   "#9E3B2E"
+  ],
+  "unclear": [
+   "#4D2C17",
+   "#86582C",
+   "#2A2A25",
+   "#9E3B2E"
+  ],
+  "old": [
+   "#9A948A",
+   "#EDEBE0",
+   "#EDEBE0"
+  ]
+ },
+ "looks": {
+  "young": [
+   18,
+   24
+  ],
+  "unclear": [
+   22,
+   40
+  ],
+  "old": [
+   62,
+   84
+  ]
+ },
+ "chances": {
+  "hat": 0.3,
+  "glasses": 0.15,
+  "glasses-old": 0.5,
+  "lines": 0,
+  "lines-old": 1,
+  "beard": 0.4,
+  "beard-old": 0.6,
+  "beard-young": 0
+ },
+ "base": [
+  "body-shirt",
+  "head-oval",
+  "eyes-dots",
+  "brows-bars",
+  "nose-wedge",
+  "mouth-plain",
+  "hair-part"
+ ],
+ "pieces": {
+  "body-hoodie": {
+   "looks": [
+    "young",
+    "unclear"
+   ]
   },
-  "shades": {
-    "skinshade": "skin"
+  "body-jacket": {
+   "lean": "f",
+   "looks": [
+    "young",
+    "unclear"
+   ]
   },
-  "colours": {
-    "skin": ["#E8C3A0", "#D1995C", "#A86B3C", "#6B3F22"],
-    "shirt": ["#367E7A", "#C25628", "#CF9F25", "#C48075", "#4F6D8F", "#6E3B55", "#9E3B2E", "#A8923B", "#383E40", "#EDEBE0"],
-    "trousers": ["#9A948A", "#383E40", "#4F6D8F", "#A8923B", "#2A2A25", "#E9E2B6"],
-    "accent": ["#CF9F25", "#C25628", "#367E7A", "#4F6D8F", "#9E3B2E", "#6E3B55", "#383E40"]
+  "body-cardigan": {
+   "lean": "f",
+   "looks": [
+    "old"
+   ]
   },
-  "hair": {
-    "young": ["#4D2C17", "#86582C", "#2A2A25", "#CF9F25", "#9E3B2E"],
-    "unclear": ["#4D2C17", "#86582C", "#2A2A25", "#9E3B2E"],
-    "old": ["#9A948A", "#EDEBE0", "#9A948A", "#EDEBE0", "#4D2C17"]
+  "body-blazer": {
+   "lean": "m",
+   "looks": [
+    "old"
+   ]
   },
-  "looks": {
-    "young": [18, 24],
-    "unclear": [22, 40],
-    "old": [62, 84]
+  "body-overalls": {
+   "looks": [
+    "young",
+    "unclear"
+   ]
   },
-  "chances": {
-    "hat": 0.35,
-    "glasses": 0.15,
-    "glasses-old": 0.5,
-    "lines": 0.0,
-    "lines-old": 1.0
+  "body-tee": {
+   "looks": [
+    "young"
+   ]
   },
-  "pieces": {
-    "hair-spiky": { "lean": "m" },
-    "hair-bob": { "lean": "f" },
-    "mouth-basic": { "lean": "m" },
-    "mouth-lips": { "lean": "f" },
-    "eyes-big": { "looks": ["young"] },
-    "lines-crow": { "looks": ["old"] }
+  "body-shirt": {
+   "looks": [
+    "unclear",
+    "old"
+   ],
+   "lean": "m"
+  },
+  "head-heart": {
+   "lean": "f"
+  },
+  "head-square": {
+   "lean": "m"
+  },
+  "head-long": {
+   "lean": "m"
+  },
+  "eyes-dots": {
+   "lean": "m",
+   "looks": [
+    "unclear",
+    "old"
+   ]
+  },
+  "eyes-big": {
+   "looks": [
+    "young"
+   ]
+  },
+  "eyes-lash": {
+   "lean": "f"
+  },
+  "brows-thin": {
+   "lean": "f"
+  },
+  "brows-bars": {
+   "lean": "m"
+  },
+  "brows-bushy": {
+   "lean": "m",
+   "looks": [
+    "old",
+    "unclear"
+   ]
+  },
+  "mouth-plain": {
+   "lean": "m"
+  },
+  "mouth-lips": {
+   "lean": "f"
+  },
+  "nose-hook": {
+   "lean": "m"
+  },
+  "nose-long": {
+   "lean": "m"
+  },
+  "hair-part": {
+   "lean": "m"
+  },
+  "hair-crop": {
+   "lean": "m"
+  },
+  "hair-afro": {
+   "looks": [
+    "young",
+    "unclear"
+   ],
+   "noHat": true
+  },
+  "hair-bun": {
+   "lean": "f",
+   "noHat": true
+  },
+  "hair-long": {
+   "lean": "f",
+   "looks": [
+    "young",
+    "unclear"
+   ]
+  },
+  "hair-set": {
+   "lean": "f",
+   "looks": [
+    "old"
+   ],
+   "noHat": true
+  },
+  "hair-bald": {
+   "lean": "m",
+   "looks": [
+    "old",
+    "unclear"
+   ]
+  },
+  "hair-swoop": {
+   "lean": "f",
+   "looks": [
+    "young",
+    "unclear"
+   ],
+   "noHat": true
+  },
+  "beard-full": {
+   "lean": "m",
+   "looks": [
+    "unclear",
+    "old"
+   ]
+  },
+  "beard-goatee": {
+   "lean": "m",
+   "looks": [
+    "unclear",
+    "old"
+   ]
+  },
+  "beard-tache": {
+   "lean": "m",
+   "looks": [
+    "unclear",
+    "old"
+   ]
+  },
+  "hat-beanie": {
+   "looks": [
+    "young",
+    "unclear"
+   ]
+  },
+  "hat-flat": {
+   "looks": [
+    "old"
+   ]
+  },
+  "lines-crow": {
+   "looks": [
+    "old"
+   ]
   }
+ }
 }

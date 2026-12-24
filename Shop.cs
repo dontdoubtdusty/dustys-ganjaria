@@ -134,6 +134,13 @@ sealed class Shop
         pack.LetGo(pausing: true);
     }
 
+    // Where the game is, for the note a tofu test leaves.
+    public IEnumerable<string> StateLines() => new[]
+    {
+        $"day {day.Number}, {phase}, screen {screen}",
+        $"in line {line.Count}, waiting {waiting.Count}, served {day.Orders.Count}, walkouts {day.Walkouts}",
+    };
+
     // Starts today over from its intro card. Nothing was saved yet today, so the save is untouched.
     public void RestartDay() => StartDay(progress.Day);
 

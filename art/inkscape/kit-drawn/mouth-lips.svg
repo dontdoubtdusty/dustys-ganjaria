@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Ganjaria kit piece: mouth-basic. Same page as every piece (422 x 705, feet on y 692): draw it where it belongs on the
+     faint base person underneath. Slot colours get recoloured per customer (see GUIDE.md). -->
+
+<svg
+   width="422"
+   height="705"
+   viewBox="0 0 422 705"
+   version="1.1"
+   id="svg1"
+   sodipodi:docname="mouth-lips.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <title
+     id="title1">mouth-basic</title>
+  <sodipodi:namedview
+     pagecolor="#5a5f61"
+     inkscape:pagecheckerboard="true"
+     inkscape:document-units="px"
+     id="namedview1"
+     showguides="true"
+     inkscape:zoom="2.4255319"
+     inkscape:window-maximized="1"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:cx="311.89035"
+     inkscape:cy="207.17105"
+     inkscape:window-width="1920"
+     inkscape:window-height="1057"
+     inkscape:window-x="-8"
+     inkscape:window-y="-8"
+     inkscape:current-layer="layer-22">
+    <sodipodi:guide
+       position="0,13"
+       orientation="0,1"
+       inkscape:label="ground line (feet)"
+       inkscape:color="rgb(194,86,40)"
+       id="guide1"
+       inkscape:locked="false" />
+  </sodipodi:namedview>
+  <defs
+     id="defs1" />
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="Reference"
+     id="layer-reference"
+     sodipodi:insensitive="true"
+     opacity="0.35">
+    <image
+       id="reference"
+       x="0"
+       y="0"
+       width="422"
+       height="705"
+       xlink:href="../preview/base.png"
+       preserveAspectRatio="none" />
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="Calm"
+     id="layer-21"
+     style="display:none">
+    <rect
+       style="display:inline;opacity:1;fill:#9e3b2e;stroke-width:2.04239"
+       id="rect11"
+       width="34.305065"
+       height="5.5804396"
+       x="-209.67183"
+       y="158.71117"
+       inkscape:label="mouth-neutral"
+       transform="scale(-1,1)" />
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="Happy"
+     id="layer-22"
+     style="display:inline">
+    <path
+       style="fill:#9e3b2e;stroke-width:1.07657"
+       id="path23"
+       d="m 210.77365,158.29887 a 18.076492,10.78648 0 0 1 -17.58259,10.78246 18.076492,10.78648 0 0 1 -18.5434,-10.19324 l 18.0495,-0.58922 z"
+       sodipodi:type="arc"
+       sodipodi:arc-type="slice"
+       sodipodi:start="0"
+       sodipodi:end="3.0869398"
+       sodipodi:ry="10.78648"
+       sodipodi:rx="18.076492"
+       sodipodi:cy="158.29887"
+       sodipodi:cx="192.69716"
+       inkscape:label="mouth-happy" />
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="Cross"
+     id="layer-23"
+     style="display:inline">
+    <rect
+       style="display:inline;fill:#9e3b2e;stroke-width:2.04239"
+       id="rect11-1"
+       width="34.305065"
+       height="5.5804396"
+       x="-209.67183"
+       y="158.71117"
+       inkscape:label="mouth-neutral"
+       transform="scale(-1,1)" />
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="Hmm"
+     id="layer-24"
+     style="display:inline">
+    <rect
+       style="display:none;fill:#9e3b2e;stroke-width:1.68608"
+       id="rect11-1-7"
+       width="23.379627"
+       height="5.5804396"
+       x="-220.10046"
+       y="125.33014"
+       inkscape:label="mouth-neutral"
+       transform="matrix(-0.98561375,-0.16901345,-0.16901345,0.98561375,0,0)" />
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="Guide"
+     id="layer-guide"
+     sodipodi:insensitive="true"
+     style="display:none">
+    <rect
+       id="face-spot"
+       x="168"
+       y="104"
+       width="66"
+       height="70"
+       fill="none"
+       stroke="#c25628"
+       stroke-width="1"
+       stroke-dasharray="4, 3" />
+  </g>
+  <metadata
+     id="metadata1">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:title>mouth-lips</dc:title>
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+</svg>

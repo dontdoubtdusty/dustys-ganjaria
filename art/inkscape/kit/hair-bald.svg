@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Ganjaria kit piece: hair-bald. Drawn by make_people.py on the kit's page (422 x 705, feet on y 692). -->
+<svg width="422" height="705" viewBox="0 0 422 705" version="1.1" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns="http://www.w3.org/2000/svg">
+  <g inkscape:groupmode="layer" inkscape:label="Hair back" id="layer-1">
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="Hair" id="layer-2">
+    <path style="fill:#4d2c17" d="M143.87 136.26 Q136.48 135.44 136.09 128.01 L134.52 98.23 Q134.00 88.32 143.68 86.17 L156.32 83.36 L163.76 103.20 L159.50 133.01 Q158.80 137.92 153.87 137.37 Z" />
+  </g>
+</svg>

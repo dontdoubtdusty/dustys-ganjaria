@@ -174,11 +174,15 @@ static partial class Art
 
         // The budtender from behind, arm out across the counter; it draws back once the customer has the bag.
         float reach = 300 + 200 * eased * (1f - MathF.Min(1f, check * 3f));
-        Raylib.DrawRectangleRounded(new Rectangle(-80, 500, 420, 320), 0.3f, 10, Apron);
-        Raylib.DrawLineEx(new(250, 590), new(reach, 560), 54, Apron);
-        Raylib.DrawCircleV(new(reach, 556), 26, Skin);
-        Raylib.DrawCircleV(new(170, 440), 112, Skin);
-        Raylib.DrawCircleV(new(170, 424), 112, StaffHair);
+        if (Tofu.On) TofuStaffBack(reach);
+        else
+        {
+            Raylib.DrawRectangleRounded(new Rectangle(-80, 500, 420, 320), 0.3f, 10, Apron);
+            Raylib.DrawLineEx(new(250, 590), new(reach, 560), 54, Apron);
+            Raylib.DrawCircleV(new(reach, 556), 26, Skin);
+            Raylib.DrawCircleV(new(170, 440), 112, Skin);
+            Raylib.DrawCircleV(new(170, 424), 112, StaffHair);
+        }
 
         // The score card.
         var card = new Rectangle(330, 90, 420, 360);
@@ -320,8 +324,9 @@ static partial class Art
                                         int points, int gained, bool rankedUp)
     {
         const float counterY = 522;
-        Raylib.DrawRectangle(0, 0, Program.Width, Program.Height, new Color(66, 58, 76, 255));
-        DrawBudtenderFront(new Vector2(230, 690), 1.25f);
+        Raylib.DrawRectangle(0, 0, Program.Width, Program.Height, Tofu.On ? Tofu.Background : new Color(66, 58, 76, 255));
+        if (Tofu.On) TofuPerson(new Vector2(230, 690), FigureHeight * 1.25f, Tofu.You, null, Tofu.You, Tofu.You, false);
+        else DrawBudtenderFront(new Vector2(230, 690), 1.25f);
         Raylib.DrawRectangle(0, (int)counterY, Program.Width, Program.Height - (int)counterY, Wood);
         Raylib.DrawRectangle(0, (int)counterY, Program.Width, 14, WoodLight);
 

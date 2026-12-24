@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Ganjaria kit piece: brows-bushy. Drawn by make_people.py on the kit's page (422 x 705, feet on y 692). -->
+<svg width="422" height="705" viewBox="0 0 422 705" version="1.1" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns="http://www.w3.org/2000/svg">
+  <g inkscape:groupmode="layer" inkscape:label="Calm" id="layer-1">
+    <path style="fill:#4d2c17" d="M175.37 97.72 L200.03 96.35 L198.91 85.25 L174.47 88.84 Z" />
+    <path style="fill:#4d2c17" d="M206.81 96.33 L226.05 97.71 L227.20 88.85 L208.25 85.27 Z" />
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="Happy" id="layer-2">
+    <path style="fill:#4d2c17" d="M175.80 91.46 L200.58 87.59 L198.37 76.65 L174.04 82.70 Z" />
+    <path style="fill:#4d2c17" d="M206.13 87.52 L225.51 91.40 L227.75 82.76 L208.93 76.72 Z" />
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="Cross" id="layer-3">
+    <path style="fill:#4d2c17" d="M173.25 92.46 L197.38 103.41 L201.56 93.07 L176.59 84.18 Z" />
+    <path style="fill:#4d2c17" d="M210.10 103.19 L228.69 92.28 L224.57 84.36 L204.96 93.29 Z" />
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="Hmm" id="layer-4">
+    <path style="fill:#4d2c17" d="M174.92 100.22 L199.47 101.34 L199.47 90.18 L174.92 91.30 Z" />
+    <path style="fill:#4d2c17" d="M208.60 88.84 L227.48 84.02 L225.77 75.26 L206.47 77.88 Z" />
+  </g>
+</svg>

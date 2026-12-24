@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Ganjaria kit piece: hair-swoop. Drawn by make_people.py on the kit's page (422 x 705, feet on y 692). -->
+<svg width="422" height="705" viewBox="0 0 422 705" version="1.1" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns="http://www.w3.org/2000/svg">
+  <g inkscape:groupmode="layer" inkscape:label="Hair back" id="layer-1">
+    <path style="fill:#3a2111" d="M132.45 90.75 Q134.00 66.00 158.65 63.26 L200.96 58.56 L163.76 197.44 L138.32 188.96 Q126.56 185.04 127.33 172.66 Z" />
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="Hair" id="layer-2">
+    <path style="fill:#4d2c17" d="M138.66 165.27 Q129.04 167.68 129.29 157.76 L130.65 103.19 Q131.52 68.48 156.32 48.64 L161.75 44.29 Q181.12 28.80 205.18 34.81 L214.17 37.06 Q240.64 43.68 244.64 70.67 L248.74 98.37 Q250.56 110.64 242.32 101.37 L230.72 88.32 L200.96 70.96 L166.24 100.72 L160.03 150.40 Q158.80 160.24 149.18 162.65 Z" />
+  </g>
+</svg>

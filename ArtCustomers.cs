@@ -267,6 +267,7 @@ static partial class Art
     // sprite.
     static bool DrawIdPhotoSprite(Rectangle photo, int body)
     {
+        if (Tofu.On && TofuPhoto(photo, body)) return true;
         if (KitPersonOf(body) is { } kp) { DrawKitPhoto(kp, photo); return true; }
         if (MemberOf(body) is not { } m) return false;
         var p = m.Calm;

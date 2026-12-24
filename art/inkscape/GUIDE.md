@@ -3,7 +3,8 @@
 A quick guide for drawing the customers yourself, from shapes, with a mouse. The game does not use whole drawn people: it puts every customer together from a **kit of pieces** (bodies, heads, eyes, brows, noses, mouths, hair, hats, glasses) and recolours clothes, skin and hair per customer, so a few pieces make a whole crowd. The AI-made characters are only inspiration now.
 
 Files in this folder:
-- `kit/`: the pieces, one `.svg` each, named `<kind>-<name>.svg` (`hair-spiky.svg`), plus `kit.json` (who each piece suits, the colour lists). The first ones are m-cap-teal taken apart.
+- `kit-drawn/`: your own pieces, in the game until 0.26.0. Kept safe, not read by the game.
+- `kit/`: the pieces in the game (since 0.27.0 drawn by Claude's script `make_people.py`, which overwrites this folder: tell Claude before editing one by hand), one `.svg` each, named `<kind>-<name>.svg` (`hair-spiky.svg`), plus `kit.json` (who each piece suits, the colour lists). Bodies have a `Legs` layer cut on its own, `beard-` pieces have one layer, `Beard`, and a part can hold at most 3 recoloured colours.
 - `preview/base.png`: the base person (the first piece of each kind), shown faintly under every kit file. Made by the importer.
 - `m-cap-teal.svg`: your first person, the source of the first pieces. The game no longer reads it.
 - `example-arms.svg`: an early worked example (pocket arm, hanging arm, mitten hand).

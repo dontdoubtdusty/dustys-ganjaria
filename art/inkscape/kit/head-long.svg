@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Ganjaria kit piece: head-long. Drawn by make_people.py on the kit's page (422 x 705, feet on y 692). -->
+<svg width="422" height="705" viewBox="0 0 422 705" version="1.1" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns="http://www.w3.org/2000/svg">
+  <g inkscape:groupmode="layer" inkscape:label="Head" id="layer-1">
+    <path style="fill:#e8c3a0" d="M154.65 85.83 Q153.84 53.60 186.06 52.49 L196.02 52.15 Q225.76 51.12 228.41 80.76 L230.86 108.21 Q231.96 120.56 229.92 132.79 L225.32 160.41 Q223.28 172.64 217.08 181.94 L217.08 181.94 Q210.88 191.24 199.72 190.62 L199.72 190.62 Q188.56 190.00 177.19 176.88 L172.44 171.40 Q156.32 152.80 155.70 128.01 Z" />
+    <path style="fill:#e8c3a0" d="M164.88 116.35 C166.31 126.53 161.97 135.55 155.19 136.50 C148.41 137.45 141.75 129.98 140.32 119.81 C138.89 109.63 143.23 100.61 150.01 99.66 C156.79 98.71 163.45 106.18 164.88 116.35 Z" />
+    <path style="fill:#a86b3c" d="M148.09 111.29 L152.82 118.28 L149.23 126.25 L151.01 127.27 L157.34 117.88 L149.67 109.99 Z" />
+  </g>
+</svg>

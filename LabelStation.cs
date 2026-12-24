@@ -416,7 +416,7 @@ sealed class LabelStation
     // The station's shake offset just after the label goes on: strong at the hit, gone after ShakeTime.
     Vector2 Shake()
     {
-        if (!Stuck || slamT < SlamTime || slamT > SlamTime + ShakeTime) return Vector2.Zero;
+        if (Tofu.On || !Stuck || slamT < SlamTime || slamT > SlamTime + ShakeTime) return Vector2.Zero;
         float u = slamT - SlamTime, k = 1f - u / ShakeTime;
         return new Vector2(MathF.Sin(u * 97f), MathF.Cos(u * 71f) * 0.6f) * ShakePx * k * k;
     }
@@ -425,7 +425,7 @@ sealed class LabelStation
     Rectangle JoltedFront()
     {
         var f = Front;
-        if (!Stuck || slamT < SlamTime) return f;
+        if (Tofu.On || !Stuck || slamT < SlamTime) return f;
         float u = slamT - SlamTime;
         float sq = JoltAmp * MathF.Exp(-u * JoltDecay) * MathF.Cos(u * JoltFreq);
         float w = f.Width * (1f + sq * 0.5f), h = f.Height * (1f - sq);
@@ -453,7 +453,7 @@ sealed class LabelStation
         }
 
         var (at, landSize) = LabelOn(front, stuckAt);
-        if (slamT >= SlamTime)
+        if (slamT >= SlamTime && !Tofu.On)
         {
             float u = MathF.Max(0, 1f - (slamT - SlamTime) * 4f);
             landSize *= new Vector2(1f + 0.05f * u, 1f - 0.08f * u);

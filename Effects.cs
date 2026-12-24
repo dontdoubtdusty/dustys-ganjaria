@@ -35,6 +35,7 @@ sealed class Effects
     // Throws out a few small bits from a point, mostly upward, in the given colours.
     public void Puff(Vector2 at, int count, float speed, Color[] colors)
     {
+        if (Tofu.On) return;    // juice
         for (int i = 0; i < count; i++)
         {
             float a = -MathF.PI / 2 + Range(-1.3f, 1.3f);
@@ -92,13 +93,14 @@ sealed class Effects
         foreach (var p in popups)
         {
             float age = PopupSeconds - p.Life;
-            float grow = age < 0.12f ? 1.35f - 0.35f * age / 0.12f : 1f;
+            // The words stay in the tofu test (they tell the player something); their pop and rise do not.
+            float grow = age < 0.12f && !Tofu.On ? 1.35f - 0.35f * age / 0.12f : 1f;
             float fade = Math.Clamp(p.Life / 0.35f, 0f, 1f);
             int size = (int)(p.Size * grow);
             var c = p.Color;
             c.A = (byte)(255 * fade);
             var shadow = new Color(0, 0, 0, (int)(160 * fade));
-            float y = p.Pos.Y - PopupRise * MathF.Sqrt(age / PopupSeconds);
+            float y = p.Pos.Y - (Tofu.On ? 0 : PopupRise * MathF.Sqrt(age / PopupSeconds));
             Art.LabelCentered(p.Text, p.Pos.X + 2, y + 2, size, shadow);
             Art.LabelCentered(p.Text, p.Pos.X, y, size, c);
         }

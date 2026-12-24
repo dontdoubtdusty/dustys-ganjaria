@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Ganjaria kit piece: hair-set. Drawn by make_people.py on the kit's page (422 x 705, feet on y 692). -->
+<svg width="422" height="705" viewBox="0 0 422 705" version="1.1" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns="http://www.w3.org/2000/svg">
+  <g inkscape:groupmode="layer" inkscape:label="Hair back" id="layer-1">
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="Hair" id="layer-2">
+    <path style="fill:#4d2c17" d="M140.98 143.86 Q124.08 147.84 119.18 131.19 L117.28 124.71 Q111.68 105.68 115.34 86.18 L115.46 85.50 Q119.12 66.00 133.15 51.97 L134.00 51.12 Q148.88 36.24 167.48 31.28 L167.48 31.28 Q186.08 26.32 203.44 31.28 L203.44 31.28 Q220.80 36.24 230.72 52.36 L234.14 57.92 Q240.64 68.48 229.13 73.09 L225.05 74.72 Q215.84 78.40 206.52 75.01 L197.88 71.87 Q188.56 68.48 182.36 76.23 L174.92 85.53 Q168.72 93.28 168.17 103.18 L166.93 125.54 Q166.24 137.92 154.17 140.76 Z" />
+    <path style="fill:#3a2111" d="M138.12 120.11 L132.34 93.61 L142.96 69.24 L139.92 67.72 L125.74 92.95 L134.84 121.01 Z" />
+    <path style="fill:#3a2111" d="M172.72 69.24 L183.13 51.55 L206.09 47.86 L205.75 44.46 L179.11 45.73 L169.68 67.72 Z" />
+  </g>
+</svg>

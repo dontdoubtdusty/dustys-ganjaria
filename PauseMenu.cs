@@ -76,7 +76,8 @@ sealed class PauseMenu
         if (press && Raylib.CheckCollisionPointRec(mouse, grab)) draggingVolume = true;
         if (!draggingVolume) return;
         settings.Volume = Math.Clamp((mouse.X - VolumeTrack.X) / VolumeTrack.Width, 0f, 1f);
-        Raylib.SetMasterVolume(settings.Volume);
+        // The tofu test plays without sound; the new level comes back with the sound.
+        if (!Tofu.On) Raylib.SetMasterVolume(settings.Volume);
         if (Raylib.IsMouseButtonDown(MouseButton.Left)) return;
         draggingVolume = false;
         settings.Save();

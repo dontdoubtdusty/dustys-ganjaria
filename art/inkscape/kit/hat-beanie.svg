@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Ganjaria kit piece: hat-beanie. Drawn by make_people.py on the kit's page (422 x 705, feet on y 692). -->
+<svg width="422" height="705" viewBox="0 0 422 705" version="1.1" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns="http://www.w3.org/2000/svg">
+  <g inkscape:groupmode="layer" inkscape:label="Hat" id="layer-1">
+    <path style="fill:#cf9f25" d="M134.00 68.48 L135.24 49.88 Q136.48 31.28 158.80 18.88 L159.44 18.52 Q181.12 6.48 202.20 13.92 L202.20 13.92 Q223.28 21.36 231.96 43.68 L240.64 66.00 Z" />
+    <path style="fill:#a17c1d" d="M129.35 69.71 Q129.04 63.52 135.23 63.25 L236.93 58.83 Q243.12 58.56 243.74 64.73 L244.98 77.19 Q245.60 83.36 239.41 83.63 L136.47 88.05 Q130.28 88.32 129.97 82.13 Z" />
+  </g>
+</svg>

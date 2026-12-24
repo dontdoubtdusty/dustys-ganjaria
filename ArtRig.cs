@@ -21,7 +21,7 @@ static partial class Art
     }
 
     // One kit piece (one SVG): its parts by name, and who it suits (lean "m", "f" or anyone; looks, empty = all).
-    sealed record KitPiece(string Id, string Kind, Dictionary<string, KitPart> Parts, string Lean, string[] Looks)
+    sealed record KitPiece(string Id, string Kind, Dictionary<string, KitPart> Parts, string Lean, string[] Looks, bool NoHat)    // NoHat: hair too big for a hat
     {
         public KitPart? Part(string name) => Parts.GetValueOrDefault(name);
         // The part for a mood (eyes, brows, mouth), else the calm one, else none.
@@ -58,6 +58,8 @@ static partial class Art
         // Shade slots: a slot always coloured as a shade of another (kit.json "shades", e.g. skinshade of skin).
         public required Dictionary<string, string> Shades;
         public int CellW, Pad;
+        // The base person's pieces (kit.json "base"); the budtender is drawn from them.
+        public string[] Base = Array.Empty<string>();
     }
 
     static KitData? kit;
@@ -68,7 +70,7 @@ static partial class Art
 
     // Kinds every customer has (when the kit has any), and the optional ones, drawn by chance (kit.json "chances").
     static readonly string[] KitRequired = { "body", "head", "eyes", "brows", "nose", "mouth", "hair" };
-    static readonly string[] KitOptional = { "hat", "glasses", "lines" };
+    static readonly string[] KitOptional = { "beard", "hat", "glasses", "lines" };
 
     // Part motion, in placeholder units (scaled by s) unless noted. Tuning.
     const float HeadLag = 0.7f;                     // how far (radians of the beat) the head trails the body's bob
@@ -125,14 +127,16 @@ void main() {
                     q.GetProperty("x").GetInt32(), q.GetProperty("y").GetInt32(),
                     q.GetProperty("slots").EnumerateArray().Select(x => x.GetString()!).ToArray());
             string lean = "";
+            bool noHat = false;
             string[] looks = Array.Empty<string>();
             if (tags.ValueKind == JsonValueKind.Object && tags.TryGetProperty(id, out var t))
             {
                 if (t.TryGetProperty("lean", out var l)) lean = l.GetString() ?? "";
+                noHat = t.TryGetProperty("noHat", out _);
                 if (t.TryGetProperty("looks", out var lk)) looks = lk.EnumerateArray().Select(x => x.GetString()!).ToArray();
             }
             if (!byKind.TryGetValue(kind, out var list)) byKind[kind] = list = new();
-            list.Add(new KitPiece(id, kind, parts, lean, looks));
+            list.Add(new KitPiece(id, kind, parts, lean, looks, noHat));
         }
         // A kit needs at least a body and a head to make anyone.
         if (!byKind.ContainsKey("body") || !byKind.ContainsKey("head")) return;
@@ -148,6 +152,7 @@ void main() {
             Shades = set.TryGetProperty("shades", out var sh) ? sh.EnumerateObject().ToDictionary(p => p.Name, p => p.Value.GetString()!) : new(),
             CellW = r.GetProperty("cellW").GetInt32(),
             Pad = r.GetProperty("pad").GetInt32(),
+            Base = set.TryGetProperty("base", out var bs) ? bs.EnumerateArray().Select(x => x.GetString()!).ToArray() : Array.Empty<string>(),
         };
         KitFeetY = r.GetProperty("feetY").GetInt32();
 
@@ -185,11 +190,12 @@ void main() {
         kitPeople.Clear();
     }
 
-    // The base person: the first piece of each required kind that suits anyone (limited pieces only when there is no
+    // The base person: the pieces kit.json names in "base", else the first piece of each required kind that suits anyone (limited pieces only when there is no
     // other), drawn colours, average height, no optional pieces.
     static KitPerson BasePerson()
     {
         var pieces = KitRequired.Where(k => kit!.ByKind.ContainsKey(k)).ToDictionary(k => k, k => kit!.ByKind[k].OrderBy(p => p.Lean != "" || p.Looks.Length > 0).ThenBy(p => p.Id).First());
+        foreach (var id in kit!.Base) if (kit.ByKind.TryGetValue(id.Split('-')[0], out var l) && l.Find(q => q.Id == id) is { } q0) pieces[q0.Kind] = q0;
         var p = new KitPerson { Pieces = pieces, Colours = new(kit!.SlotKeys), Ages = kit.Looks.GetValueOrDefault("unclear", (22, 40)) };
         ApplyShades(p.Colours);
         Measure(p);
@@ -213,6 +219,7 @@ void main() {
         {
             if (!k.ByKind.TryGetValue(kind, out var all)) return null;
             var fit = all.Where(p => (p.Lean == "" || p.Lean == (fem ? "f" : "m")) && (p.Looks.Length == 0 || p.Looks.Contains(look))).ToList();
+            if (fit.Count == 0 && KitOptional.Contains(kind)) return null;
             if (fit.Count == 0) fit = all;
             return fit[rng.Next(fit.Count)];
         }
@@ -222,6 +229,7 @@ void main() {
         foreach (var kind in KitOptional)
         {
             float chance = k.Chances.TryGetValue(kind + "-" + look, out var c) ? c : k.Chances.GetValueOrDefault(kind);
+            if (kind == "hat" && pieces.GetValueOrDefault("hair")?.NoHat == true) continue;
             if (rng.NextDouble() < chance && Pick(kind) is { } p) pieces[kind] = p;
         }
 
@@ -229,6 +237,8 @@ void main() {
         var colours = new Dictionary<string, Color>();
         foreach (var slot in k.SlotKeys.Keys)
             colours[slot] = slot == "hair" ? From(k.HairByLook.GetValueOrDefault(look), slot) : From(k.Colours.GetValueOrDefault(slot), slot);
+        // Shirt and trousers never match, or they run together.
+        while (colours.GetValueOrDefault("trousers").Equals(colours.GetValueOrDefault("shirt"))) colours["trousers"] = From(k.Colours.GetValueOrDefault("trousers"), "trousers");
         ApplyShades(colours);
 
         var person = new KitPerson
@@ -384,6 +394,7 @@ void main() {
         HeadPart(p.Of("hair")?.Part("back"));
         Hand(body?.Part("farHand"), -1, 1.9f);
         Foot(body?.Part("farFoot"), -1);
+        Draw(body?.Part("legs"), p.FeetX, KitFeetY, new Vector2(0, -Bob(0) - Hop(0)), 0, 2 - stretch, stretch);
         Draw(body?.Part("body"), p.FeetX, KitFeetY, new Vector2(0, -Bob(0) - Hop(0)), 0, 2 - stretch, stretch);
         Foot(body?.Part("nearFoot"), 1);
         Hand(body?.Part("nearHand"), 1, 0);
@@ -420,6 +431,7 @@ void main() {
         yield return p.Of("head")?.Part("head");
         yield return p.Of("lines")?.Part("lines");
         yield return p.Of("eyes")?.Mood(mood);
+        yield return p.Of("beard")?.Part("beard");
         yield return p.Of("nose")?.Part("nose");
         yield return p.Of("mouth")?.Mood(mood);
         yield return p.Of("hair")?.Part("front");
@@ -436,7 +448,7 @@ void main() {
         float cx = Math.Clamp(p.HeadX - w / 2, 0, kit!.CellW - w), cy = Math.Max(0, p.HeadTop - p.Height * 0.03f);
         float sc = photo.Width / w;
         var body = p.Of("body");
-        var parts = new[] { p.Of("hair")?.Part("back"), body?.Part("farHand"), body?.Part("farFoot"), body?.Part("body"), body?.Part("nearFoot"), body?.Part("nearHand") }
+        var parts = new[] { p.Of("hair")?.Part("back"), body?.Part("farHand"), body?.Part("farFoot"), body?.Part("legs"), body?.Part("body"), body?.Part("nearFoot"), body?.Part("nearHand") }
             .Concat(HeadParts(p, "calm"));
         foreach (var part in parts)
         {

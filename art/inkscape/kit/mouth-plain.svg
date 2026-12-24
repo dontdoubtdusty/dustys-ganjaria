@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Ganjaria kit piece: mouth-plain. Drawn by make_people.py on the kit's page (422 x 705, feet on y 692). -->
+<svg width="422" height="705" viewBox="0 0 422 705" version="1.1" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns="http://www.w3.org/2000/svg">
+  <g inkscape:groupmode="layer" inkscape:label="Calm" id="layer-1">
+    <path style="fill:#2a2a25" d="M188.30 161.79 L203.71 165.66 L217.62 159.23 L216.54 156.29 L203.17 159.78 L188.82 158.69 Z" />
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="Happy" id="layer-2">
+    <path style="fill:#2a2a25" d="M181.12 151.56 L220.80 147.84 L218.32 157.76 Q215.84 167.68 207.16 171.40 L207.16 171.40 Q198.48 175.12 191.66 170.78 L191.66 170.78 Q184.84 166.44 182.98 159.00 Z" />
+    <path style="fill:#9e3b2e" d="M192.28 169.54 Q189.80 166.44 194.68 165.58 L206.00 163.58 Q210.88 162.72 208.42 167.03 L208.38 167.09 Q205.92 171.40 200.99 171.95 L199.69 172.09 Q194.76 172.64 192.28 169.54 Z" />
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="Cross" id="layer-3">
+    <path style="fill:#2a2a25" d="M188.61 170.08 L203.66 162.40 L218.58 167.75 L220.54 162.65 L203.22 155.60 L186.03 165.28 Z" />
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="Hmm" id="layer-4">
+    <path style="fill:#2a2a25" d="M200.41 163.04 L211.37 159.69 L221.85 159.45 L222.23 156.07 L210.39 153.35 L199.03 159.92 Z" />
+  </g>
+</svg>

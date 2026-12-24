@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.27.0 (2026-12-24)
+- A new cast of customers: seven bodies with their own clothes, new heads, noses, hair, beards, glasses and hats, and bigger heads.
+- Moods show on their faces: eyebrows, eyes and mouths change when they are happy, cross or unsure.
+
+## 0.26.0 (2026-12-24)
+- Tofu test: F7 plays the shop as plain blocks with no sound, to feel whether the game underneath is fun. F7 again asks for a note.
+
 ## 0.25.0 (2026-12-10)
 - The weigh station is a tabletop basketball game: pick a nug, see how much it would add, bend the flick arm and launch it into the bag.
 

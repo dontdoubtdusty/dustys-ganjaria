@@ -86,6 +86,8 @@ in the Start menu. Start the game from that shortcut.
   on the Counter, the exact weight and green band at Weigh, the drop window, heat or notch at Pack, the slide
   and distance to the guide at Label, and time against par everywhere. It is for tuning; play without it, or the game is easier than
   it should be.
+- F7 is the tofu test: the shop as plain blocks, silent, to judge the play without the art. Press F7 again to stop and
+  write a note (Enter saves, Esc skips); notes go to `%APPDATA%\DustysGanjaria\tofu`. Orders still count and save.
 - Every served order and every walkout adds a row to `%APPDATA%\DustysGanjaria\playlog.csv` with all its part
   scores, for tuning. Delete the file to start a fresh log.
 

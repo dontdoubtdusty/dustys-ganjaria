@@ -6,17 +6,24 @@
   "pad": 6,
   "maskShift": 1024,
   "settings": {
-    "about": "Settings for the customer kit (read by tools/Cutter kit, which copies them into resources/sprites/customer-kit.json). Slot colours: shapes filled with exactly one of these are recoloured per customer from the lists below. looks: the three age looks and the ages (years) each can pass for. pieces: per piece file (the base person prefers pieces not limited here) (no .svg), lean m or f (only for that kind of customer, else anyone) and looks (only for those). chances: how often a customer has an optional piece. shades: a slot that is always a shade of another, by the ratio of their two slot colours (skinshade: the nose shade, darker than any skin).",
     "slots": {
       "skin": "#E8C3A0",
       "shirt": "#367E7A",
       "trousers": "#9A948A",
       "hair": "#4D2C17",
       "accent": "#CF9F25",
-      "skinshade": "#A86B3C"
+      "skinshade": "#A86B3C",
+      "shirtshade": "#2A625F",
+      "trousersshade": "#78736B",
+      "hairshade": "#3A2111",
+      "accentshade": "#A17C1D"
     },
     "shades": {
-      "skinshade": "skin"
+      "skinshade": "skin",
+      "shirtshade": "shirt",
+      "trousersshade": "trousers",
+      "hairshade": "hair",
+      "accentshade": "accent"
     },
     "colours": {
       "skin": [
@@ -34,7 +41,6 @@
         "#6E3B55",
         "#9E3B2E",
         "#A8923B",
-        "#383E40",
         "#EDEBE0"
       ],
       "trousers": [
@@ -51,8 +57,7 @@
         "#367E7A",
         "#4F6D8F",
         "#9E3B2E",
-        "#6E3B55",
-        "#383E40"
+        "#6E3B55"
       ]
     },
     "hair": {
@@ -72,9 +77,7 @@
       "old": [
         "#9A948A",
         "#EDEBE0",
-        "#9A948A",
-        "#EDEBE0",
-        "#4D2C17"
+        "#EDEBE0"
       ]
     },
     "looks": {
@@ -92,28 +95,193 @@
       ]
     },
     "chances": {
-      "hat": 0.35,
+      "hat": 0.3,
       "glasses": 0.15,
       "glasses-old": 0.5,
-      "lines": 0.0,
-      "lines-old": 1.0
+      "lines": 0,
+      "lines-old": 1,
+      "beard": 0.4,
+      "beard-old": 0.6,
+      "beard-young": 0
     },
+    "base": [
+      "body-shirt",
+      "head-oval",
+      "eyes-dots",
+      "brows-bars",
+      "nose-wedge",
+      "mouth-plain",
+      "hair-part"
+    ],
     "pieces": {
-      "hair-spiky": {
+      "body-hoodie": {
+        "looks": [
+          "young",
+          "unclear"
+        ]
+      },
+      "body-jacket": {
+        "lean": "f",
+        "looks": [
+          "young",
+          "unclear"
+        ]
+      },
+      "body-cardigan": {
+        "lean": "f",
+        "looks": [
+          "old"
+        ]
+      },
+      "body-blazer": {
+        "lean": "m",
+        "looks": [
+          "old"
+        ]
+      },
+      "body-overalls": {
+        "looks": [
+          "young",
+          "unclear"
+        ]
+      },
+      "body-tee": {
+        "looks": [
+          "young"
+        ]
+      },
+      "body-shirt": {
+        "looks": [
+          "unclear",
+          "old"
+        ],
         "lean": "m"
       },
-      "hair-bob": {
+      "head-heart": {
         "lean": "f"
       },
-      "mouth-basic": {
+      "head-square": {
+        "lean": "m"
+      },
+      "head-long": {
+        "lean": "m"
+      },
+      "eyes-dots": {
+        "lean": "m",
+        "looks": [
+          "unclear",
+          "old"
+        ]
+      },
+      "eyes-big": {
+        "looks": [
+          "young"
+        ]
+      },
+      "eyes-lash": {
+        "lean": "f"
+      },
+      "brows-thin": {
+        "lean": "f"
+      },
+      "brows-bars": {
+        "lean": "m"
+      },
+      "brows-bushy": {
+        "lean": "m",
+        "looks": [
+          "old",
+          "unclear"
+        ]
+      },
+      "mouth-plain": {
         "lean": "m"
       },
       "mouth-lips": {
         "lean": "f"
       },
-      "eyes-big": {
+      "nose-hook": {
+        "lean": "m"
+      },
+      "nose-long": {
+        "lean": "m"
+      },
+      "hair-part": {
+        "lean": "m"
+      },
+      "hair-crop": {
+        "lean": "m"
+      },
+      "hair-afro": {
         "looks": [
-          "young"
+          "young",
+          "unclear"
+        ],
+        "noHat": true
+      },
+      "hair-bun": {
+        "lean": "f",
+        "noHat": true
+      },
+      "hair-long": {
+        "lean": "f",
+        "looks": [
+          "young",
+          "unclear"
+        ]
+      },
+      "hair-set": {
+        "lean": "f",
+        "looks": [
+          "old"
+        ],
+        "noHat": true
+      },
+      "hair-bald": {
+        "lean": "m",
+        "looks": [
+          "old",
+          "unclear"
+        ]
+      },
+      "hair-swoop": {
+        "lean": "f",
+        "looks": [
+          "young",
+          "unclear"
+        ],
+        "noHat": true
+      },
+      "beard-full": {
+        "lean": "m",
+        "looks": [
+          "unclear",
+          "old"
+        ]
+      },
+      "beard-goatee": {
+        "lean": "m",
+        "looks": [
+          "unclear",
+          "old"
+        ]
+      },
+      "beard-tache": {
+        "lean": "m",
+        "looks": [
+          "unclear",
+          "old"
+        ]
+      },
+      "hat-beanie": {
+        "looks": [
+          "young",
+          "unclear"
+        ]
+      },
+      "hat-flat": {
+        "looks": [
+          "old"
         ]
       },
       "lines-crow": {
@@ -125,62 +293,130 @@
   },
   "pieces": [
     {
-      "id": "body-average",
+      "id": "beard-full",
+      "kind": "beard",
+      "parts": [
+        {
+          "name": "beard",
+          "sx": 835,
+          "sy": 1099,
+          "w": 88,
+          "h": 105,
+          "x": 150,
+          "y": 109,
+          "slots": [
+            "skin",
+            "hair"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beard-goatee",
+      "kind": "beard",
+      "parts": [
+        {
+          "name": "beard",
+          "sx": 509,
+          "sy": 1343,
+          "w": 45,
+          "h": 49,
+          "x": 182,
+          "y": 166,
+          "slots": [
+            "hair"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beard-tache",
+      "kind": "beard",
+      "parts": [
+        {
+          "name": "beard",
+          "sx": 714,
+          "sy": 1447,
+          "w": 62,
+          "h": 30,
+          "x": 175,
+          "y": 139,
+          "slots": [
+            "hair"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "body-blazer",
       "kind": "body",
       "parts": [
         {
           "name": "farHand",
-          "sx": 916,
+          "sx": 625,
           "sy": 0,
-          "w": 37,
-          "h": 80,
-          "x": 264,
-          "y": 409,
+          "w": 52,
+          "h": 319,
+          "x": 266,
+          "y": 378,
           "slots": [
             "skin"
           ]
         },
         {
           "name": "farFoot",
-          "sx": 281,
-          "sy": 450,
-          "w": 89,
+          "sx": 605,
+          "sy": 1343,
+          "w": 84,
           "h": 45,
-          "x": 221,
-          "y": 651,
+          "x": 210,
+          "y": 645,
           "slots": []
         },
         {
+          "name": "legs",
+          "sx": 578,
+          "sy": 630,
+          "w": 134,
+          "h": 231,
+          "x": 134,
+          "y": 420,
+          "slots": [
+            "trousers",
+            "trousersshade"
+          ]
+        },
+        {
           "name": "body",
-          "sx": 169,
+          "sx": 677,
           "sy": 0,
-          "w": 202,
-          "h": 449,
-          "x": 104,
-          "y": 198,
+          "w": 247,
+          "h": 277,
+          "x": 79,
+          "y": 197,
           "slots": [
             "shirt",
-            "trousers"
+            "shirtshade"
           ]
         },
         {
           "name": "nearFoot",
-          "sx": 575,
-          "sy": 450,
-          "w": 89,
-          "h": 37,
-          "x": 149,
-          "y": 644,
+          "sx": 689,
+          "sy": 1343,
+          "w": 86,
+          "h": 45,
+          "x": 130,
+          "y": 653,
           "slots": []
         },
         {
           "name": "nearHand",
-          "sx": 953,
-          "sy": 0,
-          "w": 36,
-          "h": 80,
-          "x": 114,
-          "y": 411,
+          "sx": 900,
+          "sy": 1244,
+          "w": 46,
+          "h": 59,
+          "x": 106,
+          "y": 430,
           "slots": [
             "skin"
           ]
@@ -188,125 +424,448 @@
       ]
     },
     {
-      "id": "body-heavy",
+      "id": "body-cardigan",
       "kind": "body",
       "parts": [
         {
           "name": "farHand",
+          "sx": 376,
+          "sy": 1343,
+          "w": 43,
+          "h": 53,
+          "x": 243,
+          "y": 377,
+          "slots": [
+            "skin"
+          ]
+        },
+        {
+          "name": "farFoot",
+          "sx": 820,
+          "sy": 1402,
+          "w": 69,
+          "h": 40,
+          "x": 216,
+          "y": 650,
+          "slots": []
+        },
+        {
+          "name": "legs",
+          "sx": 526,
+          "sy": 355,
+          "w": 172,
+          "h": 259,
+          "x": 118,
+          "y": 398,
+          "slots": [
+            "skin",
+            "trousers",
+            "trousersshade"
+          ]
+        },
+        {
+          "name": "body",
+          "sx": 698,
+          "sy": 355,
+          "w": 258,
+          "h": 257,
+          "x": 67,
+          "y": 201,
+          "slots": [
+            "shirt",
+            "accent",
+            "shirtshade"
+          ]
+        },
+        {
+          "name": "nearFoot",
+          "sx": 889,
+          "sy": 1402,
+          "w": 71,
+          "h": 40,
+          "x": 146,
+          "y": 658,
+          "slots": []
+        },
+        {
+          "name": "nearHand",
+          "sx": 554,
+          "sy": 1343,
+          "w": 51,
+          "h": 47,
+          "x": 173,
+          "y": 388,
+          "slots": [
+            "skin"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "body-hoodie",
+      "kind": "body",
+      "parts": [
+        {
+          "name": "farHand",
+          "sx": 47,
+          "sy": 1343,
+          "w": 46,
+          "h": 58,
+          "x": 271,
+          "y": 408,
+          "slots": [
+            "skin"
+          ]
+        },
+        {
+          "name": "farFoot",
+          "sx": 775,
+          "sy": 1343,
+          "w": 86,
+          "h": 45,
+          "x": 215,
+          "y": 645,
+          "slots": []
+        },
+        {
+          "name": "legs",
+          "sx": 712,
+          "sy": 630,
+          "w": 179,
+          "h": 227,
+          "x": 109,
+          "y": 422,
+          "slots": [
+            "trousers",
+            "trousersshade"
+          ]
+        },
+        {
+          "name": "body",
+          "sx": 225,
+          "sy": 355,
+          "w": 301,
+          "h": 268,
+          "x": 50,
+          "y": 202,
+          "slots": [
+            "shirt",
+            "shirtshade"
+          ]
+        },
+        {
+          "name": "nearFoot",
+          "sx": 861,
+          "sy": 1343,
+          "w": 90,
+          "h": 45,
+          "x": 127,
+          "y": 653,
+          "slots": []
+        },
+        {
+          "name": "nearHand",
+          "sx": 232,
+          "sy": 1343,
+          "w": 48,
+          "h": 55,
+          "x": 125,
+          "y": 403,
+          "slots": [
+            "skin"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "body-jacket",
+      "kind": "body",
+      "parts": [
+        {
+          "name": "farHand",
+          "sx": 280,
+          "sy": 1343,
+          "w": 43,
+          "h": 55,
+          "x": 248,
+          "y": 393,
+          "slots": [
+            "skin"
+          ]
+        },
+        {
+          "name": "farFoot",
           "sx": 0,
-          "sy": 450,
-          "w": 37,
-          "h": 80,
-          "x": 264,
-          "y": 409,
-          "slots": [
-            "skin"
-          ]
-        },
-        {
-          "name": "farFoot",
-          "sx": 370,
-          "sy": 450,
-          "w": 89,
-          "h": 45,
-          "x": 221,
+          "sy": 1447,
+          "w": 73,
+          "h": 40,
+          "x": 226,
           "y": 651,
           "slots": []
         },
         {
-          "name": "body",
-          "sx": 371,
+          "name": "legs",
+          "sx": 433,
           "sy": 0,
-          "w": 212,
-          "h": 449,
-          "x": 93,
-          "y": 198,
+          "w": 192,
+          "h": 323,
+          "x": 112,
+          "y": 334,
+          "slots": [
+            "trousers",
+            "trousersshade"
+          ]
+        },
+        {
+          "name": "body",
+          "sx": 136,
+          "sy": 883,
+          "w": 218,
+          "h": 197,
+          "x": 81,
+          "y": 201,
           "slots": [
             "shirt",
-            "trousers"
+            "shirtshade"
           ]
         },
         {
           "name": "nearFoot",
-          "sx": 664,
-          "sy": 450,
-          "w": 89,
-          "h": 37,
-          "x": 149,
-          "y": 644,
-          "slots": []
-        },
-        {
-          "name": "nearHand",
-          "sx": 37,
-          "sy": 450,
-          "w": 36,
-          "h": 80,
-          "x": 114,
-          "y": 411,
-          "slots": [
-            "skin"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "body-slim",
-      "kind": "body",
-      "parts": [
-        {
-          "name": "farHand",
           "sx": 73,
-          "sy": 450,
-          "w": 37,
-          "h": 80,
-          "x": 242,
-          "y": 405,
+          "sy": 1447,
+          "w": 75,
+          "h": 40,
+          "x": 134,
+          "y": 658,
+          "slots": []
+        },
+        {
+          "name": "nearHand",
+          "sx": 419,
+          "sy": 1343,
+          "w": 44,
+          "h": 51,
+          "x": 140,
+          "y": 384,
+          "slots": [
+            "skin"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "body-overalls",
+      "kind": "body",
+      "parts": [
+        {
+          "name": "farHand",
+          "sx": 93,
+          "sy": 1343,
+          "w": 47,
+          "h": 58,
+          "x": 276,
+          "y": 402,
           "slots": [
             "skin"
           ]
         },
         {
           "name": "farFoot",
-          "sx": 459,
-          "sy": 450,
-          "w": 89,
+          "sx": 0,
+          "sy": 1402,
+          "w": 86,
           "h": 45,
           "x": 221,
-          "y": 651,
+          "y": 645,
           "slots": []
+        },
+        {
+          "name": "legs",
+          "sx": 214,
+          "sy": 0,
+          "w": 219,
+          "h": 351,
+          "x": 93,
+          "y": 297,
+          "slots": [
+            "skin",
+            "trousers",
+            "trousersshade"
+          ]
         },
         {
           "name": "body",
           "sx": 0,
-          "sy": 0,
-          "w": 169,
-          "h": 450,
-          "x": 113,
-          "y": 195,
+          "sy": 355,
+          "w": 225,
+          "h": 275,
+          "x": 84,
+          "y": 201,
           "slots": [
             "shirt",
-            "trousers"
+            "trousers",
+            "shirtshade"
           ]
         },
         {
           "name": "nearFoot",
-          "sx": 753,
-          "sy": 450,
-          "w": 89,
-          "h": 37,
-          "x": 149,
-          "y": 644,
+          "sx": 86,
+          "sy": 1402,
+          "w": 88,
+          "h": 45,
+          "x": 127,
+          "y": 653,
           "slots": []
         },
         {
           "name": "nearHand",
-          "sx": 110,
-          "sy": 450,
-          "w": 36,
-          "h": 80,
-          "x": 114,
-          "y": 407,
+          "sx": 946,
+          "sy": 1244,
+          "w": 46,
+          "h": 59,
+          "x": 87,
+          "y": 406,
+          "slots": [
+            "skin"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "body-shirt",
+      "kind": "body",
+      "parts": [
+        {
+          "name": "farHand",
+          "sx": 140,
+          "sy": 1343,
+          "w": 46,
+          "h": 58,
+          "x": 262,
+          "y": 403,
+          "slots": [
+            "skin"
+          ]
+        },
+        {
+          "name": "farFoot",
+          "sx": 174,
+          "sy": 1402,
+          "w": 88,
+          "h": 45,
+          "x": 216,
+          "y": 645,
+          "slots": []
+        },
+        {
+          "name": "legs",
+          "sx": 0,
+          "sy": 630,
+          "w": 124,
+          "h": 253,
+          "x": 138,
+          "y": 396,
+          "slots": [
+            "trousers",
+            "trousersshade"
+          ]
+        },
+        {
+          "name": "body",
+          "sx": 343,
+          "sy": 630,
+          "w": 235,
+          "h": 233,
+          "x": 75,
+          "y": 193,
+          "slots": [
+            "shirt",
+            "shirtshade"
+          ]
+        },
+        {
+          "name": "nearFoot",
+          "sx": 262,
+          "sy": 1402,
+          "w": 90,
+          "h": 45,
+          "x": 138,
+          "y": 653,
+          "slots": []
+        }
+      ]
+    },
+    {
+      "id": "body-tee",
+      "kind": "body",
+      "parts": [
+        {
+          "name": "farHand",
+          "sx": 0,
+          "sy": 1343,
+          "w": 47,
+          "h": 59,
+          "x": 271,
+          "y": 404,
+          "slots": [
+            "skin"
+          ]
+        },
+        {
+          "name": "farFoot",
+          "sx": 352,
+          "sy": 1402,
+          "w": 92,
+          "h": 45,
+          "x": 219,
+          "y": 645,
+          "slots": []
+        },
+        {
+          "name": "legs",
+          "sx": 0,
+          "sy": 0,
+          "w": 214,
+          "h": 355,
+          "x": 95,
+          "y": 297,
+          "slots": [
+            "skin",
+            "trousers",
+            "trousersshade"
+          ]
+        },
+        {
+          "name": "body",
+          "sx": 124,
+          "sy": 630,
+          "w": 219,
+          "h": 236,
+          "x": 83,
+          "y": 200,
+          "slots": [
+            "shirt",
+            "shirtshade"
+          ]
+        },
+        {
+          "name": "nearFoot",
+          "sx": 444,
+          "sy": 1402,
+          "w": 94,
+          "h": 45,
+          "x": 131,
+          "y": 653,
+          "slots": []
+        },
+        {
+          "name": "nearHand",
+          "sx": 186,
+          "sy": 1343,
+          "w": 46,
+          "h": 58,
+          "x": 91,
+          "y": 409,
           "slots": [
             "skin"
           ]
@@ -318,24 +877,160 @@
       "kind": "brows",
       "parts": [
         {
-          "name": "cross",
-          "sx": 299,
-          "sy": 530,
-          "w": 51,
+          "name": "calm",
+          "sx": 710,
+          "sy": 1487,
+          "w": 64,
           "h": 22,
-          "x": 172,
-          "y": 106,
-          "slots": []
+          "x": 169,
+          "y": 81,
+          "slots": [
+            "hair"
+          ]
+        },
+        {
+          "name": "happy",
+          "sx": 319,
+          "sy": 1487,
+          "w": 64,
+          "h": 24,
+          "x": 169,
+          "y": 72,
+          "slots": [
+            "hair"
+          ]
+        },
+        {
+          "name": "cross",
+          "sx": 830,
+          "sy": 1447,
+          "w": 66,
+          "h": 29,
+          "x": 168,
+          "y": 79,
+          "slots": [
+            "hair"
+          ]
         },
         {
           "name": "hmm",
-          "sx": 350,
-          "sy": 530,
-          "w": 29,
+          "sx": 311,
+          "sy": 1447,
+          "w": 63,
+          "h": 36,
+          "x": 170,
+          "y": 70,
+          "slots": [
+            "hair"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brows-bushy",
+      "kind": "brows",
+      "parts": [
+        {
+          "name": "calm",
+          "sx": 207,
+          "sy": 1487,
+          "w": 66,
+          "h": 25,
+          "x": 168,
+          "y": 79,
+          "slots": [
+            "hair"
+          ]
+        },
+        {
+          "name": "happy",
+          "sx": 896,
+          "sy": 1447,
+          "w": 66,
+          "h": 28,
+          "x": 168,
+          "y": 70,
+          "slots": [
+            "hair"
+          ]
+        },
+        {
+          "name": "cross",
+          "sx": 497,
+          "sy": 1447,
+          "w": 68,
+          "h": 32,
+          "x": 167,
+          "y": 78,
+          "slots": [
+            "hair"
+          ]
+        },
+        {
+          "name": "hmm",
+          "sx": 193,
+          "sy": 1447,
+          "w": 66,
+          "h": 39,
+          "x": 168,
+          "y": 69,
+          "slots": [
+            "hair"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brows-thin",
+      "kind": "brows",
+      "parts": [
+        {
+          "name": "calm",
+          "sx": 0,
+          "sy": 1514,
+          "w": 61,
+          "h": 20,
+          "x": 171,
+          "y": 82,
+          "slots": [
+            "hair"
+          ]
+        },
+        {
+          "name": "happy",
+          "sx": 774,
+          "sy": 1487,
+          "w": 62,
           "h": 22,
-          "x": 194,
-          "y": 106,
-          "slots": []
+          "x": 170,
+          "y": 73,
+          "slots": [
+            "hair"
+          ]
+        },
+        {
+          "name": "cross",
+          "sx": 0,
+          "sy": 1487,
+          "w": 62,
+          "h": 27,
+          "x": 170,
+          "y": 80,
+          "slots": [
+            "hair"
+          ]
+        },
+        {
+          "name": "hmm",
+          "sx": 374,
+          "sy": 1447,
+          "w": 61,
+          "h": 33,
+          "x": 171,
+          "y": 71,
+          "slots": [
+            "hair"
+          ]
         }
       ]
     },
@@ -345,42 +1040,42 @@
       "parts": [
         {
           "name": "calm",
-          "sx": 876,
-          "sy": 450,
-          "w": 44,
-          "h": 25,
+          "sx": 776,
+          "sy": 1447,
+          "w": 54,
+          "h": 30,
           "x": 176,
-          "y": 116,
+          "y": 98,
           "slots": []
         },
         {
           "name": "happy",
-          "sx": 379,
-          "sy": 530,
-          "w": 44,
-          "h": 19,
-          "x": 176,
-          "y": 116,
+          "sx": 383,
+          "sy": 1487,
+          "w": 61,
+          "h": 24,
+          "x": 172,
+          "y": 100,
           "slots": []
         },
         {
           "name": "cross",
-          "sx": 218,
-          "sy": 530,
-          "w": 44,
-          "h": 23,
-          "x": 176,
-          "y": 118,
+          "sx": 444,
+          "sy": 1487,
+          "w": 57,
+          "h": 24,
+          "x": 174,
+          "y": 102,
           "slots": []
         },
         {
           "name": "hmm",
-          "sx": 920,
-          "sy": 450,
-          "w": 44,
-          "h": 24,
-          "x": 176,
-          "y": 116,
+          "sx": 602,
+          "sy": 1447,
+          "w": 53,
+          "h": 31,
+          "x": 180,
+          "y": 100,
           "slots": []
         }
       ]
@@ -391,70 +1086,148 @@
       "parts": [
         {
           "name": "calm",
-          "sx": 964,
-          "sy": 450,
-          "w": 40,
-          "h": 24,
+          "sx": 113,
+          "sy": 1487,
+          "w": 50,
+          "h": 26,
           "x": 178,
-          "y": 115,
+          "y": 100,
           "slots": []
         },
         {
           "name": "happy",
-          "sx": 0,
-          "sy": 530,
-          "w": 40,
+          "sx": 501,
+          "sy": 1487,
+          "w": 61,
           "h": 24,
-          "x": 178,
-          "y": 115,
+          "x": 172,
+          "y": 100,
           "slots": []
         },
         {
           "name": "cross",
-          "sx": 40,
-          "sy": 530,
-          "w": 40,
-          "h": 24,
-          "x": 178,
-          "y": 115,
+          "sx": 836,
+          "sy": 1487,
+          "w": 54,
+          "h": 22,
+          "x": 176,
+          "y": 102,
           "slots": []
         },
         {
           "name": "hmm",
-          "sx": 80,
-          "sy": 530,
-          "w": 40,
-          "h": 24,
-          "x": 178,
-          "y": 115,
+          "sx": 62,
+          "sy": 1487,
+          "w": 51,
+          "h": 27,
+          "x": 181,
+          "y": 102,
           "slots": []
         }
       ]
     },
     {
-      "id": "hair-bob",
+      "id": "eyes-lash",
+      "kind": "eyes",
+      "parts": [
+        {
+          "name": "calm",
+          "sx": 655,
+          "sy": 1447,
+          "w": 59,
+          "h": 31,
+          "x": 170,
+          "y": 96,
+          "slots": []
+        },
+        {
+          "name": "happy",
+          "sx": 562,
+          "sy": 1487,
+          "w": 61,
+          "h": 24,
+          "x": 172,
+          "y": 100,
+          "slots": []
+        },
+        {
+          "name": "cross",
+          "sx": 623,
+          "sy": 1487,
+          "w": 54,
+          "h": 23,
+          "x": 176,
+          "y": 102,
+          "slots": []
+        },
+        {
+          "name": "hmm",
+          "sx": 435,
+          "sy": 1447,
+          "w": 62,
+          "h": 33,
+          "x": 170,
+          "y": 96,
+          "slots": []
+        }
+      ]
+    },
+    {
+      "id": "glasses-round",
+      "kind": "glasses",
+      "parts": [
+        {
+          "name": "glasses",
+          "sx": 585,
+          "sy": 1402,
+          "w": 91,
+          "h": 43,
+          "x": 149,
+          "y": 94,
+          "slots": []
+        }
+      ]
+    },
+    {
+      "id": "glasses-square",
+      "kind": "glasses",
+      "parts": [
+        {
+          "name": "glasses",
+          "sx": 676,
+          "sy": 1402,
+          "w": 90,
+          "h": 41,
+          "x": 149,
+          "y": 95,
+          "slots": []
+        }
+      ]
+    },
+    {
+      "id": "hair-afro",
       "kind": "hair",
       "parts": [
         {
           "name": "back",
-          "sx": 785,
-          "sy": 0,
-          "w": 43,
-          "h": 105,
-          "x": 131,
-          "y": 89,
+          "sx": 484,
+          "sy": 883,
+          "w": 177,
+          "h": 167,
+          "x": 95,
+          "y": 10,
           "slots": [
             "hair"
           ]
         },
         {
           "name": "front",
-          "sx": 682,
-          "sy": 0,
-          "w": 103,
-          "h": 115,
-          "x": 132,
-          "y": 66,
+          "sx": 608,
+          "sy": 1099,
+          "w": 153,
+          "h": 121,
+          "x": 105,
+          "y": 11,
           "slots": [
             "hair"
           ]
@@ -462,19 +1235,184 @@
       ]
     },
     {
-      "id": "hair-spiky",
+      "id": "hair-bald",
       "kind": "hair",
       "parts": [
         {
           "name": "front",
-          "sx": 828,
-          "sy": 0,
-          "w": 88,
-          "h": 91,
-          "x": 148,
-          "y": 67,
+          "sx": 636,
+          "sy": 1244,
+          "w": 42,
+          "h": 67,
+          "x": 128,
+          "y": 77,
           "slots": [
             "hair"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hair-bun",
+      "kind": "hair",
+      "parts": [
+        {
+          "name": "back",
+          "sx": 830,
+          "sy": 1244,
+          "w": 70,
+          "h": 65,
+          "x": 84,
+          "y": 51,
+          "slots": [
+            "hair",
+            "hairshade"
+          ]
+        },
+        {
+          "name": "front",
+          "sx": 243,
+          "sy": 1244,
+          "w": 115,
+          "h": 89,
+          "x": 130,
+          "y": 31,
+          "slots": [
+            "hair"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hair-crop",
+      "kind": "hair",
+      "parts": [
+        {
+          "name": "front",
+          "sx": 358,
+          "sy": 1244,
+          "w": 109,
+          "h": 85,
+          "x": 134,
+          "y": 35,
+          "slots": [
+            "hair"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hair-long",
+      "kind": "hair",
+      "parts": [
+        {
+          "name": "back",
+          "sx": 0,
+          "sy": 883,
+          "w": 136,
+          "h": 216,
+          "x": 99,
+          "y": 50,
+          "slots": [
+            "hairshade"
+          ]
+        },
+        {
+          "name": "front",
+          "sx": 354,
+          "sy": 883,
+          "w": 130,
+          "h": 172,
+          "x": 120,
+          "y": 28,
+          "slots": [
+            "hair"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hair-part",
+      "kind": "hair",
+      "parts": [
+        {
+          "name": "front",
+          "sx": 0,
+          "sy": 1244,
+          "w": 114,
+          "h": 99,
+          "x": 131,
+          "y": 28,
+          "slots": [
+            "hair"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hair-set",
+      "kind": "hair",
+      "parts": [
+        {
+          "name": "front",
+          "sx": 472,
+          "sy": 1099,
+          "w": 136,
+          "h": 129,
+          "x": 107,
+          "y": 22,
+          "slots": [
+            "hair",
+            "hairshade"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hair-swoop",
+      "kind": "hair",
+      "parts": [
+        {
+          "name": "back",
+          "sx": 661,
+          "sy": 883,
+          "w": 86,
+          "h": 152,
+          "x": 121,
+          "y": 52,
+          "slots": [
+            "hairshade"
+          ]
+        },
+        {
+          "name": "front",
+          "sx": 0,
+          "sy": 1099,
+          "w": 133,
+          "h": 145,
+          "x": 123,
+          "y": 27,
+          "slots": [
+            "hair"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hat-beanie",
+      "kind": "hat",
+      "parts": [
+        {
+          "name": "hat",
+          "sx": 114,
+          "sy": 1244,
+          "w": 129,
+          "h": 90,
+          "x": 123,
+          "y": 5,
+          "slots": [
+            "accent",
+            "accentshade"
           ]
         }
       ]
@@ -485,14 +1423,72 @@
       "parts": [
         {
           "name": "hat",
-          "sx": 146,
-          "sy": 450,
-          "w": 135,
-          "h": 54,
-          "x": 130,
-          "y": 57,
+          "sx": 467,
+          "sy": 1244,
+          "w": 169,
+          "h": 70,
+          "x": 123,
+          "y": 20,
           "slots": [
-            "accent"
+            "accent",
+            "accentshade"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hat-flat",
+      "kind": "hat",
+      "parts": [
+        {
+          "name": "hat",
+          "sx": 678,
+          "sy": 1244,
+          "w": 152,
+          "h": 67,
+          "x": 118,
+          "y": 23,
+          "slots": [
+            "accent",
+            "accentshade"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "head-heart",
+      "kind": "head",
+      "parts": [
+        {
+          "name": "head",
+          "sx": 361,
+          "sy": 1099,
+          "w": 111,
+          "h": 138,
+          "x": 130,
+          "y": 56,
+          "slots": [
+            "skin",
+            "skinshade"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "head-long",
+      "kind": "head",
+      "parts": [
+        {
+          "name": "head",
+          "sx": 855,
+          "sy": 883,
+          "w": 104,
+          "h": 151,
+          "x": 134,
+          "y": 46,
+          "slots": [
+            "skin",
+            "skinshade"
           ]
         }
       ]
@@ -503,14 +1499,53 @@
       "parts": [
         {
           "name": "head",
-          "sx": 583,
-          "sy": 0,
-          "w": 99,
-          "h": 122,
+          "sx": 747,
+          "sy": 883,
+          "w": 108,
+          "h": 152,
           "x": 132,
-          "y": 71,
+          "y": 42,
           "slots": [
-            "skin"
+            "skin",
+            "skinshade"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "head-round",
+      "kind": "head",
+      "parts": [
+        {
+          "name": "head",
+          "sx": 242,
+          "sy": 1099,
+          "w": 119,
+          "h": 142,
+          "x": 122,
+          "y": 50,
+          "slots": [
+            "skin",
+            "skinshade"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "head-square",
+      "kind": "head",
+      "parts": [
+        {
+          "name": "head",
+          "sx": 133,
+          "sy": 1099,
+          "w": 109,
+          "h": 144,
+          "x": 132,
+          "y": 50,
+          "slots": [
+            "skin",
+            "skinshade"
           ]
         }
       ]
@@ -521,61 +1556,15 @@
       "parts": [
         {
           "name": "lines",
-          "sx": 548,
-          "sy": 450,
-          "w": 27,
-          "h": 43,
-          "x": 164,
-          "y": 120,
+          "sx": 761,
+          "sy": 1099,
+          "w": 74,
+          "h": 107,
+          "x": 151,
+          "y": 70,
           "slots": [
             "skinshade"
           ]
-        }
-      ]
-    },
-    {
-      "id": "mouth-basic",
-      "kind": "mouth",
-      "parts": [
-        {
-          "name": "calm",
-          "sx": 423,
-          "sy": 530,
-          "w": 47,
-          "h": 19,
-          "x": 169,
-          "y": 152,
-          "slots": []
-        },
-        {
-          "name": "happy",
-          "sx": 120,
-          "sy": 530,
-          "w": 49,
-          "h": 24,
-          "x": 168,
-          "y": 152,
-          "slots": []
-        },
-        {
-          "name": "cross",
-          "sx": 470,
-          "sy": 530,
-          "w": 47,
-          "h": 19,
-          "x": 169,
-          "y": 152,
-          "slots": []
-        },
-        {
-          "name": "hmm",
-          "sx": 262,
-          "sy": 530,
-          "w": 37,
-          "h": 23,
-          "x": 165,
-          "y": 150,
-          "slots": []
         }
       ]
     },
@@ -585,33 +1574,161 @@
       "parts": [
         {
           "name": "calm",
-          "sx": 517,
-          "sy": 530,
-          "w": 47,
-          "h": 19,
-          "x": 169,
-          "y": 152,
+          "sx": 163,
+          "sy": 1487,
+          "w": 44,
+          "h": 26,
+          "x": 182,
+          "y": 146,
           "slots": []
         },
         {
           "name": "happy",
-          "sx": 169,
-          "sy": 530,
-          "w": 49,
-          "h": 24,
-          "x": 168,
-          "y": 152,
+          "sx": 766,
+          "sy": 1402,
+          "w": 54,
+          "h": 41,
+          "x": 175,
+          "y": 140,
           "slots": []
         },
         {
           "name": "cross",
-          "sx": 564,
-          "sy": 530,
-          "w": 47,
-          "h": 19,
-          "x": 169,
-          "y": 152,
+          "sx": 273,
+          "sy": 1487,
+          "w": 46,
+          "h": 25,
+          "x": 180,
+          "y": 149,
           "slots": []
+        },
+        {
+          "name": "hmm",
+          "sx": 677,
+          "sy": 1487,
+          "w": 33,
+          "h": 23,
+          "x": 195,
+          "y": 148,
+          "slots": []
+        }
+      ]
+    },
+    {
+      "id": "mouth-plain",
+      "kind": "mouth",
+      "parts": [
+        {
+          "name": "calm",
+          "sx": 890,
+          "sy": 1487,
+          "w": 42,
+          "h": 22,
+          "x": 182,
+          "y": 150,
+          "slots": []
+        },
+        {
+          "name": "happy",
+          "sx": 259,
+          "sy": 1447,
+          "w": 52,
+          "h": 39,
+          "x": 175,
+          "y": 141,
+          "slots": []
+        },
+        {
+          "name": "cross",
+          "sx": 962,
+          "sy": 1447,
+          "w": 47,
+          "h": 28,
+          "x": 180,
+          "y": 149,
+          "slots": []
+        },
+        {
+          "name": "hmm",
+          "sx": 932,
+          "sy": 1487,
+          "w": 36,
+          "h": 22,
+          "x": 193,
+          "y": 147,
+          "slots": []
+        }
+      ]
+    },
+    {
+      "id": "nose-broad",
+      "kind": "nose",
+      "parts": [
+        {
+          "name": "nose",
+          "sx": 538,
+          "sy": 1402,
+          "w": 47,
+          "h": 45,
+          "x": 203,
+          "y": 112,
+          "slots": [
+            "skinshade"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nose-button",
+      "kind": "nose",
+      "parts": [
+        {
+          "name": "nose",
+          "sx": 565,
+          "sy": 1447,
+          "w": 37,
+          "h": 32,
+          "x": 211,
+          "y": 122,
+          "slots": [
+            "skinshade"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nose-hook",
+      "kind": "nose",
+      "parts": [
+        {
+          "name": "nose",
+          "sx": 463,
+          "sy": 1343,
+          "w": 46,
+          "h": 50,
+          "x": 208,
+          "y": 104,
+          "slots": [
+            "skinshade"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nose-long",
+      "kind": "nose",
+      "parts": [
+        {
+          "name": "nose",
+          "sx": 323,
+          "sy": 1343,
+          "w": 53,
+          "h": 54,
+          "x": 209,
+          "y": 107,
+          "slots": [
+            "skinshade"
+          ]
         }
       ]
     },
@@ -621,12 +1738,12 @@
       "parts": [
         {
           "name": "nose",
-          "sx": 842,
-          "sy": 450,
-          "w": 34,
-          "h": 30,
-          "x": 200,
-          "y": 130,
+          "sx": 148,
+          "sy": 1447,
+          "w": 45,
+          "h": 40,
+          "x": 208,
+          "y": 114,
           "slots": [
             "skinshade"
           ]

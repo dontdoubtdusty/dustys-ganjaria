@@ -10,8 +10,12 @@ static partial class Art
     // Draws the board the label rolls hang on, with its title.
     public static void DrawLabelRack(Rectangle r)
     {
-        Raylib.DrawRectangleRounded(r, 0.06f, 8, new Color(84, 64, 50, 255));
-        Raylib.DrawRectangleRoundedLinesEx(r, 0.06f, 8, 3, WoodLight);
+        if (Tofu.On) Tofu.Block(r, Tofu.Wall);
+        else
+        {
+            Raylib.DrawRectangleRounded(r, 0.06f, 8, new Color(84, 64, 50, 255));
+            Raylib.DrawRectangleRoundedLinesEx(r, 0.06f, 8, 3, WoodLight);
+        }
         LabelCentered("LABELS", r.X + r.Width / 2, r.Y - 34, 28, Faint);
     }
 
@@ -19,6 +23,7 @@ static partial class Art
     // the next label's free end poking out to the left along the bottom, and the strain's name under it. hover rings it.
     public static void DrawLabelRoll(Vector2 c, float r, float tailLen, float tailH, Strain s, bool hover)
     {
+        if (Tofu.On) { TofuLabelRoll(c, r, tailLen, tailH, s, hover); return; }
         var tail = new Rectangle(c.X - r - tailLen, c.Y + r - tailH, tailLen + r, tailH);
         Raylib.DrawRectangleRec(new Rectangle(tail.X + 2, tail.Y + 3, tail.Width, tail.Height), new Color(0, 0, 0, 60));
         Raylib.DrawRectangleRec(tail, Paper);
@@ -107,6 +112,7 @@ static partial class Art
     // Draws a thumb and finger pinching the top edge of a held label at a point, the hand above it.
     public static void DrawPinchHand(Vector2 at)
     {
+        if (Tofu.On) { TofuHand(at + new Vector2(0, -8), 18); return; }
         Raylib.DrawCircleV(at + new Vector2(0, -18), 15, HandLine);
         Raylib.DrawCircleV(at + new Vector2(0, -18), 12.5f, Skin);
         foreach (float x in new[] { -6f, 6f })
@@ -121,6 +127,7 @@ static partial class Art
     public static void DrawSlapHand(Vector2 palm, float scale, float alpha)
     {
         if (alpha <= 0) return;
+        if (Tofu.On) { TofuHand(palm, 50 * scale, Math.Clamp(alpha, 0f, 1f)); return; }
         float s = scale;
         // Fingers and thumb as (base, tip, width) in palm units.
         var digits = new (Vector2 Base, Vector2 Tip, float W)[]

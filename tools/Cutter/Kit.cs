@@ -22,7 +22,7 @@ static partial class Cutter
     {
         ["body"] = new[]
         {
-            ("farHand", new[] { "Far hand" }), ("farFoot", new[] { "Far foot" }), ("body", new[] { "Legs", "Body", "Arms" }),
+            ("farHand", new[] { "Far hand" }), ("farFoot", new[] { "Far foot" }), ("legs", new[] { "Legs" }), ("body", new[] { "Body", "Arms" }),
             ("nearFoot", new[] { "Near foot" }), ("nearHand", new[] { "Near hand" }),
         },
         ["head"] = new[] { ("head", new[] { "Head" }) },
@@ -30,6 +30,7 @@ static partial class Cutter
         ["eyes"] = Moods(), ["brows"] = Moods(), ["mouth"] = Moods(),
         ["nose"] = new[] { ("nose", new[] { "Nose" }) },
         ["lines"] = new[] { ("lines", new[] { "Lines" }) },
+        ["beard"] = new[] { ("beard", new[] { "Beard" }) },
         ["hat"] = new[] { ("hat", new[] { "Hat" }) },
         ["glasses"] = new[] { ("glasses", new[] { "Glasses" }) },
     };
@@ -130,12 +131,13 @@ static partial class Cutter
         };
         File.WriteAllText(Path.Combine(outDir, "customer-kit.json"), JsonSerializer.Serialize(json, new JsonSerializerOptions { WriteIndented = true }));
 
-        // The base person: the first piece of each kind that suits anyone (kit.json "pieces" limits the rest), calm,
+        // The base person: the pieces kit.json names in "base", else the first piece of each kind that suits anyone (kit.json "pieces" limits the rest), calm,
         // drawn colours, see-through around them.
         var page = new int[PageW * PageH];
         var limited = settings.RootElement.TryGetProperty("pieces", out var lim) ? lim.EnumerateObject().Select(p => p.Name).ToHashSet() : new HashSet<string>();
-        string FirstOf(string kind) => all.Where(p => p.Kind == kind).Select(p => p.Piece).Distinct().OrderBy(n => limited.Contains(n)).ThenBy(n => n).FirstOrDefault() ?? "";
-        var order = new[] { ("hair", "back"), ("body", "farHand"), ("body", "farFoot"), ("body", "body"), ("body", "nearFoot"), ("body", "nearHand"),
+        var named = settings.RootElement.TryGetProperty("base", out var bs) ? bs.EnumerateArray().Select(x => x.GetString()!).ToArray() : Array.Empty<string>();
+        string FirstOf(string kind) => named.FirstOrDefault(n => n.StartsWith(kind + "-")) ?? all.Where(p => p.Kind == kind).Select(p => p.Piece).Distinct().OrderBy(n => limited.Contains(n)).ThenBy(n => n).FirstOrDefault() ?? "";
+        var order = new[] { ("hair", "back"), ("body", "farHand"), ("body", "farFoot"), ("body", "legs"), ("body", "body"), ("body", "nearFoot"), ("body", "nearHand"),
                             ("head", "head"), ("eyes", "calm"), ("nose", "nose"), ("mouth", "calm"), ("hair", "front"), ("brows", "calm") };
         foreach (var (kind, part) in order)
             if (all.FirstOrDefault(p => p.Piece == FirstOf(kind) && p.Part == part) is { } q) Over(page, q);

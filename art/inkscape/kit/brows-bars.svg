@@ -1,65 +1,20 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!-- Ganjaria kit piece: brows-bars. Same page as every piece (422 x 705, feet on y 692): draw it where it belongs on the
-     faint base person underneath. Slot colours get recoloured per customer (see GUIDE.md). -->
-<svg width="422" height="705" viewBox="0 0 422 705" version="1.1" id="svg1"
-   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
-   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
-   xmlns:xlink="http://www.w3.org/1999/xlink"
-   xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg">
-  <title id="title1">brows-bars</title>
-  <sodipodi:namedview pagecolor="#5a5f61" inkscape:pagecheckerboard="true" inkscape:document-units="px" id="namedview1"
-     showguides="true" inkscape:zoom="1.2" inkscape:window-maximized="1">
-    <sodipodi:guide position="0,13" orientation="0,1" inkscape:label="ground line (feet)" inkscape:color="rgb(194,86,40)" id="guide1" />
-  </sodipodi:namedview>
-  <defs id="defs1" />
-  <g inkscape:groupmode="layer" inkscape:label="Reference" id="layer-reference" sodipodi:insensitive="true" opacity="0.35">
-    <image id="reference" x="0" y="0" width="422" height="705" xlink:href="../preview/base.png" preserveAspectRatio="none" />
+<!-- Ganjaria kit piece: brows-bars. Drawn by make_people.py on the kit's page (422 x 705, feet on y 692). -->
+<svg width="422" height="705" viewBox="0 0 422 705" version="1.1" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns="http://www.w3.org/2000/svg">
+  <g inkscape:groupmode="layer" inkscape:label="Calm" id="layer-1">
+    <path style="fill:#4d2c17" d="M176.49 96.24 L198.89 94.50 L198.07 87.10 L175.83 90.32 Z" />
+    <path style="fill:#4d2c17" d="M207.87 94.48 L225.34 96.23 L226.18 90.33 L208.93 87.12 Z" />
   </g>
-  <g inkscape:groupmode="layer" inkscape:label="Calm" id="layer-16">
+  <g inkscape:groupmode="layer" inkscape:label="Happy" id="layer-2">
+    <path style="fill:#4d2c17" d="M176.81 89.99 L199.29 85.75 L197.67 78.49 L175.51 84.17 Z" />
+    <path style="fill:#4d2c17" d="M207.38 85.70 L224.94 89.94 L226.58 84.22 L209.42 78.54 Z" />
   </g>
-  <g inkscape:groupmode="layer" inkscape:label="Happy" id="layer-17" style="display:none">
+  <g inkscape:groupmode="layer" inkscape:label="Cross" id="layer-3">
+    <path style="fill:#4d2c17" d="M174.95 91.04 L196.97 101.64 L199.99 94.84 L177.37 85.60 Z" />
+    <path style="fill:#4d2c17" d="M210.25 101.47 L227.24 90.90 L224.28 85.74 L206.55 95.01 Z" />
   </g>
-  <g inkscape:groupmode="layer" inkscape:label="Cross" id="layer-18" style="display:none">
-    <rect
-       style="fill:#2a2a25;stroke-width:0.663065"
-       id="rect23"
-       width="14.867851"
-       height="6.1220565"
-       x="192.45863"
-       y="88.594917"
-       transform="rotate(7.5632855)"
-       inkscape:label="eyebrow-angry-r" />
-    <rect
-       style="display:inline;fill:#2a2a25;stroke-width:0.663065"
-       id="rect23-9"
-       width="14.867851"
-       height="6.1220565"
-       x="178.93645"
-       y="146.65225"
-       transform="rotate(-9.4557657)"
-       inkscape:label="eyebrow-angry-l" />
-  </g>
-  <g inkscape:groupmode="layer" inkscape:label="Hmm" id="layer-19" style="display:none">
-    <rect
-       style="display:none;fill:#2a2a25;stroke-width:0.663065"
-       id="rect23-6"
-       width="14.867851"
-       height="6.1220565"
-       x="192.45863"
-       y="88.594917"
-       transform="rotate(7.5632855)"
-       inkscape:label="eyebrow-angry-r" />
-    <rect
-       style="display:inline;fill:#2a2a25;stroke-width:0.663065"
-       id="rect23-9-3"
-       width="14.867851"
-       height="6.1220565"
-       x="178.93645"
-       y="146.65225"
-       transform="rotate(-9.4557657)"
-       inkscape:label="eyebrow-angry-l" />
-  </g>
-  <g inkscape:groupmode="layer" inkscape:label="Guide" id="layer-guide" sodipodi:insensitive="true">
-    <rect id="face-spot" x="168" y="104" width="66" height="70" fill="none" stroke="#c25628" stroke-width="1" stroke-dasharray="4,3" />
+  <g inkscape:groupmode="layer" inkscape:label="Hmm" id="layer-4">
+    <path style="fill:#4d2c17" d="M176.16 98.74 L198.48 99.48 L198.48 92.04 L176.16 92.78 Z" />
+    <path style="fill:#4d2c17" d="M209.18 87.00 L226.38 82.55 L225.14 76.73 L207.62 79.72 Z" />
   </g>
 </svg>

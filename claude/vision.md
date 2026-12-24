@@ -202,6 +202,11 @@ live on the Design tab (areas section) of `claude/design-doc.html` (data block, 
 this file, `gdd.md`, `style-guide.md` and the session log, not from play: the owner corrects any of them. A build that
 moves an area updates its entry there.
 
+## New cast (owner, 2026-12-24: built in 0.27.0)
+- The owner asked for better people, made the way the Birb Cube birds were (drawn by script, checked for fit, mockups before the game), and picked version C of three: a new cast with heads about a quarter larger than the approved line-ups.
+- This replaces the 2026-11-28 plan that the owner draws the pieces; theirs stay in `art/inkscape/kit-drawn/`.
+- New against the style guide: a darker shade for far limbs and folds, a white strip of teeth in the happy lips mouth, more clothing detail, larger heads.
+
 ## Open questions
 - **Label station needs work** (owner, 2026-12-24, after playing it: "it's....meh. Not the most amazing thing"). What falls flat is not said yet; ask before redesigning.
 - Weigh basketball, owner's playtest of 0.25.0 (2026-12-10): workable as it is, but filling a bag takes too many nugs, so by the time one bag is done there is a line out the door. Needs balancing (how is not decided yet).

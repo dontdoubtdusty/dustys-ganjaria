@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Ganjaria kit piece: beard-full. Drawn by make_people.py on the kit's page (422 x 705, feet on y 692). -->
+<svg width="422" height="705" viewBox="0 0 422 705" version="1.1" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns="http://www.w3.org/2000/svg">
+  <g inkscape:groupmode="layer" inkscape:label="Beard" id="layer-1">
+    <path style="fill:#4d2c17" d="M156.32 115.60 L166.24 142.88 L186.08 147.84 L223.28 144.12 L231.96 137.92 L231.20 165.21 Q230.72 182.56 219.04 195.41 L217.60 196.99 Q205.92 209.84 191.04 207.36 L191.04 207.36 Q176.16 204.88 167.99 189.56 L162.16 178.62 Q156.32 167.68 156.32 155.28 Z" />
+    <path style="fill:#e8c3a0" d="M189.58 158.86 Q188.56 155.28 192.27 154.97 L214.61 153.11 Q218.32 152.80 217.59 156.45 L216.06 164.10 Q214.60 171.40 207.17 171.84 L200.95 172.20 Q193.52 172.64 191.48 165.49 Z" />
+  </g>
+</svg>

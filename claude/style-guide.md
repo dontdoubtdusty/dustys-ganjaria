@@ -17,7 +17,7 @@ These are the rules to copy, read straight off the drawing.
 - **Mitten hands.** Ovals, no fingers. A hand in a pocket is no hand.
 - **The nose breaks the outline.** A wedge that pokes out past the face toward the direction the person faces. It is the most characterful shape on the face; vary it per nose piece (wedge, hook, button, long).
 - **One detail line between big areas.** The belt is a thin dark bar, slightly tilted. Use one such line where two large shapes meet (collar, cuff, hem), not more.
-- **Long and narrow.** The head is about a fifth of the height, legs are about a third, shoulders are not much wider than the hips. Keep new bodies in that family: heavier or slimmer, never chibi or heroic.
+- **Long and narrow.** The head is about a quarter larger than in the approved line-ups (owner's pick, 2026-12-24), legs are about a third, shoulders are not much wider than the hips. Keep new bodies in that family: heavier or slimmer, never chibi or heroic.
 - **Casual three-quarter pose.** Turned toward the right, weight a little off centre, feet in a loose half-step, arms a little away from the body. Nobody stands at attention.
 - **Hair as a hard shape.** A flat cap of colour with a cut edge (the zigzag fringe), not strands.
 
@@ -54,7 +54,7 @@ Every fill comes from these 19 colours (`art/inkscape/ganjaria.gpl`). Do not inv
 - The face is tiny in the game. Eyes are dots, brows are short bars, the mouth is at least 4 px tall at drawing size.
 - Every head shares one face spot (marked on the template), so any eyes, nose and mouth fit any head.
 - Moods are face swaps, not new heads: **calm** (flat mouth), **happy** (mouth up, brows up), **cross** (brows angled in, mouth down; the current cross mouth is still flat and needs redrawing), **hmm** (one brow up, mouth off to one side). The mouth carries most of a mood; brows carry the rest.
-- Faces read best with nothing else moving on them: no cheeks, no blush, no teeth.
+- Faces read best with nothing else moving on them: no cheeks, no blush. Teeth only as one plain white strip in the happy lips mouth (since 0.27.0).
 
 ## 5. Ages at a glance
 The ID check depends on telling ages apart at line size, so age is a shape language, not a detail.
@@ -96,7 +96,7 @@ The shop, stations and interface are still placeholder colours from before the m
 ## 11. Do not
 - Outlines, gradients, blur, drop shadows, glow on characters.
 - Freehand wobbly curves; rounded corners on clothes.
-- Fingers, teeth, detailed hair strands, noses that sit inside the face.
+- Fingers, separate teeth, detailed hair strands, noses that sit inside the face.
 - Colours outside the palette, or a slot colour used where it should not recolour.
 - Anything from another game, brand logos, real product names or label text.
 - Stiff, front-facing, at-attention poses.

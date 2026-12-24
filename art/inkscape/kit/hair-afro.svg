@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Ganjaria kit piece: hair-afro. Drawn by make_people.py on the kit's page (422 x 705, feet on y 692). -->
+<svg width="422" height="705" viewBox="0 0 422 705" version="1.1" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns="http://www.w3.org/2000/svg">
+  <g inkscape:groupmode="layer" inkscape:label="Hair back" id="layer-1">
+    <path style="fill:#4d2c17" d="M265.44 93.28 C265.44 135.74 228.80 170.16 183.60 170.16 C138.40 170.16 101.76 135.74 101.76 93.28 C101.76 50.82 138.40 16.40 183.60 16.40 C228.80 16.40 265.44 50.82 265.44 93.28 Z" />
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="Hair" id="layer-2">
+    <path style="fill:#4d2c17" d="M141.44 123.04 Q119.12 120.56 112.92 94.52 L112.92 94.52 Q106.72 68.48 129.04 43.68 L129.04 43.68 Q151.36 18.88 184.84 17.64 L184.84 17.64 Q218.32 16.40 238.16 42.44 L242.97 48.75 Q258.00 68.48 246.84 77.16 L235.68 85.84 L171.20 78.40 L163.76 125.52 Z" />
+  </g>
+</svg>

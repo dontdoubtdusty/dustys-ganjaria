@@ -160,9 +160,14 @@ void main() {
         Raylib.SetShaderValueV(nugShader, locStops, RampFor(strain), ShaderUniformDataType.Vec3, 6);
         var hair = strain.Hair;
         Raylib.SetShaderValue(nugShader, locAccent, new Vector3(hair.R / 255f, hair.G / 255f, hair.B / 255f), ShaderUniformDataType.Vec3);
-        Raylib.BeginShaderMode(nugShader);
-        Raylib.DrawTexturePro(shake.Texture, src, new Rectangle(at.X - size / 2, at.Y - size / 2, size, size), Vector2.Zero, 0, Color.White);
-        Raylib.EndShaderMode();
+        if (Tofu.On)
+            Raylib.DrawRectangleRec(new Rectangle(at.X - size / 2, at.Y - size * 0.19f, size, size * 0.38f), strain.Shades[strain.Shades.Length / 2]);
+        else
+        {
+            Raylib.BeginShaderMode(nugShader);
+            Raylib.DrawTexturePro(shake.Texture, src, new Rectangle(at.X - size / 2, at.Y - size / 2, size, size), Vector2.Zero, 0, Color.White);
+            Raylib.EndShaderMode();
+        }
         var red = new Color(200, 50, 40, 255);
         Raylib.DrawRing(at, size * 0.5f, size * 0.5f + 3, 0, 360, 32, red);
         Raylib.DrawLineEx(at + new Vector2(-size * 0.36f, size * 0.36f), at + new Vector2(size * 0.36f, -size * 0.36f), 3, red);

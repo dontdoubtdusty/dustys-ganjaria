@@ -707,14 +707,14 @@ sealed partial class WeighStation
                       0, Scoring.ExactWithin);
         // The bin shakes side to side for a moment after a bag lands in it (drawing only; its walls stay put).
         var bin = BinRect;
-        bin.X += MathF.Sin(clock * 45f) * binWobble * 5f;
+        if (!Tofu.On) bin.X += MathF.Sin(clock * 45f) * binWobble * 5f;
         Art.DrawBinBack(bin, phase == Phase.Ship);
 
         Art.DrawBagBack(bag.Rect);
         foreach (var bud in bagBuds) Art.DrawBud(bud, false, false);
         bool zipHot = drag == Drag.Zip || (drag == Drag.None && phase == Phase.Seal && Vector2.Distance(mouse, bag.ZipPoint) <= ZipGrabRadius);
         float shake = Math.Clamp((zipDanger - ZipShakeFrom) / (1f - ZipShakeFrom), 0f, 1f);
-        var jitter = new Vector2(MathF.Sin(clock * 90f), MathF.Cos(clock * 77f)) * shake * 4f;
+        var jitter = new Vector2(MathF.Sin(clock * 90f), MathF.Cos(clock * 77f)) * shake * (Tofu.On ? 0f : 4f);
         Art.DrawBagFront(bag.Rect, bag.Zip, bag.Sealed, zipHot, shake, jitter, ZipToothGap);
         Art.DrawBinFront(bin);
 

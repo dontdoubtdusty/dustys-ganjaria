@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Ganjaria kit piece: head-oval. Same page as every piece (422 x 705, feet on y 692): draw it where it belongs on the
+     faint base person underneath. Slot colours get recoloured per customer (see GUIDE.md). -->
+<svg width="422" height="705" viewBox="0 0 422 705" version="1.1" id="svg1"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg">
+  <title id="title1">head-oval</title>
+  <sodipodi:namedview pagecolor="#5a5f61" inkscape:pagecheckerboard="true" inkscape:document-units="px" id="namedview1"
+     showguides="true" inkscape:zoom="1.2" inkscape:window-maximized="1">
+    <sodipodi:guide position="0,13" orientation="0,1" inkscape:label="ground line (feet)" inkscape:color="rgb(194,86,40)" id="guide1" />
+  </sodipodi:namedview>
+  <defs id="defs1" />
+  <g inkscape:groupmode="layer" inkscape:label="Reference" id="layer-reference" sodipodi:insensitive="true" opacity="0.35">
+    <image id="reference" x="0" y="0" width="422" height="705" xlink:href="../preview/base.png" preserveAspectRatio="none" />
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="Head" id="layer-8" transform="matrix(-1,0,0,1,360.64475,12.244112)">
+
+    <path
+       id="rect7"
+       style="opacity:1;fill:#e8c3a0;stroke-width:1.05149"
+       d="m 170.20575,65.684557 c 19.09299,0 34.46389,15.527145 34.46389,34.814223 v 38.8194 c 0,19.28708 -15.3709,34.81422 -34.46389,34.81422 -19.093,0 -34.46388,-15.52714 -34.46388,-34.81422 v -38.8194 c 0,-19.287078 15.37088,-34.814223 34.46388,-34.814223 z"
+       inkscape:label="head" />
+    <path
+       id="path9"
+       style="opacity:1;fill:#e8c3a0;stroke-width:0.957729"
+       d="m 139.21923,120.45076 c 1.67999,7.63631 7.22163,12.93029 12.3776,11.82445 5.15596,-1.10587 7.97379,-8.19278 6.2938,-15.82909 -1.67999,-7.63631 -4.8321,-13.69909 -9.98807,-12.59323 -5.15597,1.10585 -10.36332,8.96157 -8.68333,16.59787 z"
+       sodipodi:nodetypes="sssss"
+       inkscape:label="ear"
+       transform="matrix(-1,0,0,1,360.64475,0)" />
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="Guide" id="layer-guide" sodipodi:insensitive="true">
+    <rect id="face-spot" x="168" y="104" width="66" height="70" fill="none" stroke="#c25628" stroke-width="1" stroke-dasharray="4,3" />
+  </g>
+</svg>

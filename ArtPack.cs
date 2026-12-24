@@ -79,6 +79,7 @@ static partial class Art
         var fill = hot ? new Color(80, 78, 90, 255) : LidColor;
         fill = Raylib.ColorLerp(fill, new Color(200, 70, 60, 255), shake);
         Raylib.DrawRectangleRounded(r, 0.4f, 6, fill);
+        if (Tofu.On) return;
         const float gap = 12f;
         float shift = slide % gap;
         for (float x = r.X + 6 + shift - gap; x < r.X + r.Width - 4; x += gap)
@@ -132,7 +133,7 @@ static partial class Art
                 for (float x = seg.X + 3; x < seg.X + seg.Width; x += 5)
                     Raylib.DrawLineEx(new(x, seg.Y + 2), new(x, seg.Y + seg.Height - 2), 1, new Color(70, 48, 30, 255));
         }
-        if (!heating) return;
+        if (!heating || Tofu.On) return;
         // The sealer's chrome jaws, top and bottom, pressed onto the strip, their heating bars glowing with the heat.
         var hot = heat <= high ? Raylib.ColorLerp(SealCold, SealHot, Math.Clamp(heat / low, 0f, 1f))
                                : Raylib.ColorLerp(SealHot, GaugeRed, (heat - high) / (1f - high));
@@ -168,6 +169,7 @@ static partial class Art
     // and red over it. hot puts a pulsing warm glow round the case while the sealer is held.
     public static void DrawHeatGauge(Rectangle r, float heat, float low, float high, bool hot)
     {
+        if (Tofu.On) { TofuHeatGauge(r, heat, low, high); return; }
         float h = Math.Clamp(heat, 0f, 1f);
         bool inBand = h >= low && h <= high;
         LabelCentered("HEAT", r.X + r.Width / 2, r.Y - 30, 20, Faint);
@@ -226,6 +228,12 @@ static partial class Art
     // the beam on two wheels that turn as it moves, with a cable down to the bag's clip.
     public static void DrawDropRail(float left, float right, float y, Vector2? hook)
     {
+        if (Tofu.On)
+        {
+            Raylib.DrawRectangleRec(new Rectangle(left, y - 4, right - left, 8), Tofu.Neutral);
+            if (hook is { } bag) Raylib.DrawRectangleRec(new Rectangle(bag.X - 3, y, 6, bag.Y - y), Tofu.Neutral);
+            return;
+        }
         foreach (float x in new[] { left + 34, right - 34 })
         {
             Raylib.DrawRectangleRec(new Rectangle(x - 2, y - 42, 4, 34), ChromeShade);
@@ -272,6 +280,7 @@ static partial class Art
     // a good click.
     public static void DrawNotchDial(Vector2 c, float radius, float angle, float window, int turns, int total, float flash)
     {
+        if (Tofu.On) { TofuNotchDial(c, radius, angle, window, turns, total); return; }
         // Shadow and bezel, its upper half lit. Raylib measures ring angles from 3 o'clock, clockwise on screen, so
         // 180-360 is the top half and the mark at 12 o'clock is -90.
         Raylib.DrawCircleV(c + new Vector2(4, 6), radius + 13, new Color(0, 0, 0, 80));

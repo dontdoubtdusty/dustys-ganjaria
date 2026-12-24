@@ -75,6 +75,7 @@ static partial class Art
     // Draws the table top the station stands on.
     public static void DrawTable(float floorY)
     {
+        if (Tofu.On) { Raylib.DrawRectangle(0, (int)floorY, Program.Width, Program.Height - (int)floorY, Tofu.Wall); return; }
         Raylib.DrawRectangle(0, (int)floorY, Program.Width, Program.Height - (int)floorY, new Color(110, 80, 58, 255));
         Raylib.DrawRectangle(0, (int)floorY, Program.Width, 4, new Color(140, 104, 76, 255));
     }
@@ -85,6 +86,7 @@ static partial class Art
     public static void DrawBud(Bud bud, bool highlight, bool lifted)
     {
         float k = bud.Scale * (highlight ? 1.08f : 1f);
+        if (Tofu.On) { TofuBud(bud, bud.Pos, k, highlight); return; }
         float q = bud.Squash * bud.Squash;
         var squash = new Vector2(1f + 0.25f * q, 1f - 0.3f * q);
         // Squash about the bottom of the bud, so it flattens onto what it hit.
@@ -119,6 +121,7 @@ static partial class Art
     // Draws a bud at a point and drawing size, unsquashed and unlit (a sealed bag's nugs at the later stations).
     public static void DrawBudAt(Bud bud, Vector2 center, float k)
     {
+        if (Tofu.On) { TofuBud(bud, center, k, false); return; }
         if (DrawBudSprite(bud, center, Vector2.One, k, false, false)) return;
         float cos = MathF.Cos(bud.Angle), sin = MathF.Sin(bud.Angle);
         Vector2 Turn(Vector2 v) => new Vector2(v.X * cos - v.Y * sin, v.X * sin + v.Y * cos) * k;
@@ -235,6 +238,7 @@ static partial class Art
     // (they snap shut on a snip).
     public static void DrawScissors(Vector2 at, float open)
     {
+        if (Tofu.On) return;    // the cut line shows where it snips
         float spread = 10f + 16f * open;
         var pivot = at + new Vector2(0, -26);
         var tipL = at + new Vector2(-spread * 0.5f, 22);
@@ -252,7 +256,7 @@ static partial class Art
     // back to the jar) dimmed. whole dims the whole nug (it all goes back).
     public static void DrawSnipPreview(Vector2 center, float radius, float x, bool whole)
     {
-        var dim = new Color(20, 16, 24, 130);
+        var dim = new Color(20, 16, 24, Tofu.On ? 0 : 130);    // tofu nugs are square: the line alone shows the cut
         if (whole) { Raylib.DrawCircleV(center, radius, dim); return; }
         View.BeginScissor(new Rectangle(x, center.Y - radius - 2, radius * 2 + 4, radius * 2 + 4));
         Raylib.DrawCircleV(center, radius, dim);
@@ -433,6 +437,7 @@ static partial class Art
     // Draws the shop room side-on: the back wall from under the rail down to the back row, then the floor.
     public static void DrawShopRoom(float top, float floorY)
     {
+        if (Tofu.On) { TofuRoom(top, floorY); return; }
         Raylib.DrawRectangle(0, (int)top, Program.Width, (int)(floorY - top), new Color(66, 58, 76, 255));
         Raylib.DrawRectangle(0, (int)floorY - 12, Program.Width, 12, new Color(54, 46, 62, 255));
         Raylib.DrawRectangle(0, (int)floorY, Program.Width, Program.Height - (int)floorY, new Color(96, 78, 66, 255));
@@ -445,6 +450,12 @@ static partial class Art
     public static void DrawDoor(Vector2 feet)
     {
         var frame = new Rectangle(feet.X - 60, feet.Y - 250, 120, 250);
+        if (Tofu.On)
+        {
+            Tofu.Block(frame, Tofu.Other);
+            LabelCentered("DOOR", feet.X, frame.Y - 34, 20, Faint);
+            return;
+        }
         Raylib.DrawRectangleRec(Grow(frame, 8), WoodLight);
         Raylib.DrawRectangleRec(frame, new Color(40, 34, 44, 255));
         Raylib.DrawRectangleRec(new Rectangle(frame.X + 18, frame.Y + 20, frame.Width - 36, 100), new Color(110, 150, 170, 120));
@@ -455,6 +466,12 @@ static partial class Art
     public static void DrawBench(float left, float right, float floorY)
     {
         float seatY = floorY - 70;
+        if (Tofu.On)
+        {
+            Tofu.Block(new Rectangle(left, seatY, right - left, 70), Tofu.Neutral);
+            LabelCentered("WAITING", (left + right) / 2, floorY - 300, 22, Faint);
+            return;
+        }
         Raylib.DrawRectangleRec(new Rectangle(left, seatY - 60, right - left, 14), WoodLight);
         Raylib.DrawRectangleRec(new Rectangle(left, seatY, right - left, 14), WoodLight);
         Raylib.DrawRectangleRec(new Rectangle(left + 10, seatY + 14, 10, 56), Wood);
@@ -467,6 +484,12 @@ static partial class Art
     public static void DrawBudtender(Vector2 feet)
     {
         var head = HeadOf(feet, 1f);
+        if (Tofu.On)
+        {
+            TofuPerson(feet, FigureHeight, Tofu.You, null, Tofu.You, Tofu.You, false);
+            LabelCentered("YOU", head.X, feet.Y - FigureHeight - 26, 18, Faint);
+            return;
+        }
         if (DrawKitStaff(feet) is { } top)
         {
             LabelCentered("YOU", head.X, top - 26, 18, Faint);
@@ -483,6 +506,7 @@ static partial class Art
     // Draws the counter side-on in front of the budtender, with the till on top at the customers' end (the right).
     public static void DrawCounterSide(Rectangle r)
     {
+        if (Tofu.On) { Tofu.Block(r, Tofu.Neutral); return; }
         Raylib.DrawRectangleRec(r, Wood);
         Raylib.DrawRectangleRec(new Rectangle(r.X - 10, r.Y, r.Width + 20, 12), WoodLight);
         var till = new Rectangle(r.X + r.Width - 60 - 90, r.Y - 50, 90, 50);
@@ -497,7 +521,7 @@ static partial class Art
     public static void DrawCustomer(Customer c, Vector2 feet, float s, bool showBar, bool faceLeft = false, bool inShot = false)
     {
         var head = HeadOf(feet, s);
-        float? spriteTop = DrawCustomerSprite(c, feet, s, faceLeft, inShot);
+        float? spriteTop = Tofu.On ? TofuCustomer(c, feet, s, faceLeft, inShot) : DrawCustomerSprite(c, feet, s, faceLeft, inShot);
         if (spriteTop != null)
         {
             if (showBar) DrawNameAndBar(c, head.X, spriteTop.Value);
@@ -567,9 +591,9 @@ static partial class Art
     // counter. Returns the top of the customer's head.
     static Vector2 DrawCounterShot(Customer c, float x)
     {
-        Raylib.DrawRectangle(0, 0, Program.Width, Program.Height, new Color(66, 58, 76, 255));
-        Raylib.DrawRectangle(960, 420, 280, 10, WoodLight);
-        for (int i = 0; i < 5; i++)
+        Raylib.DrawRectangle(0, 0, Program.Width, Program.Height, Tofu.On ? Tofu.Background : new Color(66, 58, 76, 255));
+        if (!Tofu.On) Raylib.DrawRectangle(960, 420, 280, 10, WoodLight);
+        for (int i = 0; i < 5 && !Tofu.On; i++)
             Raylib.DrawRectangleRounded(new Rectangle(975 + i * 52, 366, 38, 54), 0.3f, 6, new Color(150, 190, 210, 70));
 
         var feet = new Vector2(x, ShotCounterY + 300);
@@ -577,8 +601,8 @@ static partial class Art
         DrawCustomer(c, feet, s, false, faceLeft: true, inShot: true);
         var head = HeadOf(feet, s);
 
-        Raylib.DrawRectangle(0, (int)ShotCounterY, Program.Width, Program.Height - (int)ShotCounterY, Wood);
-        Raylib.DrawRectangle(0, (int)ShotCounterY, Program.Width, 14, WoodLight);
+        Raylib.DrawRectangle(0, (int)ShotCounterY, Program.Width, Program.Height - (int)ShotCounterY, Tofu.On ? Tofu.Wall : Wood);
+        if (!Tofu.On) Raylib.DrawRectangle(0, (int)ShotCounterY, Program.Width, 14, WoodLight);
         LabelCentered(c.Name, head.X, ShotCounterY + 26, 28, Text);
         return head;
     }
@@ -603,10 +627,14 @@ static partial class Art
         }
 
         // The budtender from behind: shoulders, back of the head, the arm out to the notepad.
-        Raylib.DrawRectangleRounded(new Rectangle(-80, 500, 420, 320), 0.3f, 10, Apron);
-        Raylib.DrawLineEx(new(250, 590), new(420, 560), 54, Apron);
-        Raylib.DrawCircleV(new(170, 440), 112, Skin);
-        Raylib.DrawCircleV(new(170, 424), 112, StaffHair);
+        if (Tofu.On) TofuStaffBack(420);
+        else
+        {
+            Raylib.DrawRectangleRounded(new Rectangle(-80, 500, 420, 320), 0.3f, 10, Apron);
+            Raylib.DrawLineEx(new(250, 590), new(420, 560), 54, Apron);
+            Raylib.DrawCircleV(new(170, 440), 112, Skin);
+            Raylib.DrawCircleV(new(170, 424), 112, StaffHair);
+        }
 
         var pad = new Rectangle(400, 330, 280, 300);
         Raylib.DrawRectangleRec(new Rectangle(pad.X + 8, pad.Y + 10, pad.Width, pad.Height), new Color(0, 0, 0, 70));
@@ -620,7 +648,7 @@ static partial class Art
             // The fourth line (a looks request) starts past the thumb holding the pad.
             if (i < written.Length) Label(written[i], pad.X + (i >= 3 ? 62 : 22), y - 38, 34, new Color(60, 70, 120, 255));
         }
-        Raylib.DrawCircleV(new(pad.X + 20, pad.Y + pad.Height - 30), 30, Skin);
+        if (!Tofu.On) Raylib.DrawCircleV(new(pad.X + 20, pad.Y + pad.Height - 30), 30, Skin);
 
         if (skipHint) LabelCentered("Click to hurry them along", Program.Width / 2f, 640, 20, Faint);
     }

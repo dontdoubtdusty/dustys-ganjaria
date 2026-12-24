@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Ganjaria kit piece: head-heart. Drawn by make_people.py on the kit's page (422 x 705, feet on y 692). -->
+<svg width="422" height="705" viewBox="0 0 422 705" version="1.1" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns="http://www.w3.org/2000/svg">
+  <g inkscape:groupmode="layer" inkscape:label="Head" id="layer-1">
+    <path style="fill:#e8c3a0" d="M151.25 100.40 Q146.40 63.52 183.58 62.46 L198.49 62.03 Q233.20 61.04 234.44 89.56 L234.82 98.26 Q235.68 118.08 229.19 136.83 L219.04 166.16 Q213.36 182.56 205.92 186.28 L205.92 186.28 Q198.48 190.00 190.78 183.74 L178.64 173.88 Q158.80 157.76 154.59 125.80 Z" />
+    <path style="fill:#e8c3a0" d="M161.16 118.83 C162.59 129.01 158.25 138.03 151.47 138.98 C144.69 139.93 138.03 132.46 136.60 122.29 C135.17 112.11 139.51 103.09 146.29 102.14 C153.07 101.19 159.73 108.66 161.16 118.83 Z" />
+    <path style="fill:#a86b3c" d="M144.37 113.77 L149.10 120.76 L145.51 128.73 L147.29 129.75 L153.62 120.36 L145.95 112.47 Z" />
+  </g>
+</svg>

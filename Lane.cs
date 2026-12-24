@@ -138,18 +138,22 @@ static class Lane
     // Draws the still background: Blender's picture, or plain shapes if it is missing.
     public static void DrawBackground()
     {
-        if (hasBackground)
+        if (hasBackground && !Tofu.On)
         {
             Raylib.DrawTexture(background, 0, 0, Color.White);
             return;
         }
-        Raylib.DrawRectangle(0, 0, Program.Width, Program.Height, new Color(58, 52, 64, 255));
+        Raylib.DrawRectangle(0, 0, Program.Width, Program.Height, Tofu.On ? Tofu.Background : new Color(58, 52, 64, 255));
         var horizon = Project(new Vector3(0, 6, 0));
-        Raylib.DrawRectangle(0, (int)horizon.Y, Program.Width, Program.Height - (int)horizon.Y, new Color(138, 90, 60, 255));
+        Raylib.DrawRectangle(0, (int)horizon.Y, Program.Width, Program.Height - (int)horizon.Y, Tofu.On ? Tofu.Wall : new Color(138, 90, 60, 255));
         Quad(new(-LaneHalf, LaneNear, LaneTop), new(LaneHalf, LaneNear, LaneTop), new(LaneHalf, LaneFar, LaneTop),
-             new(-LaneHalf, LaneFar, LaneTop), new Color(54, 126, 122, 255));
+             new(-LaneHalf, LaneFar, LaneTop), Tofu.On ? Tofu.Ground : new Color(54, 126, 122, 255));
         Quad(new(-BoardHalf, BoardY, BoardBottom), new(BoardHalf, BoardY, BoardBottom), new(BoardHalf, BoardY, BoardTop),
              new(-BoardHalf, BoardY, BoardTop), new Color(243, 236, 217, 255));
+        // The dial's sign: its target weight is dark text, unreadable without it.
+        var dial = Project(Dial, out float ppm);
+        float half = DialRadius * ppm + 16;
+        Raylib.DrawRectangleRec(new Rectangle(dial.X - half, dial.Y - half - 36, half * 2, half + 52), new Color(243, 236, 217, 255));
     }
 
     // Fills a flat four-cornered patch of the scene.
