@@ -3,6 +3,7 @@
 ## Open reminders
 - New people (0.27.0, version C, owner's pick 2026-12-24): the owner plays a day and says if any one person looks wrong. Their own drawn pieces are in `art/inkscape/kit-drawn/`; the comparison page is `claude/mockups/2026-12-24-people/index.html`.
 - Tofu test (0.26.0, F7): the owner plays a day as tofu and leaves a note (`%APPDATA%\DustysGanjaria\tofu`).
+- Checkup due: this project has never had one.
 - Weigh basketball balance (owner, 2026-12-10): 0.25.0 is workable, but a bag takes too many nugs and the line backs up meanwhile. Balance it next (vision.md, Open questions).
 - Own art (2026-11-28): replaced by the new cast in 0.27.0; the owner's pieces and what they covered are in `art/inkscape/kit-drawn/` and vision.md. Still not built: the grain overlay. Player character creator: idea in vision.md.
 - Nothing from 0.10.0 on has been played properly yet; tuning questions in vision.md (Open questions).
