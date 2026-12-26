@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.27.1 (2026-12-26)
+- In fullscreen, always-on-top windows such as a pop out video now stay visible over the game.
+
 ## 0.27.0 (2026-12-24)
 - A new cast of customers: seven bodies with their own clothes, new heads, noses, hair, beards, glasses and hats, and bigger heads.
 - Moods show on their faces: eyebrows, eyes and mouths change when they are happy, cross or unsure.

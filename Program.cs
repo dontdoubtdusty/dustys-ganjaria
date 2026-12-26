@@ -6,7 +6,7 @@ namespace DustysGanjaria;
 // Opens the window and runs the game loop around the shop.
 static class Program
 {
-    public const string Version = "0.27.0";
+    public const string Version = "0.27.1";
     public const int Width = 1280;
     public const int Height = 720;
 

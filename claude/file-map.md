@@ -1,9 +1,9 @@
 # Dusty's Ganjaria File Map
-<!-- file-map.js ran 2026-12-24T21:31:13Z -->
+<!-- file-map.js ran 2026-12-26T22:13:11Z -->
 
 One entry per file: what it does today. Read this first each session, then open only the files the task needs. Update it when a file is added, split, renamed or deleted, and when a file's job changes. Describe the current state only; history lives in git and the session log.
 
-Line counts are rough (counted by file-map.js, 2026-12-24). Files over ~400 lines are marked *. Length only flags a file to look at; a long file with one job is fine.
+Line counts are rough (counted by file-map.js, 2026-12-26). Files over ~400 lines are marked *. Length only flags a file to look at; a long file with one job is fine.
 
 ---
 
@@ -92,6 +92,6 @@ Line counts are rough (counted by file-map.js, 2026-12-24). Files over ~400 line
 | File | Lines | What it does |
 |---|---|---|
 | `README.md` | 101 | How to play, for players only. |
-| `CHANGELOG.md` | 83 | What changed per version, for players. |
+| `CHANGELOG.md` | 86 | What changed per version, for players. |
 | `Design.bat` | 6 | Opens the design page (`claude/design-doc.html`) with the local saver, so answers can be edited on the page. |
 | `.gitignore` | 8 | Leaves build output out of git. |
