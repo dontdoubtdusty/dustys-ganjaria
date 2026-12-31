@@ -101,8 +101,8 @@ sealed partial class WeighStation
     // ---------- Feedback (sound and visuals only; none of this changes the score) ----------
     // The needle is a spring: it overshoots and wobbles before it settles.
     const float NeedleStiffness = 170f, NeedleDamping = 10f;
-    // A bud hitting something faster than this ticks; faster than PuffSpeed it also throws off leaf bits.
-    const float TickSpeed = 220f, PuffSpeed = 650f, HardHit = 1400f;
+    // A bud hitting something faster than this ticks.
+    const float TickSpeed = 220f, HardHit = 1400f;
     const int MaxTicksPerFrame = 3;
     // The weight must sit in the band this long before the ding, and leave it this long before it can ding again.
     const float DingAfter = 0.25f, DingResetAfter = 0.3f;
